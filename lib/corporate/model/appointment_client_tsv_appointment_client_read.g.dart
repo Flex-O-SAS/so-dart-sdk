@@ -101,7 +101,7 @@ class _$AppointmentClientTsvAppointmentClientRead
   @override
   final String appointment;
   @override
-  final String email;
+  final String? email;
   @override
   final String? phone;
   @override
@@ -126,7 +126,7 @@ class _$AppointmentClientTsvAppointmentClientRead
   _$AppointmentClientTsvAppointmentClientRead._(
       {this.id,
       required this.appointment,
-      required this.email,
+      this.email,
       this.phone,
       this.firstname,
       this.lastname,
@@ -137,8 +137,6 @@ class _$AppointmentClientTsvAppointmentClientRead
       : super._() {
     BuiltValueNullFieldError.checkNotNull(appointment,
         r'AppointmentClientTsvAppointmentClientRead', 'appointment');
-    BuiltValueNullFieldError.checkNotNull(
-        email, r'AppointmentClientTsvAppointmentClientRead', 'email');
     BuiltValueNullFieldError.checkNotNull(
         status, r'AppointmentClientTsvAppointmentClientRead', 'status');
   }
@@ -298,8 +296,7 @@ class AppointmentClientTsvAppointmentClientReadBuilder
           id: id,
           appointment: BuiltValueNullFieldError.checkNotNull(appointment,
               r'AppointmentClientTsvAppointmentClientRead', 'appointment'),
-          email: BuiltValueNullFieldError.checkNotNull(
-              email, r'AppointmentClientTsvAppointmentClientRead', 'email'),
+          email: email,
           phone: phone,
           firstname: firstname,
           lastname: lastname,

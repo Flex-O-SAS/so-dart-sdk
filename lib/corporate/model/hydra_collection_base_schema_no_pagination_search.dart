@@ -108,29 +108,33 @@ class _$HydraCollectionBaseSchemaNoPaginationSearchSerializer implements Primiti
         case r'@type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.atType = valueDes;
           break;
         case r'template':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.template = valueDes;
           break;
         case r'variableRepresentation':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.variableRepresentation = valueDes;
           break;
         case r'mapping':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(HydraCollectionBaseSchemaNoPaginationSearchMappingInner)]),
-          ) as BuiltList<HydraCollectionBaseSchemaNoPaginationSearchMappingInner>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(HydraCollectionBaseSchemaNoPaginationSearchMappingInner)]),
+          ) as BuiltList<HydraCollectionBaseSchemaNoPaginationSearchMappingInner>?;
+          if (valueDes == null) continue;
           result.mapping.replace(valueDes);
           break;
         default:

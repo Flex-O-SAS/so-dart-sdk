@@ -1,0 +1,167 @@
+lib/corporate/model/constraint_violation_violations_inner.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 137-139,145-147,153-155
+lib/corporate/model/client_relation_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 166-168,174-176,182-184,190-192,198-200,206-208,214-216,222-224,230-232
+lib/corporate/model/appointment_client_appointment_client_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 166-168,174-176,182-184,190-192,198-200,206-208,214-216,222-224,230-232
+lib/corporate/model/appointment_client_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 30,84-90,164-166,172-174,180-182,188-190,196-198,211-213,219-221,227-229
+lib/corporate/model/client_relation_jsonld.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 182-184,204-206,212-214,220-222,228-230,250-252,265-267
+lib/corporate/model/step_jsonld_step_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 149-151,171-173,179-181,208-210
+lib/corporate/model/api_appointment_client_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/appointment_client_tsv_appointment_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 101,125,279
+lib/corporate/model/appointment_tsv_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 232-234,247-249,269-271,284-286,292-294,314-316,322-324,330-332,338-340,346-348
+lib/corporate/model/appointment_client_jsonld_appointment_client_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 115,143,352
+lib/corporate/model/constraint_violation.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 134-136,142-144,150-152,158-160,166-168,174-176
+lib/corporate/model/error_jsonld.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 21,128-130
+lib/corporate/model/appointment_client_appointment_client_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 34,93-99,173-175,188-190,196-198,204-206,212-214,227-229,235-237,243-245
+lib/corporate/model/appointment_client_jsonld_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 52,158-164,196-198,211-213,226-228,234-236,242-244,250-252,258-260,266-268,281-283
+lib/corporate/model/hydra_collection_base_schema_no_pagination.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 121-123,129-131
+lib/corporate/serializers.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 141-180,185-196
+lib/corporate/model/api_appointments_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/appointment_client_appointment_client_write.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 101,125,285
+lib/corporate/model/api_client_relation_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/package_tsv_package_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 226-228,241-243,249-251,299-301,307-309,315-317,337-339
+lib/corporate/model/appointment_appointment_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 218-220,240-242,255-257,263-265,285-287,293-295,301-303,309-311
+lib/corporate/model/appointment_client_tsv_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 30,84-90,164-166,172-174,180-182,188-190,196-198,211-213,219-221,227-229
+lib/corporate/model/appointment_client_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 35,94-100,174-176,189-191,197-199,205-207,213-215,228-230,236-238,244-246
+.openapi-generator/VERSION
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 1
+lib/corporate/model/appointment_client_appointment_client_signed_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 89-91,97-99
+lib/corporate/model/appointment_client_appointment_client_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 103,128,297
+lib/corporate/model/appointment_client_jsonld_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 47,134-140,186-188,201-203,209-211,217-219,225-227,233-235,248-250,256-258,264-266
+lib/corporate/model/appointment_client_tsv_appointment_client_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 104,129,299
+lib/corporate/model/round_jsonld_round_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 183-185,205-207,213-215,221-223,236-238,244-246,252-254,267-269
+lib/corporate/model/api_packages_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/appointment_client_appointment_write.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 99,115,231
+lib/corporate/model/hydra_collection_base_schema_no_pagination_search.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 111-113,119-121,127-129,135-137
+lib/corporate/model/step_step_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 133-135,141-143,149-151,157-159,165-167,173-175
+lib/corporate/model/round_round_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 165-167,173-175,181-183,189-191,197-199,205-207,213-215,221-223,229-231
+lib/corporate/model/appointment_client_jsonld_appointment_client_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 51,157-163,195-197,210-212,225-227,233-235,241-243,249-251,257-259,265-267,280-282
+lib/corporate/model/appointment_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 232-234,247-249,269-271,284-286,292-294,314-316,322-324,330-332,338-340,346-348
+lib/corporate/model/step_tsv_step_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 127-129,149-151,157-159
+lib/corporate/model/appointment_client_appointment_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 23,61-67,120-122,128-130,136-138,144-146
+lib/corporate/model/hydra_collection_base_schema_no_pagination_search_mapping_inner.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 109-111,117-119,125-127,133-135
+lib/corporate/model/package_package_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 226-228,241-243,249-251,299-301,307-309,315-317,337-339
+lib/corporate/model/appointment_client_tsv_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 35,94-100,174-176,189-191,197-199,205-207,213-215,228-230,236-238,244-246
+lib/corporate/model/appointment_tsv_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 244-246,259-261,281-283,296-298,304-306,326-328,334-336,342-344,350-352,358-360,366-368
+lib/corporate/model/round_round_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 161-163,183-185,191-193,199-201,207-209,215-217,223-225
+lib/corporate/model/api_step_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/appointment_jsonld_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 273-275,288-290,296-298,304-306,319-321,341-343,356-358,364-366,372-374,380-382,402-404,410-412
+lib/corporate/model/hydra_item_base_schema.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 128-130
+lib/corporate/model/package_jsonld_package_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 269-271,298-300,306-308,321-323,329-331,344-346,352-354,360-362
+lib/corporate/model/round_tsv_round_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 161-163,183-185,191-193,199-201,207-209,215-217,223-225
+lib/corporate/model/round_round_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 161-163,183-185,191-193,199-201,207-209,215-217,223-225
+lib/corporate/model/package_package_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 211-213,219-221,269-271,277-279,285-287
+lib/corporate/model/appointment_client_appointment_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 100,122,275
+lib/corporate/model/appointment_client_tsv_appointment_client_signed_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 111,138,315
+lib/corporate/model/client_relation.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 160-162,189-191,197-199,205-207,213-215,221-223
+lib/corporate/model/step_step_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 127-129,149-151,157-159
+lib/so_dart_sdk.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 631-702
+lib/corporate/model/package_package_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 222-224,230-232,238-240,246-248,254-256,262-264,270-272,278-280,286-288,294-296,302-304,310-312,318-320,326-328
+lib/corporate/model/appointment_jsonld_appointment_client_signed_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 261-263,276-278,284-286,292-294,307-309,329-331,344-346,352-354,360-362,382-384,390-392
+lib/corporate/model/client_relation_tsv.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 160-162,189-191,197-199,205-207,213-215,221-223
+lib/corporate/model/appointment_client_jsonld_appointment_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 109,135,329
+.openapi-generator/FILES
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 2-76
+lib/corporate/model/error_jsonld.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 47,129,158-160,173-175,181-183,189-191,197-199,205-207,220-221
+lib/corporate/model/appointment_client_appointment_client_signed_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 107,133,307
+lib/corporate/model/api_round_get_collection200_response.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 110-112,118-120,126-128
+lib/corporate/model/error.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 15,80-82
+lib/corporate/model/hydra_collection_base_schema.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 128-130,136-138,144-146
+lib/corporate/api/round_api.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 91,93,116,118,159,161
+lib/corporate/model/hydra_collection_base_schema_all_of_view.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 131-133,139-141,147-149,155-157,163-165,171-173
+lib/corporate/model/step_step_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 127-129,149-151,157-159
+lib/corporate/model/constraint_violation_jsonld.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 167-169,182-184,190-192,198-200,206-208,214-216,222-224,237-239
+lib/corporate/model/appointment_client_appointment_client_write.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 30,82-88,169-171,177-179,185-187,193-195,208-210,216-218,224-226
+lib/corporate/model/appointment_client_tsv_appointment_client_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 34,93-99,173-175,188-190,196-198,204-206,212-214,227-229,235-237,243-245
+lib/corporate/model/appointment_appointment_write_json_merge_patch.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 223-225,231-233,239-241,247-249,255-257,263-265,271-273,279-281,287-289,295-297,303-305,311-313,319-321,327-329
+lib/corporate/model/error.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 30,82,125-127,133-135,141-142,149-151,157-159
+lib/corporate/model/appointment_appointment_read.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 244-246,259-261,281-283,296-298,304-306,326-328,334-336,342-344,350-352,358-360,366-368
+lib/corporate/model/appointment_client_jsonld_appointment_client_signed_read.g.dart
+  s_6c314528cefaa4::t_0c7fc2f1478bd3 120,149,364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b41a6271fa40088cdb8948358ea8ef92f47784d7",
+  "prompts": {},
+  "sessions": {
+    "s_6c314528cefaa4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4f2403a1-9a08-4af9-8a05-7a0772308c6d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Edgar <edgar.pfennig@saas-office.com>"
+    }
+  }
+}

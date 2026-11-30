@@ -88,7 +88,9 @@ class RoundApi {
   ///
   /// Parameters:
   /// * [page] - The collection page number
+  /// * [agent] - Round agent
   /// * [agentLeftSquareBracketRightSquareBracket] - Round agent
+  /// * [agentName] - Round agentName
   /// * [agentNameLeftSquareBracketRightSquareBracket] - Round agentName
   /// * [createdAtLeftSquareBracketAfterRightSquareBracket] - Round createdAt
   /// * [createdAtLeftSquareBracketBeforeRightSquareBracket] - Round createdAt
@@ -111,7 +113,9 @@ class RoundApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ApiRoundGetCollection200Response>> apiRoundGetCollection({ 
     int? page = 1,
+    String? agent,
     BuiltList<String>? agentLeftSquareBracketRightSquareBracket,
+    String? agentName,
     BuiltList<String>? agentNameLeftSquareBracketRightSquareBracket,
     Date? createdAtLeftSquareBracketAfterRightSquareBracket,
     Date? createdAtLeftSquareBracketBeforeRightSquareBracket,
@@ -152,7 +156,9 @@ class RoundApi {
 
     final _queryParameters = <String, dynamic>{
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (agent != null) r'agent': encodeQueryParameter(_serializers, agent, const FullType(String)),
       if (agentLeftSquareBracketRightSquareBracket != null) r'agent[]': encodeCollectionQueryParameter<String>(_serializers, agentLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (agentName != null) r'agentName': encodeQueryParameter(_serializers, agentName, const FullType(String)),
       if (agentNameLeftSquareBracketRightSquareBracket != null) r'agentName[]': encodeCollectionQueryParameter<String>(_serializers, agentNameLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (createdAtLeftSquareBracketAfterRightSquareBracket != null) r'createdAt[after]': encodeQueryParameter(_serializers, createdAtLeftSquareBracketAfterRightSquareBracket, const FullType(Date)),
       if (createdAtLeftSquareBracketBeforeRightSquareBracket != null) r'createdAt[before]': encodeQueryParameter(_serializers, createdAtLeftSquareBracketBeforeRightSquareBracket, const FullType(Date)),

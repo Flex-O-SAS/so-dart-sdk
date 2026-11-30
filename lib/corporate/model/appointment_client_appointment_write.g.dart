@@ -96,7 +96,7 @@ class _$AppointmentClientAppointmentWriteStatusEnumSerializer
 class _$AppointmentClientAppointmentWrite
     extends AppointmentClientAppointmentWrite {
   @override
-  final String email;
+  final String? email;
   @override
   final String? phone;
   @override
@@ -112,14 +112,12 @@ class _$AppointmentClientAppointmentWrite
           ._build();
 
   _$AppointmentClientAppointmentWrite._(
-      {required this.email,
+      {this.email,
       this.phone,
       this.firstname,
       this.lastname,
       required this.status})
       : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        email, r'AppointmentClientAppointmentWrite', 'email');
     BuiltValueNullFieldError.checkNotNull(
         status, r'AppointmentClientAppointmentWrite', 'status');
   }
@@ -230,8 +228,7 @@ class AppointmentClientAppointmentWriteBuilder
   _$AppointmentClientAppointmentWrite _build() {
     final _$result = _$v ??
         new _$AppointmentClientAppointmentWrite._(
-          email: BuiltValueNullFieldError.checkNotNull(
-              email, r'AppointmentClientAppointmentWrite', 'email'),
+          email: email,
           phone: phone,
           firstname: firstname,
           lastname: lastname,

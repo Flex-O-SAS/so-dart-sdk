@@ -266,8 +266,9 @@ class _$PackageJsonldPackageReadSerializer implements PrimitiveSerializer<Packag
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.enterprise = valueDes;
           break;
         case r'securityCode':
@@ -294,15 +295,17 @@ class _$PackageJsonldPackageReadSerializer implements PrimitiveSerializer<Packag
         case r'handoverClient':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.handoverClient = valueDes;
           break;
         case r'handoverDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.handoverDate = valueDes;
           break;
         case r'site':
@@ -315,15 +318,17 @@ class _$PackageJsonldPackageReadSerializer implements PrimitiveSerializer<Packag
         case r'lastSentCode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.lastSentCode = valueDes;
           break;
         case r'handoverBy':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.handoverBy = valueDes;
           break;
         case r'recipient':
@@ -336,22 +341,25 @@ class _$PackageJsonldPackageReadSerializer implements PrimitiveSerializer<Packag
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.enterpriseName = valueDes;
           break;
         case r'trackingNumber':

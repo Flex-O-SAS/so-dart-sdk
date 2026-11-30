@@ -27,7 +27,7 @@ abstract class Error implements Built<Error, ErrorBuilder> {
   String? get detail;
 
   @BuiltValueField(wireName: r'status')
-  num? get status;
+  int? get status;
 
   /// A URI reference that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced.
   @BuiltValueField(wireName: r'instance')
@@ -79,7 +79,7 @@ class _$ErrorSerializer implements PrimitiveSerializer<Error> {
       yield r'status';
       yield serializers.serialize(
         object.status,
-        specifiedType: const FullType.nullable(num),
+        specifiedType: const FullType(int),
       );
     }
     if (object.instance != null) {
@@ -122,37 +122,41 @@ class _$ErrorSerializer implements PrimitiveSerializer<Error> {
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.title = valueDes;
           break;
         case r'detail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.detail = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(num),
-          ) as num?;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
           if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'instance':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.instance = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         default:

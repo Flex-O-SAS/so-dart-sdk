@@ -215,8 +215,9 @@ class _$AppointmentAppointmentWriteSerializer implements PrimitiveSerializer<App
         case r'staff':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.staff = valueDes;
           break;
         case r'site':
@@ -236,8 +237,9 @@ class _$AppointmentAppointmentWriteSerializer implements PrimitiveSerializer<App
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.description = valueDes;
           break;
         case r'status':
@@ -250,15 +252,17 @@ class _$AppointmentAppointmentWriteSerializer implements PrimitiveSerializer<App
         case r'cancellationDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.cancellationDate = valueDes;
           break;
         case r'cancellationReason':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.cancellationReason = valueDes;
           break;
         case r'beginDate':
@@ -278,29 +282,33 @@ class _$AppointmentAppointmentWriteSerializer implements PrimitiveSerializer<App
         case r'appointmentClients':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
-          ) as BuiltList<AppointmentClientAppointmentWrite>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
+          ) as BuiltList<AppointmentClientAppointmentWrite>?;
+          if (valueDes == null) continue;
           result.appointmentClients.replace(valueDes);
           break;
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.title = valueDes;
           break;
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.enterprise = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.enterpriseName = valueDes;
           break;
         default:

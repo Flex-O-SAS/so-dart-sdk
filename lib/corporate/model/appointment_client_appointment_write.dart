@@ -20,7 +20,7 @@ part 'appointment_client_appointment_write.g.dart';
 @BuiltValue()
 abstract class AppointmentClientAppointmentWrite implements Built<AppointmentClientAppointmentWrite, AppointmentClientAppointmentWriteBuilder> {
   @BuiltValueField(wireName: r'email')
-  String get email;
+  String? get email;
 
   @BuiltValueField(wireName: r'phone')
   String? get phone;
@@ -58,11 +58,13 @@ class _$AppointmentClientAppointmentWriteSerializer implements PrimitiveSerializ
     AppointmentClientAppointmentWrite object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    yield r'email';
-    yield serializers.serialize(
-      object.email,
-      specifiedType: const FullType(String),
-    );
+    if (object.email != null) {
+      yield r'email';
+      yield serializers.serialize(
+        object.email,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.phone != null) {
       yield r'phone';
       yield serializers.serialize(
@@ -115,29 +117,33 @@ class _$AppointmentClientAppointmentWriteSerializer implements PrimitiveSerializ
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'firstname':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.firstname = valueDes;
           break;
         case r'lastname':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.lastname = valueDes;
           break;
         case r'status':

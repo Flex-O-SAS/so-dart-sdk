@@ -139,8 +139,60 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentClientAppointmentRead)]),
+        () => ListBuilder<AppointmentClientAppointmentRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(StepJsonldStepRead)]),
+        () => ListBuilder<StepJsonldStepRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentJsonldAppointmentRead)]),
+        () => ListBuilder<AppointmentJsonldAppointmentRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentClientJsonldAppointmentClientRead)]),
+        () => ListBuilder<AppointmentClientJsonldAppointmentClientRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PackageJsonldPackageRead)]),
+        () => ListBuilder<PackageJsonldPackageRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
+        () => ListBuilder<AppointmentClientAppointmentWrite>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentClientJsonldAppointmentRead)]),
+        () => ListBuilder<AppointmentClientJsonldAppointmentRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
+        () => ListBuilder<ConstraintViolationViolationsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AppointmentClientTsvAppointmentRead)]),
+        () => ListBuilder<AppointmentClientTsvAppointmentRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RoundJsonldRoundRead)]),
+        () => ListBuilder<RoundJsonldRoundRead>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(int)]),
         () => ListBuilder<int>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HydraCollectionBaseSchemaNoPaginationSearchMappingInner)]),
+        () => ListBuilder<HydraCollectionBaseSchemaNoPaginationSearchMappingInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ClientRelationJsonld)]),
+        () => ListBuilder<ClientRelationJsonld>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),

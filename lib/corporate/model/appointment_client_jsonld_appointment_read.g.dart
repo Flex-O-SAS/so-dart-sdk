@@ -106,7 +106,7 @@ class _$AppointmentClientJsonldAppointmentRead
   @override
   final String? id;
   @override
-  final String email;
+  final String? email;
   @override
   final DateTime? responseDate;
   @override
@@ -132,7 +132,7 @@ class _$AppointmentClientJsonldAppointmentRead
       this.lastSentInvitationDate,
       this.comment,
       this.id,
-      required this.email,
+      this.email,
       this.responseDate,
       this.lastname,
       required this.status,
@@ -140,8 +140,6 @@ class _$AppointmentClientJsonldAppointmentRead
       required this.atId,
       required this.atType})
       : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        email, r'AppointmentClientJsonldAppointmentRead', 'email');
     BuiltValueNullFieldError.checkNotNull(
         status, r'AppointmentClientJsonldAppointmentRead', 'status');
     BuiltValueNullFieldError.checkNotNull(
@@ -328,8 +326,7 @@ class AppointmentClientJsonldAppointmentReadBuilder
             lastSentInvitationDate: lastSentInvitationDate,
             comment: comment,
             id: id,
-            email: BuiltValueNullFieldError.checkNotNull(
-                email, r'AppointmentClientJsonldAppointmentRead', 'email'),
+            email: email,
             responseDate: responseDate,
             lastname: lastname,
             status: BuiltValueNullFieldError.checkNotNull(

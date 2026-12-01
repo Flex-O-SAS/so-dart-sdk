@@ -84,15 +84,17 @@ class _$ConfigurationVersionDtoJsonldSerializer implements PrimitiveSerializer<C
         case r'major':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.major = valueDes;
           break;
         case r'minor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.minor = valueDes;
           break;
         default:
@@ -123,4 +125,5 @@ class _$ConfigurationVersionDtoJsonldSerializer implements PrimitiveSerializer<C
     return result.build();
   }
 }
+
 

@@ -33,6 +33,9 @@ import 'package:so_dart_sdk/core_service/model/data_part_dto_notification_write.
 import 'package:so_dart_sdk/core_service/model/device_device_write.dart';
 import 'package:so_dart_sdk/core_service/model/device_jsonld_device_read.dart';
 import 'package:so_dart_sdk/core_service/model/discovery_jsonld_discovery_read_branding_setting_read.dart';
+import 'package:so_dart_sdk/core_service/model/email_verification_status_jsonld.dart';
+import 'package:so_dart_sdk/core_service/model/email_verification_status_send_email_verification_input.dart';
+import 'package:so_dart_sdk/core_service/model/email_verification_status_verify_email_verification_input_json_merge_patch.dart';
 import 'package:so_dart_sdk/core_service/model/error.dart';
 import 'package:so_dart_sdk/core_service/model/error_jsonld.dart';
 import 'package:so_dart_sdk/core_service/model/geo_point.dart';
@@ -68,6 +71,15 @@ import 'package:so_dart_sdk/core_service/model/subscriber_jsonld_subscriber_read
 import 'package:so_dart_sdk/core_service/model/subscriber_subscriber_write.dart';
 import 'package:so_dart_sdk/core_service/model/tenant_home_configuration_jsonld.dart';
 import 'package:so_dart_sdk/core_service/model/tile_content_dto.dart';
+import 'package:so_dart_sdk/core_service/model/tile_multiple_link_redirect.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_group.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_link.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_linked_component.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_menu_link.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_open_in.dart';
+import 'package:so_dart_sdk/core_service/model/tile_redirect_type.dart';
+import 'package:so_dart_sdk/core_service/model/tile_single_link_redirect.dart';
 
 part 'serializers.g.dart';
 
@@ -91,6 +103,9 @@ part 'serializers.g.dart';
   DeviceDeviceWrite,
   DeviceJsonldDeviceRead,
   DiscoveryJsonldDiscoveryReadBrandingSettingRead,
+  EmailVerificationStatusJsonld,
+  EmailVerificationStatusSendEmailVerificationInput,
+  EmailVerificationStatusVerifyEmailVerificationInputJsonMergePatch,
   Error,
   ErrorJsonld,
   GeoPoint,$GeoPoint,
@@ -126,11 +141,92 @@ part 'serializers.g.dart';
   SubscriberSubscriberWrite,
   TenantHomeConfigurationJsonld,
   TileContentDto,
+  TileMultipleLinkRedirect,
+  TileRedirect,
+  TileRedirectGroup,
+  TileRedirectLink,
+  TileRedirectLinkedComponent,
+  TileRedirectMenuLink,
+  TileRedirectOpenIn,
+  TileRedirectType,
+  TileSingleLinkRedirect,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DeviceJsonldDeviceRead)]),
+        () => ListBuilder<DeviceJsonldDeviceRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TileRedirectGroup)]),
+        () => ListBuilder<TileRedirectGroup>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BrandingSettingJsonldBrandingSettingRead)]),
+        () => ListBuilder<BrandingSettingJsonldBrandingSettingRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(IdentityDtoNotificationWrite)]),
+        () => ListBuilder<IdentityDtoNotificationWrite>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SubscriberJsonldSubscriberRead)]),
+        () => ListBuilder<SubscriberJsonldSubscriberRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(NotificationJsonldNotificationRead)]),
+        () => ListBuilder<NotificationJsonldNotificationRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TileContentDto)]),
+        () => ListBuilder<TileContentDto>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
+        () => ListBuilder<ConstraintViolationViolationsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
+        () => ListBuilder<ResolvedTileDtoJsonld>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TileRedirectMenuLink)]),
+        () => ListBuilder<TileRedirectMenuLink>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
+        () => ListBuilder<ResolvedBlockDtoJsonld>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DataPartDtoNotificationWrite)]),
+        () => ListBuilder<DataPartDtoNotificationWrite>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(IdentityDtoJsonldNotificationRead)]),
+        () => ListBuilder<IdentityDtoJsonldNotificationRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BrandingSettingJsonldDiscoveryReadBrandingSettingRead)]),
+        () => ListBuilder<BrandingSettingJsonldDiscoveryReadBrandingSettingRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HydraCollectionBaseSchemaNoPaginationSearchMappingInner)]),
+        () => ListBuilder<HydraCollectionBaseSchemaNoPaginationSearchMappingInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
         () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PointOfInterestJsonldPoiRead)]),
+        () => ListBuilder<PointOfInterestJsonldPoiRead>(),
       )
       ..add(GeoPoint.serializer)
       ..add(HydraCollectionBaseSchema.serializer)

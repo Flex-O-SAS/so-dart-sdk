@@ -96,8 +96,9 @@ class _$PublishedTenantHomeConfigurationJsonldSerializer implements PrimitiveSer
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@id':
@@ -110,8 +111,9 @@ class _$PublishedTenantHomeConfigurationJsonldSerializer implements PrimitiveSer
         case r'version':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.version.replace(valueDes);
           break;
         case r'@type':
@@ -149,4 +151,5 @@ class _$PublishedTenantHomeConfigurationJsonldSerializer implements PrimitiveSer
     return result.build();
   }
 }
+
 

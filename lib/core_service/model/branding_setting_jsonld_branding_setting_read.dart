@@ -260,8 +260,9 @@ class _$BrandingSettingJsonldBrandingSettingReadSerializer implements PrimitiveS
         case r'iconDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconDarkUrl = valueDes;
           break;
         case r'primaryColor':
@@ -281,8 +282,9 @@ class _$BrandingSettingJsonldBrandingSettingReadSerializer implements PrimitiveS
         case r'logoDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoDarkUrl = valueDes;
           break;
         case r'themeMode':
@@ -323,8 +325,9 @@ class _$BrandingSettingJsonldBrandingSettingReadSerializer implements PrimitiveS
         case r'logoUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoUrl = valueDes;
           break;
         case r'primaryColorDark':
@@ -337,15 +340,17 @@ class _$BrandingSettingJsonldBrandingSettingReadSerializer implements PrimitiveS
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'warnColor':
@@ -397,6 +402,7 @@ class _$BrandingSettingJsonldBrandingSettingReadSerializer implements PrimitiveS
     return result.build();
   }
 }
+
 
 class BrandingSettingJsonldBrandingSettingReadThemeModeEnum extends EnumClass {
 

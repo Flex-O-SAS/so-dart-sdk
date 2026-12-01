@@ -96,7 +96,7 @@ class _$PointOfInterestJsonldPoiReadSerializer implements PrimitiveSerializer<Po
       yield r'point';
       yield serializers.serialize(
         object.point,
-        specifiedType: const FullType(JsonObject),
+        specifiedType: const FullType.nullable(JsonObject),
       );
     }
   }
@@ -146,15 +146,17 @@ class _$PointOfInterestJsonldPoiReadSerializer implements PrimitiveSerializer<Po
         case r'floorPlan':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.floorPlan = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@type':
@@ -167,8 +169,9 @@ class _$PointOfInterestJsonldPoiReadSerializer implements PrimitiveSerializer<Po
         case r'point':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(JsonObject),
-          ) as JsonObject;
+            specifiedType: const FullType.nullable(JsonObject),
+          ) as JsonObject?;
+          if (valueDes == null) continue;
           result.point = valueDes;
           break;
         default:
@@ -199,4 +202,5 @@ class _$PointOfInterestJsonldPoiReadSerializer implements PrimitiveSerializer<Po
     return result.build();
   }
 }
+
 

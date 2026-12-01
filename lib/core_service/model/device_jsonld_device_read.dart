@@ -120,8 +120,9 @@ class _$DeviceJsonldDeviceReadSerializer implements PrimitiveSerializer<DeviceJs
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'subscriber':
@@ -180,6 +181,7 @@ class _$DeviceJsonldDeviceReadSerializer implements PrimitiveSerializer<DeviceJs
     return result.build();
   }
 }
+
 
 class DeviceJsonldDeviceReadSource_Enum extends EnumClass {
 

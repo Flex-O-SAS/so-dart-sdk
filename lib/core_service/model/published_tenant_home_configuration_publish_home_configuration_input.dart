@@ -114,15 +114,17 @@ class _$PublishedTenantHomeConfigurationPublishHomeConfigurationInputSerializer 
         case r'blockOrder':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(PublishedTenantHomeConfigurationPublishHomeConfigurationInputBlockOrderEnum)]),
-          ) as BuiltList<PublishedTenantHomeConfigurationPublishHomeConfigurationInputBlockOrderEnum>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(PublishedTenantHomeConfigurationPublishHomeConfigurationInputBlockOrderEnum)]),
+          ) as BuiltList<PublishedTenantHomeConfigurationPublishHomeConfigurationInputBlockOrderEnum>?;
+          if (valueDes == null) continue;
           result.blockOrder.replace(valueDes);
           break;
         case r'tiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(TileContentDto)]),
-          ) as BuiltList<TileContentDto>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(TileContentDto)]),
+          ) as BuiltList<TileContentDto>?;
+          if (valueDes == null) continue;
           result.tiles.replace(valueDes);
           break;
         case r'expectedCurrentVersion':
@@ -136,8 +138,9 @@ class _$PublishedTenantHomeConfigurationPublishHomeConfigurationInputSerializer 
         case r'force':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.force = valueDes;
           break;
         default:
@@ -168,6 +171,7 @@ class _$PublishedTenantHomeConfigurationPublishHomeConfigurationInputSerializer 
     return result.build();
   }
 }
+
 
 class PublishedTenantHomeConfigurationPublishHomeConfigurationInputBlockOrderEnum extends EnumClass {
 

@@ -143,22 +143,25 @@ class _$PublishedSiteHomeConfigurationJsonldSerializer implements PrimitiveSeria
         case r'baselineTenantVersion':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.baselineTenantVersion.replace(valueDes);
           break;
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'blockOrderOverridden':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.blockOrderOverridden = valueDes;
           break;
         case r'@id':
@@ -171,22 +174,25 @@ class _$PublishedSiteHomeConfigurationJsonldSerializer implements PrimitiveSeria
         case r'overriddenFeatureKeys':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
           result.overriddenFeatureKeys.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'version':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.version.replace(valueDes);
           break;
         case r'@type':
@@ -224,4 +230,5 @@ class _$PublishedSiteHomeConfigurationJsonldSerializer implements PrimitiveSeria
     return result.build();
   }
 }
+
 

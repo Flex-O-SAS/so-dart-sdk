@@ -12,6 +12,7 @@ import 'package:so_dart_sdk/core_service/auth/oauth.dart';
 import 'package:so_dart_sdk/core_service/api/branding_setting_api.dart';
 import 'package:so_dart_sdk/core_service/api/device_api.dart';
 import 'package:so_dart_sdk/core_service/api/discovery_api.dart';
+import 'package:so_dart_sdk/core_service/api/email_verification_status_api.dart';
 import 'package:so_dart_sdk/core_service/api/go_bright_jwt_api.dart';
 import 'package:so_dart_sdk/core_service/api/notification_api.dart';
 import 'package:so_dart_sdk/core_service/api/personalization_api.dart';
@@ -129,6 +130,12 @@ class SoDartSdk {
   /// by doing that all interceptors will not be executed
   DiscoveryApi getDiscoveryApi() {
     return DiscoveryApi(dio, serializers);
+  }
+
+  /// Get EmailVerificationStatusApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  EmailVerificationStatusApi getEmailVerificationStatusApi() {
+    return EmailVerificationStatusApi(dio, serializers);
   }
 
   /// Get GoBrightJwtApi instance, base route and serializer can be overridden by a given but be careful,

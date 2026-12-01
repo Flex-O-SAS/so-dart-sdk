@@ -294,29 +294,33 @@ class _$BrandingSettingBrandingSettingWriteSerializer implements PrimitiveSerial
         case r'logoUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoUrl = valueDes;
           break;
         case r'logoDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoDarkUrl = valueDes;
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'iconDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconDarkUrl = valueDes;
           break;
         case r'themeMode':
@@ -354,6 +358,7 @@ class _$BrandingSettingBrandingSettingWriteSerializer implements PrimitiveSerial
     return result.build();
   }
 }
+
 
 class BrandingSettingBrandingSettingWriteThemeModeEnum extends EnumClass {
 

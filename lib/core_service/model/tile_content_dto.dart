@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:so_dart_sdk/core_service/model/tile_redirect.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -12,7 +13,7 @@ part 'tile_content_dto.g.dart';
 /// TileContentDto
 ///
 /// Properties:
-/// * [featureKey] 
+/// * [featureKey] - Built-in feature key, or \"custom_{uuid}\" for a custom tile.
 /// * [displayName] 
 /// * [status] 
 /// * [block] - set only for a shown tile
@@ -22,8 +23,10 @@ part 'tile_content_dto.g.dart';
 /// * [lucideIcon] 
 /// * [iconUrl] 
 /// * [featureFlagKey] - tenant scope only, ignored on a site
+/// * [redirect] 
 @BuiltValue()
 abstract class TileContentDto implements Built<TileContentDto, TileContentDtoBuilder> {
+  /// Built-in feature key, or \"custom_{uuid}\" for a custom tile.
   @BuiltValueField(wireName: r'featureKey')
   String? get featureKey;
 
@@ -57,6 +60,9 @@ abstract class TileContentDto implements Built<TileContentDto, TileContentDtoBui
   /// tenant scope only, ignored on a site
   @BuiltValueField(wireName: r'featureFlagKey')
   String? get featureFlagKey;
+
+  @BuiltValueField(wireName: r'redirect')
+  TileRedirect? get redirect;
 
   TileContentDto._();
 
@@ -151,6 +157,13 @@ class _$TileContentDtoSerializer implements PrimitiveSerializer<TileContentDto> 
         specifiedType: const FullType(String),
       );
     }
+    if (object.redirect != null) {
+      yield r'redirect';
+      yield serializers.serialize(
+        object.redirect,
+        specifiedType: const FullType.nullable(TileRedirect),
+      );
+    }
   }
 
   @override
@@ -177,22 +190,25 @@ class _$TileContentDtoSerializer implements PrimitiveSerializer<TileContentDto> 
         case r'featureKey':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.featureKey = valueDes;
           break;
         case r'displayName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.displayName = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(TileContentDtoStatusEnum),
-          ) as TileContentDtoStatusEnum;
+            specifiedType: const FullType.nullable(TileContentDtoStatusEnum),
+          ) as TileContentDtoStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'block':
@@ -206,44 +222,58 @@ class _$TileContentDtoSerializer implements PrimitiveSerializer<TileContentDto> 
         case r'position':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.position = valueDes;
           break;
         case r'color':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.color = valueDes;
           break;
         case r'backgroundColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.backgroundColor = valueDes;
           break;
         case r'lucideIcon':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.lucideIcon = valueDes;
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'featureFlagKey':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.featureFlagKey = valueDes;
+          break;
+        case r'redirect':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TileRedirect),
+          ) as TileRedirect?;
+          if (valueDes == null) continue;
+          result.redirect.replace(valueDes);
           break;
         default:
           unhandled.add(key);
@@ -274,6 +304,7 @@ class _$TileContentDtoSerializer implements PrimitiveSerializer<TileContentDto> 
   }
 }
 
+
 class TileContentDtoStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'shown')
@@ -291,18 +322,15 @@ class TileContentDtoStatusEnum extends EnumClass {
   static TileContentDtoStatusEnum valueOf(String name) => _$tileContentDtoStatusEnumValueOf(name);
 }
 
+/// set only for a shown tile
 class TileContentDtoBlockEnum extends EnumClass {
 
-  /// set only for a shown tile
   @BuiltValueEnumConst(wireName: r'catchline')
   static const TileContentDtoBlockEnum catchline = _$tileContentDtoBlockEnum_catchline;
-  /// set only for a shown tile
   @BuiltValueEnumConst(wireName: r'main_actions')
   static const TileContentDtoBlockEnum mainActions = _$tileContentDtoBlockEnum_mainActions;
-  /// set only for a shown tile
   @BuiltValueEnumConst(wireName: r'quick_actions')
   static const TileContentDtoBlockEnum quickActions = _$tileContentDtoBlockEnum_quickActions;
-  /// set only for a shown tile
   @BuiltValueEnumConst(wireName: r'news')
   static const TileContentDtoBlockEnum news = _$tileContentDtoBlockEnum_news;
 

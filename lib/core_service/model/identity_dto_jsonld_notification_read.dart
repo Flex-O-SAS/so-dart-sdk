@@ -118,15 +118,17 @@ class _$IdentityDtoJsonldNotificationReadSerializer implements PrimitiveSerializ
         case r'locale':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.locale = valueDes;
           break;
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.timezone = valueDes;
           break;
         default:
@@ -157,6 +159,7 @@ class _$IdentityDtoJsonldNotificationReadSerializer implements PrimitiveSerializ
     return result.build();
   }
 }
+
 
 class IdentityDtoJsonldNotificationReadTypeEnum extends EnumClass {
 

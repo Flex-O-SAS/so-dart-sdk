@@ -236,8 +236,9 @@ class _$SiteBrandingSettingJsonldBrandingSettingReadSerializer implements Primit
         case r'iconDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconDarkUrl = valueDes;
           break;
         case r'primaryColor':
@@ -257,8 +258,9 @@ class _$SiteBrandingSettingJsonldBrandingSettingReadSerializer implements Primit
         case r'logoDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoDarkUrl = valueDes;
           break;
         case r'themeMode':
@@ -285,15 +287,17 @@ class _$SiteBrandingSettingJsonldBrandingSettingReadSerializer implements Primit
         case r'logoUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoUrl = valueDes;
           break;
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'primaryColorDark':
@@ -306,15 +310,17 @@ class _$SiteBrandingSettingJsonldBrandingSettingReadSerializer implements Primit
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'warnColor':
@@ -366,6 +372,7 @@ class _$SiteBrandingSettingJsonldBrandingSettingReadSerializer implements Primit
     return result.build();
   }
 }
+
 
 class SiteBrandingSettingJsonldBrandingSettingReadThemeModeEnum extends EnumClass {
 

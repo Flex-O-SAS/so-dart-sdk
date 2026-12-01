@@ -68,6 +68,7 @@ class _$GeoPointSerializer implements PrimitiveSerializer<GeoPoint> {
   }
 }
 
+
 /// a concrete implementation of [GeoPoint], since [GeoPoint] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $GeoPoint implements GeoPoint, Built<$GeoPoint, $GeoPointBuilder> {

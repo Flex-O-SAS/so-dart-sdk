@@ -138,6 +138,7 @@ class _$DeviceDeviceWriteSerializer implements PrimitiveSerializer<DeviceDeviceW
   }
 }
 
+
 class DeviceDeviceWriteSource_Enum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'web')

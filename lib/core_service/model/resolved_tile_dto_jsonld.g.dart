@@ -91,6 +91,8 @@ class _$ResolvedTileDtoJsonld extends ResolvedTileDtoJsonld {
   final String? iconUrl;
   @override
   final String? featureFlagKey;
+  @override
+  final TileRedirect? redirect;
 
   factory _$ResolvedTileDtoJsonld(
           [void Function(ResolvedTileDtoJsonldBuilder)? updates]) =>
@@ -105,7 +107,8 @@ class _$ResolvedTileDtoJsonld extends ResolvedTileDtoJsonld {
       this.backgroundColor,
       this.lucideIcon,
       this.iconUrl,
-      this.featureFlagKey})
+      this.featureFlagKey,
+      this.redirect})
       : super._();
 
   @override
@@ -129,7 +132,8 @@ class _$ResolvedTileDtoJsonld extends ResolvedTileDtoJsonld {
         backgroundColor == other.backgroundColor &&
         lucideIcon == other.lucideIcon &&
         iconUrl == other.iconUrl &&
-        featureFlagKey == other.featureFlagKey;
+        featureFlagKey == other.featureFlagKey &&
+        redirect == other.redirect;
   }
 
   @override
@@ -144,6 +148,7 @@ class _$ResolvedTileDtoJsonld extends ResolvedTileDtoJsonld {
     _$hash = $jc(_$hash, lucideIcon.hashCode);
     _$hash = $jc(_$hash, iconUrl.hashCode);
     _$hash = $jc(_$hash, featureFlagKey.hashCode);
+    _$hash = $jc(_$hash, redirect.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -159,7 +164,8 @@ class _$ResolvedTileDtoJsonld extends ResolvedTileDtoJsonld {
           ..add('backgroundColor', backgroundColor)
           ..add('lucideIcon', lucideIcon)
           ..add('iconUrl', iconUrl)
-          ..add('featureFlagKey', featureFlagKey))
+          ..add('featureFlagKey', featureFlagKey)
+          ..add('redirect', redirect))
         .toString();
   }
 }
@@ -207,6 +213,11 @@ class ResolvedTileDtoJsonldBuilder
   set featureFlagKey(String? featureFlagKey) =>
       _$this._featureFlagKey = featureFlagKey;
 
+  TileRedirectBuilder? _redirect;
+  TileRedirectBuilder get redirect =>
+      _$this._redirect ??= new TileRedirectBuilder();
+  set redirect(TileRedirectBuilder? redirect) => _$this._redirect = redirect;
+
   ResolvedTileDtoJsonldBuilder() {
     ResolvedTileDtoJsonld._defaults(this);
   }
@@ -223,6 +234,7 @@ class ResolvedTileDtoJsonldBuilder
       _lucideIcon = $v.lucideIcon;
       _iconUrl = $v.iconUrl;
       _featureFlagKey = $v.featureFlagKey;
+      _redirect = $v.redirect?.toBuilder();
       _$v = null;
     }
     return this;
@@ -243,18 +255,32 @@ class ResolvedTileDtoJsonldBuilder
   ResolvedTileDtoJsonld build() => _build();
 
   _$ResolvedTileDtoJsonld _build() {
-    final _$result = _$v ??
-        new _$ResolvedTileDtoJsonld._(
-          featureKey: featureKey,
-          displayName: displayName,
-          status: status,
-          position: position,
-          color: color,
-          backgroundColor: backgroundColor,
-          lucideIcon: lucideIcon,
-          iconUrl: iconUrl,
-          featureFlagKey: featureFlagKey,
-        );
+    _$ResolvedTileDtoJsonld _$result;
+    try {
+      _$result = _$v ??
+          new _$ResolvedTileDtoJsonld._(
+            featureKey: featureKey,
+            displayName: displayName,
+            status: status,
+            position: position,
+            color: color,
+            backgroundColor: backgroundColor,
+            lucideIcon: lucideIcon,
+            iconUrl: iconUrl,
+            featureFlagKey: featureFlagKey,
+            redirect: _redirect?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'redirect';
+        _redirect?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'ResolvedTileDtoJsonld', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

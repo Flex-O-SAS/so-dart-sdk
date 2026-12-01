@@ -168,8 +168,9 @@ class _$ComputedHomeConfigurationJsonldSerializer implements PrimitiveSerializer
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'siteVersion':
@@ -190,29 +191,33 @@ class _$ComputedHomeConfigurationJsonldSerializer implements PrimitiveSerializer
         case r'tenantVersion':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.tenantVersion.replace(valueDes);
           break;
         case r'blocks':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
-          ) as BuiltList<ResolvedBlockDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
+          ) as BuiltList<ResolvedBlockDtoJsonld>?;
+          if (valueDes == null) continue;
           result.blocks.replace(valueDes);
           break;
         case r'siteOverridesApplied':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.siteOverridesApplied = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@type':
@@ -233,8 +238,9 @@ class _$ComputedHomeConfigurationJsonldSerializer implements PrimitiveSerializer
         case r'hiddenTiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
-          ) as BuiltList<ResolvedTileDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
+          ) as BuiltList<ResolvedTileDtoJsonld>?;
+          if (valueDes == null) continue;
           result.hiddenTiles.replace(valueDes);
           break;
         default:
@@ -265,4 +271,5 @@ class _$ComputedHomeConfigurationJsonldSerializer implements PrimitiveSerializer
     return result.build();
   }
 }
+
 

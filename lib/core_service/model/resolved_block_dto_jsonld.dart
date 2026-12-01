@@ -99,22 +99,25 @@ class _$ResolvedBlockDtoJsonldSerializer implements PrimitiveSerializer<Resolved
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ResolvedBlockDtoJsonldTypeEnum),
-          ) as ResolvedBlockDtoJsonldTypeEnum;
+            specifiedType: const FullType.nullable(ResolvedBlockDtoJsonldTypeEnum),
+          ) as ResolvedBlockDtoJsonldTypeEnum?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'position':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.position = valueDes;
           break;
         case r'tiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
-          ) as BuiltList<ResolvedTileDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
+          ) as BuiltList<ResolvedTileDtoJsonld>?;
+          if (valueDes == null) continue;
           result.tiles.replace(valueDes);
           break;
         default:
@@ -145,6 +148,7 @@ class _$ResolvedBlockDtoJsonldSerializer implements PrimitiveSerializer<Resolved
     return result.build();
   }
 }
+
 
 class ResolvedBlockDtoJsonldTypeEnum extends EnumClass {
 

@@ -107,29 +107,33 @@ class _$PointOfInterestPoiWriteJsonMergePatchSerializer implements PrimitiveSeri
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'floorPlan':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.floorPlan = valueDes;
           break;
         case r'point':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PointOfInterestPoiWritePoint),
-          ) as PointOfInterestPoiWritePoint;
+            specifiedType: const FullType.nullable(PointOfInterestPoiWritePoint),
+          ) as PointOfInterestPoiWritePoint?;
+          if (valueDes == null) continue;
           result.point.replace(valueDes);
           break;
         default:
@@ -160,4 +164,5 @@ class _$PointOfInterestPoiWriteJsonMergePatchSerializer implements PrimitiveSeri
     return result.build();
   }
 }
+
 

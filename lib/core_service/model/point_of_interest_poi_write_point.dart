@@ -116,3 +116,4 @@ class _$PointOfInterestPoiWritePointSerializer implements PrimitiveSerializer<Po
   }
 }
 
+

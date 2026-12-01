@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:so_dart_sdk/core_service/model/tile_redirect.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,6 +22,7 @@ part 'resolved_tile_dto_jsonld.g.dart';
 /// * [lucideIcon] 
 /// * [iconUrl] 
 /// * [featureFlagKey] 
+/// * [redirect] 
 @BuiltValue()
 abstract class ResolvedTileDtoJsonld implements Built<ResolvedTileDtoJsonld, ResolvedTileDtoJsonldBuilder> {
   @BuiltValueField(wireName: r'featureKey')
@@ -50,6 +52,9 @@ abstract class ResolvedTileDtoJsonld implements Built<ResolvedTileDtoJsonld, Res
 
   @BuiltValueField(wireName: r'featureFlagKey')
   String? get featureFlagKey;
+
+  @BuiltValueField(wireName: r'redirect')
+  TileRedirect? get redirect;
 
   ResolvedTileDtoJsonld._();
 
@@ -137,6 +142,13 @@ class _$ResolvedTileDtoJsonldSerializer implements PrimitiveSerializer<ResolvedT
         specifiedType: const FullType(String),
       );
     }
+    if (object.redirect != null) {
+      yield r'redirect';
+      yield serializers.serialize(
+        object.redirect,
+        specifiedType: const FullType.nullable(TileRedirect),
+      );
+    }
   }
 
   @override
@@ -163,65 +175,82 @@ class _$ResolvedTileDtoJsonldSerializer implements PrimitiveSerializer<ResolvedT
         case r'featureKey':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.featureKey = valueDes;
           break;
         case r'displayName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.displayName = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ResolvedTileDtoJsonldStatusEnum),
-          ) as ResolvedTileDtoJsonldStatusEnum;
+            specifiedType: const FullType.nullable(ResolvedTileDtoJsonldStatusEnum),
+          ) as ResolvedTileDtoJsonldStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'position':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.position = valueDes;
           break;
         case r'color':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.color = valueDes;
           break;
         case r'backgroundColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.backgroundColor = valueDes;
           break;
         case r'lucideIcon':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.lucideIcon = valueDes;
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'featureFlagKey':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.featureFlagKey = valueDes;
+          break;
+        case r'redirect':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TileRedirect),
+          ) as TileRedirect?;
+          if (valueDes == null) continue;
+          result.redirect.replace(valueDes);
           break;
         default:
           unhandled.add(key);
@@ -251,6 +280,7 @@ class _$ResolvedTileDtoJsonldSerializer implements PrimitiveSerializer<ResolvedT
     return result.build();
   }
 }
+
 
 class ResolvedTileDtoJsonldStatusEnum extends EnumClass {
 

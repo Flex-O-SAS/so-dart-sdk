@@ -80,6 +80,7 @@ class _$HydraItemBaseSchemaSerializer implements PrimitiveSerializer<HydraItemBa
   }
 }
 
+
 /// a concrete implementation of [HydraItemBaseSchema], since [HydraItemBaseSchema] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $HydraItemBaseSchema implements HydraItemBaseSchema, Built<$HydraItemBaseSchema, $HydraItemBaseSchemaBuilder> {
@@ -125,8 +126,9 @@ class _$$HydraItemBaseSchemaSerializer implements PrimitiveSerializer<$HydraItem
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@id':

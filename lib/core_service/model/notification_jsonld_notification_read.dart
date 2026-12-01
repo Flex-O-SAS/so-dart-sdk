@@ -235,15 +235,17 @@ class _$NotificationJsonldNotificationReadSerializer implements PrimitiveSeriali
         case r'template':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.template = valueDes;
           break;
         case r'metadata':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(JsonObject),
-          ) as JsonObject;
+            specifiedType: const FullType.nullable(JsonObject),
+          ) as JsonObject?;
+          if (valueDes == null) continue;
           result.metadata = valueDes;
           break;
         case r'@id':
@@ -256,43 +258,49 @@ class _$NotificationJsonldNotificationReadSerializer implements PrimitiveSeriali
         case r'subject':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.subject = valueDes;
           break;
         case r'sentAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.sentAt = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(NotificationJsonldNotificationReadTypeEnum),
-          ) as NotificationJsonldNotificationReadTypeEnum;
+            specifiedType: const FullType.nullable(NotificationJsonldNotificationReadTypeEnum),
+          ) as NotificationJsonldNotificationReadTypeEnum?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'message':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.message = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'directMail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.directMail = valueDes;
           break;
         case r'sender':
@@ -306,29 +314,33 @@ class _$NotificationJsonldNotificationReadSerializer implements PrimitiveSeriali
         case r'recipients':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(IdentityDtoJsonldNotificationRead)]),
-          ) as BuiltList<IdentityDtoJsonldNotificationRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(IdentityDtoJsonldNotificationRead)]),
+          ) as BuiltList<IdentityDtoJsonldNotificationRead>?;
+          if (valueDes == null) continue;
           result.recipients.replace(valueDes);
           break;
         case r'isMarkdown':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isMarkdown = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'internalMessage':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.internalMessage = valueDes;
           break;
         case r'@type':
@@ -341,8 +353,9 @@ class _$NotificationJsonldNotificationReadSerializer implements PrimitiveSeriali
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(NotificationJsonldNotificationReadStatusEnum),
-          ) as NotificationJsonldNotificationReadStatusEnum;
+            specifiedType: const FullType.nullable(NotificationJsonldNotificationReadStatusEnum),
+          ) as NotificationJsonldNotificationReadStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         default:
@@ -373,6 +386,7 @@ class _$NotificationJsonldNotificationReadSerializer implements PrimitiveSeriali
     return result.build();
   }
 }
+
 
 class NotificationJsonldNotificationReadTypeEnum extends EnumClass {
 

@@ -207,92 +207,105 @@ class _$SiteBrandingSettingBrandingSettingWriteJsonMergePatchSerializer implemen
         case r'primaryColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.primaryColor = valueDes;
           break;
         case r'warnColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.warnColor = valueDes;
           break;
         case r'backgroundColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.backgroundColor = valueDes;
           break;
         case r'fontColor':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.fontColor = valueDes;
           break;
         case r'primaryColorDark':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.primaryColorDark = valueDes;
           break;
         case r'backgroundColorDark':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.backgroundColorDark = valueDes;
           break;
         case r'warnColorDark':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.warnColorDark = valueDes;
           break;
         case r'fontColorDark':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.fontColorDark = valueDes;
           break;
         case r'logoUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoUrl = valueDes;
           break;
         case r'logoDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoDarkUrl = valueDes;
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'iconDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconDarkUrl = valueDes;
           break;
         case r'themeMode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(SiteBrandingSettingBrandingSettingWriteJsonMergePatchThemeModeEnum),
-          ) as SiteBrandingSettingBrandingSettingWriteJsonMergePatchThemeModeEnum;
+            specifiedType: const FullType.nullable(SiteBrandingSettingBrandingSettingWriteJsonMergePatchThemeModeEnum),
+          ) as SiteBrandingSettingBrandingSettingWriteJsonMergePatchThemeModeEnum?;
+          if (valueDes == null) continue;
           result.themeMode = valueDes;
           break;
         default:
@@ -323,6 +336,7 @@ class _$SiteBrandingSettingBrandingSettingWriteJsonMergePatchSerializer implemen
     return result.build();
   }
 }
+
 
 class SiteBrandingSettingBrandingSettingWriteJsonMergePatchThemeModeEnum extends EnumClass {
 

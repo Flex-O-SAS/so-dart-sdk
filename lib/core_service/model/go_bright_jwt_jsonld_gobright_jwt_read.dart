@@ -108,8 +108,9 @@ class _$GoBrightJwtJsonldGobrightJwtReadSerializer implements PrimitiveSerialize
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@id':
@@ -129,15 +130,17 @@ class _$GoBrightJwtJsonldGobrightJwtReadSerializer implements PrimitiveSerialize
         case r'expiresAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.expiresAt = valueDes;
           break;
         case r'token':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.token = valueDes;
           break;
         default:
@@ -168,4 +171,5 @@ class _$GoBrightJwtJsonldGobrightJwtReadSerializer implements PrimitiveSerialize
     return result.build();
   }
 }
+
 

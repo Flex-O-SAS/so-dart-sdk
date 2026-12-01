@@ -38,6 +38,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(DeviceJsonldDeviceRead.serializer)
       ..add(DeviceJsonldDeviceReadSource_Enum.serializer)
       ..add(DiscoveryJsonldDiscoveryReadBrandingSettingRead.serializer)
+      ..add(EmailVerificationStatusJsonld.serializer)
+      ..add(EmailVerificationStatusSendEmailVerificationInput.serializer)
+      ..add(EmailVerificationStatusVerifyEmailVerificationInputJsonMergePatch
+          .serializer)
       ..add(Error.serializer)
       ..add(ErrorJsonld.serializer)
       ..add(GoBrightJwtJsonldGobrightJwtRead.serializer)
@@ -95,6 +99,15 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(TileContentDto.serializer)
       ..add(TileContentDtoBlockEnum.serializer)
       ..add(TileContentDtoStatusEnum.serializer)
+      ..add(TileMultipleLinkRedirect.serializer)
+      ..add(TileRedirect.serializer)
+      ..add(TileRedirectGroup.serializer)
+      ..add(TileRedirectLink.serializer)
+      ..add(TileRedirectLinkedComponent.serializer)
+      ..add(TileRedirectMenuLink.serializer)
+      ..add(TileRedirectOpenIn.serializer)
+      ..add(TileRedirectType.serializer)
+      ..add(TileSingleLinkRedirect.serializer)
       ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(BrandingSettingJsonldBrandingSettingRead)]),
@@ -209,6 +222,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(BuiltList,
               const [const FullType(SubscriberJsonldSubscriberRead)]),
           () => new ListBuilder<SubscriberJsonldSubscriberRead>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(TileRedirectGroup)]),
+          () => new ListBuilder<TileRedirectGroup>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(TileRedirectMenuLink)]),
+          () => new ListBuilder<TileRedirectMenuLink>())
       ..addBuilderFactory(
           const FullType(
               BuiltMap, const [const FullType(String), const FullType(String)]),

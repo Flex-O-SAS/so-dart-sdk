@@ -119,15 +119,17 @@ class _$HomeConfigurationVersionJsonldSerializer implements PrimitiveSerializer<
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'siteVersion':
@@ -148,8 +150,9 @@ class _$HomeConfigurationVersionJsonldSerializer implements PrimitiveSerializer<
         case r'tenantVersion':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.tenantVersion.replace(valueDes);
           break;
         case r'@type':
@@ -187,4 +190,5 @@ class _$HomeConfigurationVersionJsonldSerializer implements PrimitiveSerializer<
     return result.build();
   }
 }
+
 

@@ -135,8 +135,9 @@ class _$TenantHomeConfigurationJsonldSerializer implements PrimitiveSerializer<T
         case r'unavailableTiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
-          ) as BuiltList<ResolvedTileDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
+          ) as BuiltList<ResolvedTileDtoJsonld>?;
+          if (valueDes == null) continue;
           result.unavailableTiles.replace(valueDes);
           break;
         case r'@id':
@@ -149,22 +150,25 @@ class _$TenantHomeConfigurationJsonldSerializer implements PrimitiveSerializer<T
         case r'tenantVersion':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDtoJsonld),
-          ) as ConfigurationVersionDtoJsonld;
+            specifiedType: const FullType.nullable(ConfigurationVersionDtoJsonld),
+          ) as ConfigurationVersionDtoJsonld?;
+          if (valueDes == null) continue;
           result.tenantVersion.replace(valueDes);
           break;
         case r'blocks':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
-          ) as BuiltList<ResolvedBlockDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
+          ) as BuiltList<ResolvedBlockDtoJsonld>?;
+          if (valueDes == null) continue;
           result.blocks.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@type':
@@ -177,8 +181,9 @@ class _$TenantHomeConfigurationJsonldSerializer implements PrimitiveSerializer<T
         case r'hiddenTiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
-          ) as BuiltList<ResolvedTileDtoJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ResolvedTileDtoJsonld)]),
+          ) as BuiltList<ResolvedTileDtoJsonld>?;
+          if (valueDes == null) continue;
           result.hiddenTiles.replace(valueDes);
           break;
         default:
@@ -209,4 +214,5 @@ class _$TenantHomeConfigurationJsonldSerializer implements PrimitiveSerializer<T
     return result.build();
   }
 }
+
 

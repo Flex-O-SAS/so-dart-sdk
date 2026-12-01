@@ -100,15 +100,17 @@ class _$DataPartDtoNotificationWriteSerializer implements PrimitiveSerializer<Da
         case r'filename':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.filename = valueDes;
           break;
         case r'contentType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.contentType = valueDes;
           break;
         default:
@@ -139,4 +141,5 @@ class _$DataPartDtoNotificationWriteSerializer implements PrimitiveSerializer<Da
     return result.build();
   }
 }
+
 

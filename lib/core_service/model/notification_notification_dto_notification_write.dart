@@ -181,29 +181,33 @@ class _$NotificationNotificationDtoNotificationWriteSerializer implements Primit
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(NotificationNotificationDtoNotificationWriteTypeEnum),
-          ) as NotificationNotificationDtoNotificationWriteTypeEnum;
+            specifiedType: const FullType.nullable(NotificationNotificationDtoNotificationWriteTypeEnum),
+          ) as NotificationNotificationDtoNotificationWriteTypeEnum?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'message':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.message = valueDes;
           break;
         case r'metadata':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltMap, [FullType(String), FullType(String)]),
-          ) as BuiltMap<String, String>;
+            specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType(String)]),
+          ) as BuiltMap<String, String>?;
+          if (valueDes == null) continue;
           result.metadata.replace(valueDes);
           break;
         case r'to':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(IdentityDtoNotificationWrite)]),
-          ) as BuiltList<IdentityDtoNotificationWrite>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(IdentityDtoNotificationWrite)]),
+          ) as BuiltList<IdentityDtoNotificationWrite>?;
+          if (valueDes == null) continue;
           result.to.replace(valueDes);
           break;
         case r'from':
@@ -217,15 +221,17 @@ class _$NotificationNotificationDtoNotificationWriteSerializer implements Primit
         case r'attachments':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(DataPartDtoNotificationWrite)]),
-          ) as BuiltList<DataPartDtoNotificationWrite>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(DataPartDtoNotificationWrite)]),
+          ) as BuiltList<DataPartDtoNotificationWrite>?;
+          if (valueDes == null) continue;
           result.attachments.replace(valueDes);
           break;
         case r'template':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.template = valueDes;
           break;
         case r'isMarkdown':
@@ -272,6 +278,7 @@ class _$NotificationNotificationDtoNotificationWriteSerializer implements Primit
     return result.build();
   }
 }
+
 
 class NotificationNotificationDtoNotificationWriteTypeEnum extends EnumClass {
 

@@ -126,7 +126,7 @@ class PersonalizationApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/personalization/sites/{site}/config-version'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/personalization/sites/{site}/config-version'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -201,7 +201,7 @@ class PersonalizationApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/personalization/admin/sites/{site}/homepage-config'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/personalization/admin/sites/{site}/homepage-config'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -278,7 +278,7 @@ class PersonalizationApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/personalization/admin/sites/{site}/homepage-config/versions'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/personalization/admin/sites/{site}/homepage-config/versions'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{

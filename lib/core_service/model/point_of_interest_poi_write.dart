@@ -117,15 +117,17 @@ class _$PointOfInterestPoiWriteSerializer implements PrimitiveSerializer<PointOf
         case r'floorPlan':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.floorPlan = valueDes;
           break;
         case r'point':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PointOfInterestPoiWritePoint),
-          ) as PointOfInterestPoiWritePoint;
+            specifiedType: const FullType.nullable(PointOfInterestPoiWritePoint),
+          ) as PointOfInterestPoiWritePoint?;
+          if (valueDes == null) continue;
           result.point.replace(valueDes);
           break;
         default:
@@ -156,4 +158,5 @@ class _$PointOfInterestPoiWriteSerializer implements PrimitiveSerializer<PointOf
     return result.build();
   }
 }
+
 

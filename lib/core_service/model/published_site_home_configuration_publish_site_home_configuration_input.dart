@@ -126,22 +126,25 @@ class _$PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputSerialize
         case r'baseTenantVersion':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ConfigurationVersionDto),
-          ) as ConfigurationVersionDto;
+            specifiedType: const FullType.nullable(ConfigurationVersionDto),
+          ) as ConfigurationVersionDto?;
+          if (valueDes == null) continue;
           result.baseTenantVersion.replace(valueDes);
           break;
         case r'blockOrder':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputBlockOrderEnum)]),
-          ) as BuiltList<PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputBlockOrderEnum>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputBlockOrderEnum)]),
+          ) as BuiltList<PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputBlockOrderEnum>?;
+          if (valueDes == null) continue;
           result.blockOrder.replace(valueDes);
           break;
         case r'tiles':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(TileContentDto)]),
-          ) as BuiltList<TileContentDto>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(TileContentDto)]),
+          ) as BuiltList<TileContentDto>?;
+          if (valueDes == null) continue;
           result.tiles.replace(valueDes);
           break;
         case r'expectedCurrentVersion':
@@ -155,8 +158,9 @@ class _$PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputSerialize
         case r'force':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.force = valueDes;
           break;
         default:
@@ -187,6 +191,7 @@ class _$PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputSerialize
     return result.build();
   }
 }
+
 
 class PublishedSiteHomeConfigurationPublishSiteHomeConfigurationInputBlockOrderEnum extends EnumClass {
 

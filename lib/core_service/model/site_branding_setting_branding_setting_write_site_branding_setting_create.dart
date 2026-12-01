@@ -200,8 +200,9 @@ class _$SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreateSerializ
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.site = valueDes;
           break;
         case r'primaryColor':
@@ -263,29 +264,33 @@ class _$SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreateSerializ
         case r'logoUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoUrl = valueDes;
           break;
         case r'logoDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.logoDarkUrl = valueDes;
           break;
         case r'iconUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconUrl = valueDes;
           break;
         case r'iconDarkUrl':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.iconDarkUrl = valueDes;
           break;
         case r'themeMode':
@@ -323,6 +328,7 @@ class _$SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreateSerializ
     return result.build();
   }
 }
+
 
 class SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreateThemeModeEnum extends EnumClass {
 

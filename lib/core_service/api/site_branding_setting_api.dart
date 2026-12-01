@@ -48,7 +48,7 @@ class SiteBrandingSettingApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
@@ -95,7 +95,7 @@ class SiteBrandingSettingApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -172,7 +172,7 @@ class SiteBrandingSettingApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', encodeQueryParameter(_serializers, site, const FullType(int)).toString());
+    final _path = r'/api/branding_settings/default/sites/{site}'.replaceAll('{' r'site' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, site, const FullType(int)).toString()),);
     final _options = Options(
       method: r'PATCH',
       headers: <String, dynamic>{

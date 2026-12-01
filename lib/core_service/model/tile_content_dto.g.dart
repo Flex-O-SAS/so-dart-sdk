@@ -155,6 +155,8 @@ class _$TileContentDto extends TileContentDto {
   final String? iconUrl;
   @override
   final String? featureFlagKey;
+  @override
+  final TileRedirect? redirect;
 
   factory _$TileContentDto([void Function(TileContentDtoBuilder)? updates]) =>
       (new TileContentDtoBuilder()..update(updates))._build();
@@ -169,7 +171,8 @@ class _$TileContentDto extends TileContentDto {
       this.backgroundColor,
       this.lucideIcon,
       this.iconUrl,
-      this.featureFlagKey})
+      this.featureFlagKey,
+      this.redirect})
       : super._();
 
   @override
@@ -193,7 +196,8 @@ class _$TileContentDto extends TileContentDto {
         backgroundColor == other.backgroundColor &&
         lucideIcon == other.lucideIcon &&
         iconUrl == other.iconUrl &&
-        featureFlagKey == other.featureFlagKey;
+        featureFlagKey == other.featureFlagKey &&
+        redirect == other.redirect;
   }
 
   @override
@@ -209,6 +213,7 @@ class _$TileContentDto extends TileContentDto {
     _$hash = $jc(_$hash, lucideIcon.hashCode);
     _$hash = $jc(_$hash, iconUrl.hashCode);
     _$hash = $jc(_$hash, featureFlagKey.hashCode);
+    _$hash = $jc(_$hash, redirect.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -225,7 +230,8 @@ class _$TileContentDto extends TileContentDto {
           ..add('backgroundColor', backgroundColor)
           ..add('lucideIcon', lucideIcon)
           ..add('iconUrl', iconUrl)
-          ..add('featureFlagKey', featureFlagKey))
+          ..add('featureFlagKey', featureFlagKey)
+          ..add('redirect', redirect))
         .toString();
   }
 }
@@ -276,6 +282,11 @@ class TileContentDtoBuilder
   set featureFlagKey(String? featureFlagKey) =>
       _$this._featureFlagKey = featureFlagKey;
 
+  TileRedirectBuilder? _redirect;
+  TileRedirectBuilder get redirect =>
+      _$this._redirect ??= new TileRedirectBuilder();
+  set redirect(TileRedirectBuilder? redirect) => _$this._redirect = redirect;
+
   TileContentDtoBuilder() {
     TileContentDto._defaults(this);
   }
@@ -293,6 +304,7 @@ class TileContentDtoBuilder
       _lucideIcon = $v.lucideIcon;
       _iconUrl = $v.iconUrl;
       _featureFlagKey = $v.featureFlagKey;
+      _redirect = $v.redirect?.toBuilder();
       _$v = null;
     }
     return this;
@@ -313,19 +325,33 @@ class TileContentDtoBuilder
   TileContentDto build() => _build();
 
   _$TileContentDto _build() {
-    final _$result = _$v ??
-        new _$TileContentDto._(
-          featureKey: featureKey,
-          displayName: displayName,
-          status: status,
-          block: block,
-          position: position,
-          color: color,
-          backgroundColor: backgroundColor,
-          lucideIcon: lucideIcon,
-          iconUrl: iconUrl,
-          featureFlagKey: featureFlagKey,
-        );
+    _$TileContentDto _$result;
+    try {
+      _$result = _$v ??
+          new _$TileContentDto._(
+            featureKey: featureKey,
+            displayName: displayName,
+            status: status,
+            block: block,
+            position: position,
+            color: color,
+            backgroundColor: backgroundColor,
+            lucideIcon: lucideIcon,
+            iconUrl: iconUrl,
+            featureFlagKey: featureFlagKey,
+            redirect: _redirect?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'redirect';
+        _redirect?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'TileContentDto', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

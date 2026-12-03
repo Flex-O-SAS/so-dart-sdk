@@ -26,6 +26,9 @@ import 'package:so_dart_sdk/connect/model/create_reservation_access_body.dart';
 import 'package:so_dart_sdk/connect/model/delete_reservation_access_body.dart';
 import 'package:so_dart_sdk/connect/model/devices_unlock_post_request.dart';
 import 'package:so_dart_sdk/connect/model/error_response.dart';
+import 'package:so_dart_sdk/connect/model/event_stats.dart';
+import 'package:so_dart_sdk/connect/model/event_stats_by_mode_outcome_value.dart';
+import 'package:so_dart_sdk/connect/model/event_stats_by_site_metrics_value.dart';
 import 'package:so_dart_sdk/connect/model/menu_list_dto.dart';
 import 'package:so_dart_sdk/connect/model/menu_list_dto_menus_inner.dart';
 import 'package:so_dart_sdk/connect/model/menu_list_dto_menus_inner_items_inner.dart';
@@ -68,6 +71,9 @@ part 'serializers.g.dart';
   DeleteReservationAccessBody,
   DevicesUnlockPostRequest,
   ErrorResponse,
+  EventStats,
+  EventStatsByModeOutcomeValue,
+  EventStatsBySiteMetricsValue,
   MenuListDto,
   MenuListDtoMenusInner,
   MenuListDtoMenusInnerItemsInner,
@@ -97,6 +103,14 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SiteAccessGroupDto)]),
+        () => ListBuilder<SiteAccessGroupDto>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BoxListDtoInner)]),
+        () => ListBuilder<BoxListDtoInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ProviderResponseInner)]),
         () => ListBuilder<ProviderResponseInner>(),
       )
@@ -125,16 +139,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ZoneDto>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(SiteAccessGroupDto)]),
-        () => ListBuilder<SiteAccessGroupDto>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AccessDeviceDto)]),
         () => ListBuilder<AccessDeviceDto>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BoxListDtoInner)]),
-        () => ListBuilder<BoxListDtoInner>(),
+        const FullType(BuiltMap, [FullType(String), FullType(int)]),
+        () => MapBuilder<String, int>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PrinterPoolDto)]),

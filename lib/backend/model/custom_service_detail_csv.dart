@@ -54,7 +54,8 @@ abstract class CustomServiceDetailCsv implements Built<CustomServiceDetailCsv, C
   factory CustomServiceDetailCsv([void updates(CustomServiceDetailCsvBuilder b)]) = _$CustomServiceDetailCsv;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomServiceDetailCsvBuilder b) => b;
+  static void _defaults(CustomServiceDetailCsvBuilder b) => b
+      ..isRecurrent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomServiceDetailCsv> get serializer => _$CustomServiceDetailCsvSerializer();

@@ -64,8 +64,11 @@ abstract class RuleCsvRuleRead implements Built<RuleCsvRuleRead, RuleCsvRuleRead
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleCsvRuleReadBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleCsvRuleReadRuleTypeEnum.valueOf('Booking')
-      ..ruleAction = RuleCsvRuleReadRuleActionEnum.valueOf('DenyBooking');
+      ..ruleAction = RuleCsvRuleReadRuleActionEnum.valueOf('DenyBooking')
+      ..managed = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<RuleCsvRuleRead> get serializer => _$RuleCsvRuleReadSerializer();

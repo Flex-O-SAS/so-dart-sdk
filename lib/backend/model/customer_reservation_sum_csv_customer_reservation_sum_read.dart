@@ -30,7 +30,9 @@ abstract class CustomerReservationSumCsvCustomerReservationSumRead implements Bu
   factory CustomerReservationSumCsvCustomerReservationSumRead([void updates(CustomerReservationSumCsvCustomerReservationSumReadBuilder b)]) = _$CustomerReservationSumCsvCustomerReservationSumRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationSumCsvCustomerReservationSumReadBuilder b) => b;
+  static void _defaults(CustomerReservationSumCsvCustomerReservationSumReadBuilder b) => b
+      ..count = 0
+      ..services = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationSumCsvCustomerReservationSumRead> get serializer => _$CustomerReservationSumCsvCustomerReservationSumReadSerializer();

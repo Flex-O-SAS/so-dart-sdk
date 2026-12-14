@@ -73,7 +73,8 @@ abstract class IndividualIndividualSearch implements Built<IndividualIndividualS
   factory IndividualIndividualSearch([void updates(IndividualIndividualSearchBuilder b)]) = _$IndividualIndividualSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(IndividualIndividualSearchBuilder b) => b;
+  static void _defaults(IndividualIndividualSearchBuilder b) => b
+      ..isPresent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<IndividualIndividualSearch> get serializer => _$IndividualIndividualSearchSerializer();

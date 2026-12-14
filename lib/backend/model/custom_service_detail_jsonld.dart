@@ -54,7 +54,8 @@ abstract class CustomServiceDetailJsonld implements Built<CustomServiceDetailJso
   factory CustomServiceDetailJsonld([void updates(CustomServiceDetailJsonldBuilder b)]) = _$CustomServiceDetailJsonld;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomServiceDetailJsonldBuilder b) => b;
+  static void _defaults(CustomServiceDetailJsonldBuilder b) => b
+      ..isRecurrent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomServiceDetailJsonld> get serializer => _$CustomServiceDetailJsonldSerializer();

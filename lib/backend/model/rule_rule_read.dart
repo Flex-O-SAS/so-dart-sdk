@@ -64,8 +64,11 @@ abstract class RuleRuleRead implements Built<RuleRuleRead, RuleRuleReadBuilder> 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleReadBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleReadRuleTypeEnum.valueOf('Booking')
-      ..ruleAction = RuleRuleReadRuleActionEnum.valueOf('DenyBooking');
+      ..ruleAction = RuleRuleReadRuleActionEnum.valueOf('DenyBooking')
+      ..managed = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<RuleRuleRead> get serializer => _$RuleRuleReadSerializer();

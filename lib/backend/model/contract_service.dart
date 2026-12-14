@@ -147,8 +147,11 @@ abstract class ContractService implements Built<ContractService, ContractService
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(ContractServiceBuilder b) => b
+      ..fees = 0
       ..quantity = 1
-      ..type = 1;
+      ..type = 1
+      ..isRecurrent = false
+      ..reduction = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<ContractService> get serializer => _$ContractServiceSerializer();

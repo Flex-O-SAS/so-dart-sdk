@@ -41,7 +41,8 @@ abstract class DomainAutomapperJsonldDomainAutomapperSearch implements HydraItem
   factory DomainAutomapperJsonldDomainAutomapperSearch([void updates(DomainAutomapperJsonldDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperJsonldDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperJsonldDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperJsonldDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperJsonldDomainAutomapperSearch> get serializer => _$DomainAutomapperJsonldDomainAutomapperSearchSerializer();

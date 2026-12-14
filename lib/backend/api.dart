@@ -9,6 +9,7 @@ import 'package:so_dart_sdk/backend/auth/api_key_auth.dart';
 import 'package:so_dart_sdk/backend/auth/basic_auth.dart';
 import 'package:so_dart_sdk/backend/auth/bearer_auth.dart';
 import 'package:so_dart_sdk/backend/auth/oauth.dart';
+import 'package:so_dart_sdk/backend/api/badge_identification_api.dart';
 import 'package:so_dart_sdk/backend/api/center_api.dart';
 import 'package:so_dart_sdk/backend/api/center_contact_api.dart';
 import 'package:so_dart_sdk/backend/api/commitment_api.dart';
@@ -25,9 +26,13 @@ import 'package:so_dart_sdk/backend/api/expression_api.dart';
 import 'package:so_dart_sdk/backend/api/guarantees_calculation_rules_api.dart';
 import 'package:so_dart_sdk/backend/api/happening_api.dart';
 import 'package:so_dart_sdk/backend/api/individual_api.dart';
+import 'package:so_dart_sdk/backend/api/individual_site_api.dart';
 import 'package:so_dart_sdk/backend/api/invoice_api.dart';
+import 'package:so_dart_sdk/backend/api/item_api.dart';
+import 'package:so_dart_sdk/backend/api/item_assignment_api.dart';
 import 'package:so_dart_sdk/backend/api/language_api.dart';
 import 'package:so_dart_sdk/backend/api/opportunity_api.dart';
+import 'package:so_dart_sdk/backend/api/role_api.dart';
 import 'package:so_dart_sdk/backend/api/rule_api.dart';
 import 'package:so_dart_sdk/backend/api/rule_variable_api.dart';
 import 'package:so_dart_sdk/backend/api/service_api.dart';
@@ -130,6 +135,12 @@ class SoDartSdk {
     }
   }
 
+  /// Get BadgeIdentificationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BadgeIdentificationApi getBadgeIdentificationApi() {
+    return BadgeIdentificationApi(dio, serializers);
+  }
+
   /// Get CenterApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   CenterApi getCenterApi() {
@@ -226,10 +237,28 @@ class SoDartSdk {
     return IndividualApi(dio, serializers);
   }
 
+  /// Get IndividualSiteApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  IndividualSiteApi getIndividualSiteApi() {
+    return IndividualSiteApi(dio, serializers);
+  }
+
   /// Get InvoiceApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   InvoiceApi getInvoiceApi() {
     return InvoiceApi(dio, serializers);
+  }
+
+  /// Get ItemApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ItemApi getItemApi() {
+    return ItemApi(dio, serializers);
+  }
+
+  /// Get ItemAssignmentApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ItemAssignmentApi getItemAssignmentApi() {
+    return ItemAssignmentApi(dio, serializers);
   }
 
   /// Get LanguageApi instance, base route and serializer can be overridden by a given but be careful,
@@ -242,6 +271,12 @@ class SoDartSdk {
   /// by doing that all interceptors will not be executed
   OpportunityApi getOpportunityApi() {
     return OpportunityApi(dio, serializers);
+  }
+
+  /// Get RoleApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RoleApi getRoleApi() {
+    return RoleApi(dio, serializers);
   }
 
   /// Get RuleApi instance, base route and serializer can be overridden by a given but be careful,

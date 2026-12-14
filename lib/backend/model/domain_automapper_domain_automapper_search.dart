@@ -36,7 +36,8 @@ abstract class DomainAutomapperDomainAutomapperSearch implements Built<DomainAut
   factory DomainAutomapperDomainAutomapperSearch([void updates(DomainAutomapperDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperDomainAutomapperSearch> get serializer => _$DomainAutomapperDomainAutomapperSearchSerializer();

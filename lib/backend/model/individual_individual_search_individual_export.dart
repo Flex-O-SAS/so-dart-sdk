@@ -73,7 +73,8 @@ abstract class IndividualIndividualSearchIndividualExport implements Built<Indiv
   factory IndividualIndividualSearchIndividualExport([void updates(IndividualIndividualSearchIndividualExportBuilder b)]) = _$IndividualIndividualSearchIndividualExport;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(IndividualIndividualSearchIndividualExportBuilder b) => b;
+  static void _defaults(IndividualIndividualSearchIndividualExportBuilder b) => b
+      ..isPresent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<IndividualIndividualSearchIndividualExport> get serializer => _$IndividualIndividualSearchIndividualExportSerializer();

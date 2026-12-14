@@ -32,12 +32,17 @@ class StaffApi {
   ///
   /// Parameters:
   /// * [page] - The collection page number
+  /// * [itemsPerPage] - The number of items per page
   /// * [firstname] - 
   /// * [lastname] - 
+  /// * [staffCentersPeriodCenter] - 
+  /// * [staffCentersPeriodCenterLeftSquareBracketRightSquareBracket] - 
+  /// * [staffAccountPeriodIsActive] - 
   /// * [reference] - 
   /// * [referenceLeftSquareBracketRightSquareBracket] - 
   /// * [id] - 
   /// * [idLeftSquareBracketRightSquareBracket] - 
+  /// * [name] - Staff name
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -49,12 +54,17 @@ class StaffApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ApiStaffGetCollection200Response>> apiStaffGetCollection({ 
     int? page = 1,
+    int? itemsPerPage = 30,
     String? firstname,
     String? lastname,
+    String? staffCentersPeriodCenter,
+    BuiltList<String>? staffCentersPeriodCenterLeftSquareBracketRightSquareBracket,
+    bool? staffAccountPeriodIsActive,
     String? reference,
     BuiltList<String>? referenceLeftSquareBracketRightSquareBracket,
     int? id,
     BuiltList<int>? idLeftSquareBracketRightSquareBracket,
+    String? name,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -77,12 +87,17 @@ class StaffApi {
 
     final _queryParameters = <String, dynamic>{
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (itemsPerPage != null) r'itemsPerPage': encodeQueryParameter(_serializers, itemsPerPage, const FullType(int)),
       if (firstname != null) r'firstname': encodeQueryParameter(_serializers, firstname, const FullType(String)),
       if (lastname != null) r'lastname': encodeQueryParameter(_serializers, lastname, const FullType(String)),
+      if (staffCentersPeriodCenter != null) r'staffCenters.center': encodeQueryParameter(_serializers, staffCentersPeriodCenter, const FullType(String)),
+      if (staffCentersPeriodCenterLeftSquareBracketRightSquareBracket != null) r'staffCenters.center[]': encodeCollectionQueryParameter<String>(_serializers, staffCentersPeriodCenterLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.multi,),
+      if (staffAccountPeriodIsActive != null) r'staffAccount.isActive': encodeQueryParameter(_serializers, staffAccountPeriodIsActive, const FullType(bool)),
       if (reference != null) r'reference': encodeQueryParameter(_serializers, reference, const FullType(String)),
       if (referenceLeftSquareBracketRightSquareBracket != null) r'reference[]': encodeCollectionQueryParameter<String>(_serializers, referenceLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.multi,),
       if (id != null) r'id': encodeQueryParameter(_serializers, id, const FullType(int)),
       if (idLeftSquareBracketRightSquareBracket != null) r'id[]': encodeCollectionQueryParameter<int>(_serializers, idLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(int)]), format: ListFormat.multi,),
+      if (name != null) r'name': encodeQueryParameter(_serializers, name, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(

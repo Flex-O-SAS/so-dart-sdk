@@ -35,7 +35,9 @@ abstract class CustomerReservationSumJsonldCustomerReservationSumRead implements
   factory CustomerReservationSumJsonldCustomerReservationSumRead([void updates(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b)]) = _$CustomerReservationSumJsonldCustomerReservationSumRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b) => b;
+  static void _defaults(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b) => b
+      ..count = 0
+      ..services = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationSumJsonldCustomerReservationSumRead> get serializer => _$CustomerReservationSumJsonldCustomerReservationSumReadSerializer();

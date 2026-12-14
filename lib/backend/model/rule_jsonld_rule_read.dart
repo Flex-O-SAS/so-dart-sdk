@@ -68,9 +68,12 @@ abstract class RuleJsonldRuleRead implements HydraItemBaseSchema, Built<RuleJson
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleJsonldRuleReadBuilder b) => b
+      ..description = ''
       ..priority = 1
       ..ruleAction = RuleJsonldRuleReadRuleActionEnum.valueOf('DenyBooking')
-      ..ruleType = RuleJsonldRuleReadRuleTypeEnum.valueOf('Booking');
+      ..managed = false
+      ..ruleType = RuleJsonldRuleReadRuleTypeEnum.valueOf('Booking')
+      ..name = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<RuleJsonldRuleRead> get serializer => _$RuleJsonldRuleReadSerializer();

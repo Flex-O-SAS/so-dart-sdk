@@ -54,7 +54,8 @@ abstract class CustomServiceDetail implements Built<CustomServiceDetail, CustomS
   factory CustomServiceDetail([void updates(CustomServiceDetailBuilder b)]) = _$CustomServiceDetail;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomServiceDetailBuilder b) => b;
+  static void _defaults(CustomServiceDetailBuilder b) => b
+      ..isRecurrent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomServiceDetail> get serializer => _$CustomServiceDetailSerializer();

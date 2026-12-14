@@ -65,6 +65,8 @@ abstract class RuleRuleWriteJsonMergePatch implements Built<RuleRuleWriteJsonMer
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleWriteJsonMergePatchBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleWriteJsonMergePatchRuleTypeEnum.valueOf('Booking')
       ..ruleAction = RuleRuleWriteJsonMergePatchRuleActionEnum.valueOf('DenyBooking');
 

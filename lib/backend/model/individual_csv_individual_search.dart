@@ -73,7 +73,8 @@ abstract class IndividualCsvIndividualSearch implements Built<IndividualCsvIndiv
   factory IndividualCsvIndividualSearch([void updates(IndividualCsvIndividualSearchBuilder b)]) = _$IndividualCsvIndividualSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(IndividualCsvIndividualSearchBuilder b) => b;
+  static void _defaults(IndividualCsvIndividualSearchBuilder b) => b
+      ..isPresent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<IndividualCsvIndividualSearch> get serializer => _$IndividualCsvIndividualSearchSerializer();

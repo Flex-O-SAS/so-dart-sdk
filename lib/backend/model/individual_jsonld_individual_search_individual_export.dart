@@ -78,7 +78,8 @@ abstract class IndividualJsonldIndividualSearchIndividualExport implements Hydra
   factory IndividualJsonldIndividualSearchIndividualExport([void updates(IndividualJsonldIndividualSearchIndividualExportBuilder b)]) = _$IndividualJsonldIndividualSearchIndividualExport;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(IndividualJsonldIndividualSearchIndividualExportBuilder b) => b;
+  static void _defaults(IndividualJsonldIndividualSearchIndividualExportBuilder b) => b
+      ..isPresent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<IndividualJsonldIndividualSearchIndividualExport> get serializer => _$IndividualJsonldIndividualSearchIndividualExportSerializer();

@@ -67,7 +67,9 @@ abstract class CenterContactJsonldCenterContactRead implements HydraItemBaseSche
   factory CenterContactJsonldCenterContactRead([void updates(CenterContactJsonldCenterContactReadBuilder b)]) = _$CenterContactJsonldCenterContactRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactJsonldCenterContactReadBuilder b) => b;
+  static void _defaults(CenterContactJsonldCenterContactReadBuilder b) => b
+      ..isSafety = false
+      ..order = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactJsonldCenterContactRead> get serializer => _$CenterContactJsonldCenterContactReadSerializer();

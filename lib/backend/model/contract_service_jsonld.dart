@@ -152,8 +152,11 @@ abstract class ContractServiceJsonld implements HydraItemBaseSchema, Built<Contr
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(ContractServiceJsonldBuilder b) => b
+      ..fees = 0
       ..type = 1
-      ..quantity = 1;
+      ..quantity = 1
+      ..isRecurrent = false
+      ..reduction = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<ContractServiceJsonld> get serializer => _$ContractServiceJsonldSerializer();

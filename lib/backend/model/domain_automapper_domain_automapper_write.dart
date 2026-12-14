@@ -36,7 +36,8 @@ abstract class DomainAutomapperDomainAutomapperWrite implements Built<DomainAuto
   factory DomainAutomapperDomainAutomapperWrite([void updates(DomainAutomapperDomainAutomapperWriteBuilder b)]) = _$DomainAutomapperDomainAutomapperWrite;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperDomainAutomapperWriteBuilder b) => b;
+  static void _defaults(DomainAutomapperDomainAutomapperWriteBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperDomainAutomapperWrite> get serializer => _$DomainAutomapperDomainAutomapperWriteSerializer();

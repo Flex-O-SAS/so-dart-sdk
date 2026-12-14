@@ -62,7 +62,9 @@ abstract class CenterContactCenterContactRead implements Built<CenterContactCent
   factory CenterContactCenterContactRead([void updates(CenterContactCenterContactReadBuilder b)]) = _$CenterContactCenterContactRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactReadBuilder b) => b;
+  static void _defaults(CenterContactCenterContactReadBuilder b) => b
+      ..isSafety = false
+      ..order = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactRead> get serializer => _$CenterContactCenterContactReadSerializer();

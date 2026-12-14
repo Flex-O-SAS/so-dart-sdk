@@ -64,6 +64,8 @@ abstract class RuleRuleWrite implements Built<RuleRuleWrite, RuleRuleWriteBuilde
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleWriteBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleWriteRuleTypeEnum.valueOf('Booking')
       ..ruleAction = RuleRuleWriteRuleActionEnum.valueOf('DenyBooking');
 

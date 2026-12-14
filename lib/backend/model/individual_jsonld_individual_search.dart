@@ -78,7 +78,8 @@ abstract class IndividualJsonldIndividualSearch implements HydraItemBaseSchema, 
   factory IndividualJsonldIndividualSearch([void updates(IndividualJsonldIndividualSearchBuilder b)]) = _$IndividualJsonldIndividualSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(IndividualJsonldIndividualSearchBuilder b) => b;
+  static void _defaults(IndividualJsonldIndividualSearchBuilder b) => b
+      ..isPresent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<IndividualJsonldIndividualSearch> get serializer => _$IndividualJsonldIndividualSearchSerializer();

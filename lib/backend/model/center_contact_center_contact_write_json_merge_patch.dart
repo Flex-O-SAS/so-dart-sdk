@@ -46,7 +46,8 @@ abstract class CenterContactCenterContactWriteJsonMergePatch implements Built<Ce
   factory CenterContactCenterContactWriteJsonMergePatch([void updates(CenterContactCenterContactWriteJsonMergePatchBuilder b)]) = _$CenterContactCenterContactWriteJsonMergePatch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactWriteJsonMergePatchBuilder b) => b;
+  static void _defaults(CenterContactCenterContactWriteJsonMergePatchBuilder b) => b
+      ..isSafety = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactWriteJsonMergePatch> get serializer => _$CenterContactCenterContactWriteJsonMergePatchSerializer();

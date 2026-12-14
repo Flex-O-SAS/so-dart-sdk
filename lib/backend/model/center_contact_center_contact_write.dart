@@ -46,7 +46,8 @@ abstract class CenterContactCenterContactWrite implements Built<CenterContactCen
   factory CenterContactCenterContactWrite([void updates(CenterContactCenterContactWriteBuilder b)]) = _$CenterContactCenterContactWrite;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactWriteBuilder b) => b;
+  static void _defaults(CenterContactCenterContactWriteBuilder b) => b
+      ..isSafety = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactWrite> get serializer => _$CenterContactCenterContactWriteSerializer();

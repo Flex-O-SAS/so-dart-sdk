@@ -36,7 +36,8 @@ abstract class DomainAutomapperCsvDomainAutomapperSearch implements Built<Domain
   factory DomainAutomapperCsvDomainAutomapperSearch([void updates(DomainAutomapperCsvDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperCsvDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperCsvDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperCsvDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperCsvDomainAutomapperSearch> get serializer => _$DomainAutomapperCsvDomainAutomapperSearchSerializer();

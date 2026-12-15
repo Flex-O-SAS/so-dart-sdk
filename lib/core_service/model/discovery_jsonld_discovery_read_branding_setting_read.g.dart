@@ -29,6 +29,9 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
   @override
   final String? ticketingUrl;
   @override
+  final BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+      ssoIdentityProviders;
+  @override
   final String? zitadelOrgId;
   @override
   final String? zitadelCustomerClientId;
@@ -89,6 +92,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
       this.zitadelIssuer,
       this.company,
       this.ticketingUrl,
+      this.ssoIdentityProviders,
       this.zitadelOrgId,
       this.zitadelCustomerClientId,
       this.connectUrl,
@@ -141,6 +145,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
         zitadelIssuer == other.zitadelIssuer &&
         company == other.company &&
         ticketingUrl == other.ticketingUrl &&
+        ssoIdentityProviders == other.ssoIdentityProviders &&
         zitadelOrgId == other.zitadelOrgId &&
         zitadelCustomerClientId == other.zitadelCustomerClientId &&
         connectUrl == other.connectUrl &&
@@ -176,6 +181,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
     _$hash = $jc(_$hash, zitadelIssuer.hashCode);
     _$hash = $jc(_$hash, company.hashCode);
     _$hash = $jc(_$hash, ticketingUrl.hashCode);
+    _$hash = $jc(_$hash, ssoIdentityProviders.hashCode);
     _$hash = $jc(_$hash, zitadelOrgId.hashCode);
     _$hash = $jc(_$hash, zitadelCustomerClientId.hashCode);
     _$hash = $jc(_$hash, connectUrl.hashCode);
@@ -214,6 +220,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
           ..add('zitadelIssuer', zitadelIssuer)
           ..add('company', company)
           ..add('ticketingUrl', ticketingUrl)
+          ..add('ssoIdentityProviders', ssoIdentityProviders)
           ..add('zitadelOrgId', zitadelOrgId)
           ..add('zitadelCustomerClientId', zitadelCustomerClientId)
           ..add('connectUrl', connectUrl)
@@ -292,6 +299,18 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
   String? get ticketingUrl => _$this._ticketingUrl;
   set ticketingUrl(covariant String? ticketingUrl) =>
       _$this._ticketingUrl = ticketingUrl;
+
+  ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+      _ssoIdentityProviders;
+  ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>
+      get ssoIdentityProviders =>
+          _$this._ssoIdentityProviders ??= new ListBuilder<
+              SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>();
+  set ssoIdentityProviders(
+          covariant ListBuilder<
+                  SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+              ssoIdentityProviders) =>
+      _$this._ssoIdentityProviders = ssoIdentityProviders;
 
   String? _zitadelOrgId;
   String? get zitadelOrgId => _$this._zitadelOrgId;
@@ -411,6 +430,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
       _zitadelIssuer = $v.zitadelIssuer;
       _company = $v.company;
       _ticketingUrl = $v.ticketingUrl;
+      _ssoIdentityProviders = $v.ssoIdentityProviders?.toBuilder();
       _zitadelOrgId = $v.zitadelOrgId;
       _zitadelCustomerClientId = $v.zitadelCustomerClientId;
       _connectUrl = $v.connectUrl;
@@ -468,6 +488,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
             zitadelIssuer: zitadelIssuer,
             company: company,
             ticketingUrl: ticketingUrl,
+            ssoIdentityProviders: _ssoIdentityProviders?.build(),
             zitadelOrgId: zitadelOrgId,
             zitadelCustomerClientId: zitadelCustomerClientId,
             connectUrl: connectUrl,
@@ -496,6 +517,9 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
       try {
         _$failedField = 'ssoIdpIds';
         _ssoIdpIds?.build();
+
+        _$failedField = 'ssoIdentityProviders';
+        _ssoIdentityProviders?.build();
 
         _$failedField = 'availableOnHosts';
         _availableOnHosts?.build();

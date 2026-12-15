@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:so_dart_sdk/core_service/model/hydra_item_base_schema.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:so_dart_sdk/core_service/model/sso_identity_provider_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/hydra_item_base_schema_context.dart';
 import 'package:so_dart_sdk/core_service/model/branding_setting_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:built_value/built_value.dart';
@@ -44,6 +45,7 @@ part 'discovery_jsonld_discovery_read_branding_setting_read.g.dart';
 /// * [gobrightOrganisation] 
 /// * [availableOnHosts] 
 /// * [ssoIdpIds] 
+/// * [ssoIdentityProviders] 
 /// * [brandingSettings] 
 @BuiltValue()
 abstract class DiscoveryJsonldDiscoveryReadBrandingSettingRead implements HydraItemBaseSchema, Built<DiscoveryJsonldDiscoveryReadBrandingSettingRead, DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder> {
@@ -76,6 +78,9 @@ abstract class DiscoveryJsonldDiscoveryReadBrandingSettingRead implements HydraI
 
   @BuiltValueField(wireName: r'ticketingUrl')
   String? get ticketingUrl;
+
+  @BuiltValueField(wireName: r'ssoIdentityProviders')
+  BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>? get ssoIdentityProviders;
 
   @BuiltValueField(wireName: r'zitadelOrgId')
   String? get zitadelOrgId;
@@ -231,6 +236,13 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
       yield serializers.serialize(
         object.ticketingUrl,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.ssoIdentityProviders != null) {
+      yield r'ssoIdentityProviders';
+      yield serializers.serialize(
+        object.ssoIdentityProviders,
+        specifiedType: const FullType(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
       );
     }
     yield r'@type';
@@ -474,6 +486,14 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
           ) as String?;
           if (valueDes == null) continue;
           result.ticketingUrl = valueDes;
+          break;
+        case r'ssoIdentityProviders':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
+          ) as BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?;
+          if (valueDes == null) continue;
+          result.ssoIdentityProviders.replace(valueDes);
           break;
         case r'@type':
           final valueDes = serializers.deserialize(

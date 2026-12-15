@@ -700,6 +700,7 @@ export 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_se
 export 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_setting_write_site_branding_setting_create.dart';
 export 'package:so_dart_sdk/core_service/model/site_branding_setting_jsonld_branding_setting_read.dart';
 export 'package:so_dart_sdk/core_service/model/site_home_configuration_jsonld.dart';
+export 'package:so_dart_sdk/core_service/model/sso_identity_provider_jsonld_discovery_read_branding_setting_read.dart';
 export 'package:so_dart_sdk/core_service/model/subscriber_jsonld_subscriber_read.dart';
 export 'package:so_dart_sdk/core_service/model/subscriber_subscriber_write.dart';
 export 'package:so_dart_sdk/core_service/model/tenant_home_configuration_jsonld.dart';

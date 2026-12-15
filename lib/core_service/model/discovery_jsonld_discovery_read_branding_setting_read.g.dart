@@ -29,6 +29,8 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
   @override
   final String? ticketingUrl;
   @override
+  final String? webviewUrl;
+  @override
   final String? zitadelOrgId;
   @override
   final String? zitadelCustomerClientId;
@@ -89,6 +91,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
       this.zitadelIssuer,
       this.company,
       this.ticketingUrl,
+      this.webviewUrl,
       this.zitadelOrgId,
       this.zitadelCustomerClientId,
       this.connectUrl,
@@ -141,6 +144,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
         zitadelIssuer == other.zitadelIssuer &&
         company == other.company &&
         ticketingUrl == other.ticketingUrl &&
+        webviewUrl == other.webviewUrl &&
         zitadelOrgId == other.zitadelOrgId &&
         zitadelCustomerClientId == other.zitadelCustomerClientId &&
         connectUrl == other.connectUrl &&
@@ -176,6 +180,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
     _$hash = $jc(_$hash, zitadelIssuer.hashCode);
     _$hash = $jc(_$hash, company.hashCode);
     _$hash = $jc(_$hash, ticketingUrl.hashCode);
+    _$hash = $jc(_$hash, webviewUrl.hashCode);
     _$hash = $jc(_$hash, zitadelOrgId.hashCode);
     _$hash = $jc(_$hash, zitadelCustomerClientId.hashCode);
     _$hash = $jc(_$hash, connectUrl.hashCode);
@@ -214,6 +219,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
           ..add('zitadelIssuer', zitadelIssuer)
           ..add('company', company)
           ..add('ticketingUrl', ticketingUrl)
+          ..add('webviewUrl', webviewUrl)
           ..add('zitadelOrgId', zitadelOrgId)
           ..add('zitadelCustomerClientId', zitadelCustomerClientId)
           ..add('connectUrl', connectUrl)
@@ -292,6 +298,11 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
   String? get ticketingUrl => _$this._ticketingUrl;
   set ticketingUrl(covariant String? ticketingUrl) =>
       _$this._ticketingUrl = ticketingUrl;
+
+  String? _webviewUrl;
+  String? get webviewUrl => _$this._webviewUrl;
+  set webviewUrl(covariant String? webviewUrl) =>
+      _$this._webviewUrl = webviewUrl;
 
   String? _zitadelOrgId;
   String? get zitadelOrgId => _$this._zitadelOrgId;
@@ -411,6 +422,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
       _zitadelIssuer = $v.zitadelIssuer;
       _company = $v.company;
       _ticketingUrl = $v.ticketingUrl;
+      _webviewUrl = $v.webviewUrl;
       _zitadelOrgId = $v.zitadelOrgId;
       _zitadelCustomerClientId = $v.zitadelCustomerClientId;
       _connectUrl = $v.connectUrl;
@@ -468,6 +480,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
             zitadelIssuer: zitadelIssuer,
             company: company,
             ticketingUrl: ticketingUrl,
+            webviewUrl: webviewUrl,
             zitadelOrgId: zitadelOrgId,
             zitadelCustomerClientId: zitadelCustomerClientId,
             connectUrl: connectUrl,

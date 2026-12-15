@@ -67,6 +67,7 @@ import 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_se
 import 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_setting_write_site_branding_setting_create.dart';
 import 'package:so_dart_sdk/core_service/model/site_branding_setting_jsonld_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/site_home_configuration_jsonld.dart';
+import 'package:so_dart_sdk/core_service/model/sso_identity_provider_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/subscriber_jsonld_subscriber_read.dart';
 import 'package:so_dart_sdk/core_service/model/subscriber_subscriber_write.dart';
 import 'package:so_dart_sdk/core_service/model/tenant_home_configuration_jsonld.dart';
@@ -137,6 +138,7 @@ part 'serializers.g.dart';
   SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreate,
   SiteBrandingSettingJsonldBrandingSettingRead,
   SiteHomeConfigurationJsonld,
+  SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead,
   SubscriberJsonldSubscriberRead,
   SubscriberSubscriberWrite,
   TenantHomeConfigurationJsonld,
@@ -201,12 +203,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ResolvedBlockDtoJsonld>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
+        () => ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DataPartDtoNotificationWrite)]),
         () => ListBuilder<DataPartDtoNotificationWrite>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(IdentityDtoJsonldNotificationRead)]),
         () => ListBuilder<IdentityDtoJsonldNotificationRead>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(int)]),
+        () => ListBuilder<int>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BrandingSettingJsonldDiscoveryReadBrandingSettingRead)]),

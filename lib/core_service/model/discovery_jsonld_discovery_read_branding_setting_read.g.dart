@@ -31,6 +31,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
   @override
   final BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
       ssoIdentityProviders;
+  final String? webviewUrl;
   @override
   final String? zitadelOrgId;
   @override
@@ -93,6 +94,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
       this.company,
       this.ticketingUrl,
       this.ssoIdentityProviders,
+      this.webviewUrl,
       this.zitadelOrgId,
       this.zitadelCustomerClientId,
       this.connectUrl,
@@ -146,6 +148,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
         company == other.company &&
         ticketingUrl == other.ticketingUrl &&
         ssoIdentityProviders == other.ssoIdentityProviders &&
+        webviewUrl == other.webviewUrl &&
         zitadelOrgId == other.zitadelOrgId &&
         zitadelCustomerClientId == other.zitadelCustomerClientId &&
         connectUrl == other.connectUrl &&
@@ -182,6 +185,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
     _$hash = $jc(_$hash, company.hashCode);
     _$hash = $jc(_$hash, ticketingUrl.hashCode);
     _$hash = $jc(_$hash, ssoIdentityProviders.hashCode);
+    _$hash = $jc(_$hash, webviewUrl.hashCode);
     _$hash = $jc(_$hash, zitadelOrgId.hashCode);
     _$hash = $jc(_$hash, zitadelCustomerClientId.hashCode);
     _$hash = $jc(_$hash, connectUrl.hashCode);
@@ -221,6 +225,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
           ..add('company', company)
           ..add('ticketingUrl', ticketingUrl)
           ..add('ssoIdentityProviders', ssoIdentityProviders)
+          ..add('webviewUrl', webviewUrl)
           ..add('zitadelOrgId', zitadelOrgId)
           ..add('zitadelCustomerClientId', zitadelCustomerClientId)
           ..add('connectUrl', connectUrl)
@@ -311,6 +316,10 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
                   SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
               ssoIdentityProviders) =>
       _$this._ssoIdentityProviders = ssoIdentityProviders;
+  String? _webviewUrl;
+  String? get webviewUrl => _$this._webviewUrl;
+  set webviewUrl(covariant String? webviewUrl) =>
+      _$this._webviewUrl = webviewUrl;
 
   String? _zitadelOrgId;
   String? get zitadelOrgId => _$this._zitadelOrgId;
@@ -431,6 +440,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
       _company = $v.company;
       _ticketingUrl = $v.ticketingUrl;
       _ssoIdentityProviders = $v.ssoIdentityProviders?.toBuilder();
+      _webviewUrl = $v.webviewUrl;
       _zitadelOrgId = $v.zitadelOrgId;
       _zitadelCustomerClientId = $v.zitadelCustomerClientId;
       _connectUrl = $v.connectUrl;
@@ -489,6 +499,7 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
             company: company,
             ticketingUrl: ticketingUrl,
             ssoIdentityProviders: _ssoIdentityProviders?.build(),
+            webviewUrl: webviewUrl,
             zitadelOrgId: zitadelOrgId,
             zitadelCustomerClientId: zitadelCustomerClientId,
             connectUrl: connectUrl,

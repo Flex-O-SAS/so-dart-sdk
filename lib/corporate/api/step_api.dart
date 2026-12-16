@@ -89,8 +89,11 @@ class StepApi {
   /// * [page] - The collection page number
   /// * [round] - Step round
   /// * [orderLeftSquareBracketCreatedAtRightSquareBracket] - Step order[createdAt]
+  /// * [orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket] - Step order[createdAt]
   /// * [orderLeftSquareBracketIdRightSquareBracket] - Step order[id]
+  /// * [orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket] - Step order[id]
   /// * [orderLeftSquareBracketUpdatedAtRightSquareBracket] - Step order[updatedAt]
+  /// * [orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket] - Step order[updatedAt]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -104,8 +107,11 @@ class StepApi {
     int? page = 1,
     String? round,
     String? orderLeftSquareBracketCreatedAtRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketIdRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketUpdatedAtRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -137,8 +143,11 @@ class StepApi {
       if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
       if (round != null) r'round': encodeQueryParameter(_serializers, round, const FullType(String)),
       if (orderLeftSquareBracketCreatedAtRightSquareBracket != null) r'order[createdAt]': encodeQueryParameter(_serializers, orderLeftSquareBracketCreatedAtRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[createdAt][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketIdRightSquareBracket != null) r'order[id]': encodeQueryParameter(_serializers, orderLeftSquareBracketIdRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[id][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketUpdatedAtRightSquareBracket != null) r'order[updatedAt]': encodeQueryParameter(_serializers, orderLeftSquareBracketUpdatedAtRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[updatedAt][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
     };
 
     final _response = await _dio.request<Object>(

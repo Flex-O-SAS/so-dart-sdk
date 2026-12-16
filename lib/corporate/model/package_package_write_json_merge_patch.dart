@@ -219,113 +219,99 @@ class _$PackagePackageWriteJsonMergePatchSerializer implements PrimitiveSerializ
         case r'recipient':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.recipient = valueDes;
           break;
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterprise = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterpriseName = valueDes;
           break;
         case r'staff':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.staff = valueDes;
           break;
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.site = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(PackagePackageWriteJsonMergePatchTypeEnum),
-          ) as PackagePackageWriteJsonMergePatchTypeEnum?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(PackagePackageWriteJsonMergePatchTypeEnum),
+          ) as PackagePackageWriteJsonMergePatchTypeEnum;
           result.type = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(PackagePackageWriteJsonMergePatchStatusEnum),
-          ) as PackagePackageWriteJsonMergePatchStatusEnum?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(PackagePackageWriteJsonMergePatchStatusEnum),
+          ) as PackagePackageWriteJsonMergePatchStatusEnum;
           result.status = valueDes;
           break;
         case r'trackingNumber':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.trackingNumber = valueDes;
           break;
         case r'receptionDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.receptionDate = valueDes;
           break;
         case r'handoverDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.handoverDate = valueDes;
           break;
         case r'handoverClient':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.handoverClient = valueDes;
           break;
         case r'handoverBy':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.handoverBy = valueDes;
           break;
         case r'securityCode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.securityCode = valueDes;
           break;
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.quantity = valueDes;
           break;
         default:

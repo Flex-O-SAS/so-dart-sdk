@@ -270,9 +270,8 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'cancellationReason':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.cancellationReason = valueDes;
           break;
         case r'endDate':
@@ -285,25 +284,22 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterprise = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.description = valueDes;
           break;
         case r'staff':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.staff = valueDes;
           break;
         case r'type':
@@ -316,9 +312,8 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.title = valueDes;
           break;
         case r'organiser':
@@ -338,9 +333,8 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.createdAt = valueDes;
           break;
         case r'site':
@@ -353,33 +347,29 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'appointmentClients':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(AppointmentClientJsonldAppointmentRead)]),
-          ) as BuiltList<AppointmentClientJsonldAppointmentRead>?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(BuiltList, [FullType(AppointmentClientJsonldAppointmentRead)]),
+          ) as BuiltList<AppointmentClientJsonldAppointmentRead>;
           result.appointmentClients.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.id = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterpriseName = valueDes;
           break;
         case r'@type':
@@ -399,17 +389,15 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
         case r'cancellationDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.cancellationDate = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.updatedAt = valueDes;
           break;
         default:

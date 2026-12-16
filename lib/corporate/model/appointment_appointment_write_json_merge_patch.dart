@@ -220,113 +220,99 @@ class _$AppointmentAppointmentWriteJsonMergePatchSerializer implements Primitive
         case r'organiser':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.organiser = valueDes;
           break;
         case r'staff':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.staff = valueDes;
           break;
         case r'site':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.site = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(AppointmentAppointmentWriteJsonMergePatchTypeEnum),
-          ) as AppointmentAppointmentWriteJsonMergePatchTypeEnum?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(AppointmentAppointmentWriteJsonMergePatchTypeEnum),
+          ) as AppointmentAppointmentWriteJsonMergePatchTypeEnum;
           result.type = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.description = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(AppointmentAppointmentWriteJsonMergePatchStatusEnum),
-          ) as AppointmentAppointmentWriteJsonMergePatchStatusEnum?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(AppointmentAppointmentWriteJsonMergePatchStatusEnum),
+          ) as AppointmentAppointmentWriteJsonMergePatchStatusEnum;
           result.status = valueDes;
           break;
         case r'cancellationDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.cancellationDate = valueDes;
           break;
         case r'cancellationReason':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.cancellationReason = valueDes;
           break;
         case r'beginDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.beginDate = valueDes;
           break;
         case r'endDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.endDate = valueDes;
           break;
         case r'appointmentClients':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
-          ) as BuiltList<AppointmentClientAppointmentWrite>?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
+          ) as BuiltList<AppointmentClientAppointmentWrite>;
           result.appointmentClients.replace(valueDes);
           break;
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.title = valueDes;
           break;
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterprise = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterpriseName = valueDes;
           break;
         default:

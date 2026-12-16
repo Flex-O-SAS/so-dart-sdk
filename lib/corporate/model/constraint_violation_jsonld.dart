@@ -164,9 +164,8 @@ class _$ConstraintViolationJsonldSerializer implements PrimitiveSerializer<Const
         case r'instance':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.instance = valueDes;
           break;
         case r'@id':
@@ -179,49 +178,43 @@ class _$ConstraintViolationJsonldSerializer implements PrimitiveSerializer<Const
         case r'violations':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
-          ) as BuiltList<ConstraintViolationViolationsInner>?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
+          ) as BuiltList<ConstraintViolationViolationsInner>;
           result.violations.replace(valueDes);
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.description = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext;
           result.atContext.replace(valueDes);
           break;
         case r'detail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.detail = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.type = valueDes;
           break;
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.title = valueDes;
           break;
         case r'@type':
@@ -234,9 +227,8 @@ class _$ConstraintViolationJsonldSerializer implements PrimitiveSerializer<Const
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.status = valueDes;
           break;
         default:

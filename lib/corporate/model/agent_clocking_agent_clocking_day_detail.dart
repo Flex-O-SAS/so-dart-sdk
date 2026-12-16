@@ -1,0 +1,267 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:so_dart_sdk/corporate/model/agent_clocking_comment.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_boundary.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_scan.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'agent_clocking_agent_clocking_day_detail.g.dart';
+
+/// Clocking follow-up by agent (Manager > Tournée et pointage > Suivi par agent). The days are cut, and the schedules read, in the timezone of the user.
+///
+/// Properties:
+/// * [checkIn] 
+/// * [checkOut] 
+/// * [scheduledCheckIn] - start of the schedule of the day, null on a day the agent does not work
+/// * [scheduledCheckOut] - end of the schedule of the day, null on a day the agent does not work
+/// * [scans] 
+/// * [gapMinutes] - gap with the schedule: late check-in plus early check-out, null on a day the agent does not work or without check-in
+/// * [gapStatus] - worst status of the check-in and the check-out, null without gap
+/// * [comment] 
+@BuiltValue()
+abstract class AgentClockingAgentClockingDayDetail implements Built<AgentClockingAgentClockingDayDetail, AgentClockingAgentClockingDayDetailBuilder> {
+  @BuiltValueField(wireName: r'checkIn')
+  AgentClockingBoundary? get checkIn;
+
+  @BuiltValueField(wireName: r'checkOut')
+  AgentClockingBoundary? get checkOut;
+
+  /// start of the schedule of the day, null on a day the agent does not work
+  @BuiltValueField(wireName: r'scheduledCheckIn')
+  DateTime? get scheduledCheckIn;
+
+  /// end of the schedule of the day, null on a day the agent does not work
+  @BuiltValueField(wireName: r'scheduledCheckOut')
+  DateTime? get scheduledCheckOut;
+
+  @BuiltValueField(wireName: r'scans')
+  BuiltList<AgentClockingScan>? get scans;
+
+  /// gap with the schedule: late check-in plus early check-out, null on a day the agent does not work or without check-in
+  @BuiltValueField(wireName: r'gapMinutes')
+  int? get gapMinutes;
+
+  /// worst status of the check-in and the check-out, null without gap
+  @BuiltValueField(wireName: r'gapStatus')
+  AgentClockingAgentClockingDayDetailGapStatusEnum? get gapStatus;
+  // enum gapStatusEnum {  on_time,  late,  very_late,  ,  };
+
+  @BuiltValueField(wireName: r'comment')
+  AgentClockingComment? get comment;
+
+  AgentClockingAgentClockingDayDetail._();
+
+  factory AgentClockingAgentClockingDayDetail([void updates(AgentClockingAgentClockingDayDetailBuilder b)]) = _$AgentClockingAgentClockingDayDetail;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(AgentClockingAgentClockingDayDetailBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<AgentClockingAgentClockingDayDetail> get serializer => _$AgentClockingAgentClockingDayDetailSerializer();
+}
+
+class _$AgentClockingAgentClockingDayDetailSerializer implements PrimitiveSerializer<AgentClockingAgentClockingDayDetail> {
+  @override
+  final Iterable<Type> types = const [AgentClockingAgentClockingDayDetail, _$AgentClockingAgentClockingDayDetail];
+
+  @override
+  final String wireName = r'AgentClockingAgentClockingDayDetail';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    AgentClockingAgentClockingDayDetail object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    if (object.checkIn != null) {
+      yield r'checkIn';
+      yield serializers.serialize(
+        object.checkIn,
+        specifiedType: const FullType.nullable(AgentClockingBoundary),
+      );
+    }
+    if (object.checkOut != null) {
+      yield r'checkOut';
+      yield serializers.serialize(
+        object.checkOut,
+        specifiedType: const FullType.nullable(AgentClockingBoundary),
+      );
+    }
+    if (object.scheduledCheckIn != null) {
+      yield r'scheduledCheckIn';
+      yield serializers.serialize(
+        object.scheduledCheckIn,
+        specifiedType: const FullType(DateTime),
+      );
+    }
+    if (object.scheduledCheckOut != null) {
+      yield r'scheduledCheckOut';
+      yield serializers.serialize(
+        object.scheduledCheckOut,
+        specifiedType: const FullType(DateTime),
+      );
+    }
+    if (object.scans != null) {
+      yield r'scans';
+      yield serializers.serialize(
+        object.scans,
+        specifiedType: const FullType(BuiltList, [FullType(AgentClockingScan)]),
+      );
+    }
+    if (object.gapMinutes != null) {
+      yield r'gapMinutes';
+      yield serializers.serialize(
+        object.gapMinutes,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.gapStatus != null) {
+      yield r'gapStatus';
+      yield serializers.serialize(
+        object.gapStatus,
+        specifiedType: const FullType.nullable(AgentClockingAgentClockingDayDetailGapStatusEnum),
+      );
+    }
+    if (object.comment != null) {
+      yield r'comment';
+      yield serializers.serialize(
+        object.comment,
+        specifiedType: const FullType.nullable(AgentClockingComment),
+      );
+    }
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    AgentClockingAgentClockingDayDetail object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required AgentClockingAgentClockingDayDetailBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'checkIn':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(AgentClockingBoundary),
+          ) as AgentClockingBoundary?;
+          if (valueDes == null) continue;
+          result.checkIn.replace(valueDes);
+          break;
+        case r'checkOut':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(AgentClockingBoundary),
+          ) as AgentClockingBoundary?;
+          if (valueDes == null) continue;
+          result.checkOut.replace(valueDes);
+          break;
+        case r'scheduledCheckIn':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
+          result.scheduledCheckIn = valueDes;
+          break;
+        case r'scheduledCheckOut':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
+          result.scheduledCheckOut = valueDes;
+          break;
+        case r'scans':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(AgentClockingScan)]),
+          ) as BuiltList<AgentClockingScan>;
+          result.scans.replace(valueDes);
+          break;
+        case r'gapMinutes':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.gapMinutes = valueDes;
+          break;
+        case r'gapStatus':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(AgentClockingAgentClockingDayDetailGapStatusEnum),
+          ) as AgentClockingAgentClockingDayDetailGapStatusEnum?;
+          if (valueDes == null) continue;
+          result.gapStatus = valueDes;
+          break;
+        case r'comment':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(AgentClockingComment),
+          ) as AgentClockingComment?;
+          if (valueDes == null) continue;
+          result.comment.replace(valueDes);
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  AgentClockingAgentClockingDayDetail deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AgentClockingAgentClockingDayDetailBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+
+class AgentClockingAgentClockingDayDetailGapStatusEnum extends EnumClass {
+
+  /// worst status of the check-in and the check-out, null without gap
+  @BuiltValueEnumConst(wireName: r'on_time')
+  static const AgentClockingAgentClockingDayDetailGapStatusEnum onTime = _$agentClockingAgentClockingDayDetailGapStatusEnum_onTime;
+  /// worst status of the check-in and the check-out, null without gap
+  @BuiltValueEnumConst(wireName: r'late')
+  static const AgentClockingAgentClockingDayDetailGapStatusEnum late_ = _$agentClockingAgentClockingDayDetailGapStatusEnum_late_;
+  /// worst status of the check-in and the check-out, null without gap
+  @BuiltValueEnumConst(wireName: r'very_late')
+  static const AgentClockingAgentClockingDayDetailGapStatusEnum veryLate = _$agentClockingAgentClockingDayDetailGapStatusEnum_veryLate;
+
+  static Serializer<AgentClockingAgentClockingDayDetailGapStatusEnum> get serializer => _$agentClockingAgentClockingDayDetailGapStatusEnumSerializer;
+
+  const AgentClockingAgentClockingDayDetailGapStatusEnum._(String name): super(name);
+
+  static BuiltSet<AgentClockingAgentClockingDayDetailGapStatusEnum> get values => _$agentClockingAgentClockingDayDetailGapStatusEnumValues;
+  static AgentClockingAgentClockingDayDetailGapStatusEnum valueOf(String name) => _$agentClockingAgentClockingDayDetailGapStatusEnumValueOf(name);
+}
+

@@ -1,0 +1,294 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_day.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'agent_clocking_row.g.dart';
+
+/// AgentClockingRow
+///
+/// Properties:
+/// * [plannedMinutes] 
+/// * [spentMinutes] 
+/// * [lates] 
+/// * [presentDays] 
+/// * [irregularities] 
+/// * [agent] - IRI of the agent
+/// * [firstName] 
+/// * [lastName] 
+/// * [registrationNumber] 
+/// * [days] - one per day of the period, in the order of the grid days
+/// * [clockedAt] - check-points of a single-day period, oldest first, null otherwise
+@BuiltValue()
+abstract class AgentClockingRow implements Built<AgentClockingRow, AgentClockingRowBuilder> {
+  @BuiltValueField(wireName: r'plannedMinutes')
+  int? get plannedMinutes;
+
+  @BuiltValueField(wireName: r'spentMinutes')
+  int? get spentMinutes;
+
+  @BuiltValueField(wireName: r'lates')
+  int? get lates;
+
+  @BuiltValueField(wireName: r'presentDays')
+  int? get presentDays;
+
+  @BuiltValueField(wireName: r'irregularities')
+  int? get irregularities;
+
+  /// IRI of the agent
+  @BuiltValueField(wireName: r'agent')
+  String? get agent;
+
+  @BuiltValueField(wireName: r'firstName')
+  String? get firstName;
+
+  @BuiltValueField(wireName: r'lastName')
+  String? get lastName;
+
+  @BuiltValueField(wireName: r'registrationNumber')
+  String? get registrationNumber;
+
+  /// one per day of the period, in the order of the grid days
+  @BuiltValueField(wireName: r'days')
+  BuiltList<AgentClockingDay>? get days;
+
+  /// check-points of a single-day period, oldest first, null otherwise
+  @BuiltValueField(wireName: r'clockedAt')
+  BuiltList<DateTime>? get clockedAt;
+
+  AgentClockingRow._();
+
+  factory AgentClockingRow([void updates(AgentClockingRowBuilder b)]) = _$AgentClockingRow;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(AgentClockingRowBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<AgentClockingRow> get serializer => _$AgentClockingRowSerializer();
+}
+
+class _$AgentClockingRowSerializer implements PrimitiveSerializer<AgentClockingRow> {
+  @override
+  final Iterable<Type> types = const [AgentClockingRow, _$AgentClockingRow];
+
+  @override
+  final String wireName = r'AgentClockingRow';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    AgentClockingRow object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    if (object.plannedMinutes != null) {
+      yield r'plannedMinutes';
+      yield serializers.serialize(
+        object.plannedMinutes,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.spentMinutes != null) {
+      yield r'spentMinutes';
+      yield serializers.serialize(
+        object.spentMinutes,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.lates != null) {
+      yield r'lates';
+      yield serializers.serialize(
+        object.lates,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.presentDays != null) {
+      yield r'presentDays';
+      yield serializers.serialize(
+        object.presentDays,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.irregularities != null) {
+      yield r'irregularities';
+      yield serializers.serialize(
+        object.irregularities,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.agent != null) {
+      yield r'agent';
+      yield serializers.serialize(
+        object.agent,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.firstName != null) {
+      yield r'firstName';
+      yield serializers.serialize(
+        object.firstName,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.lastName != null) {
+      yield r'lastName';
+      yield serializers.serialize(
+        object.lastName,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.registrationNumber != null) {
+      yield r'registrationNumber';
+      yield serializers.serialize(
+        object.registrationNumber,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.days != null) {
+      yield r'days';
+      yield serializers.serialize(
+        object.days,
+        specifiedType: const FullType(BuiltList, [FullType(AgentClockingDay)]),
+      );
+    }
+    if (object.clockedAt != null) {
+      yield r'clockedAt';
+      yield serializers.serialize(
+        object.clockedAt,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(DateTime)]),
+      );
+    }
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    AgentClockingRow object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required AgentClockingRowBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'plannedMinutes':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.plannedMinutes = valueDes;
+          break;
+        case r'spentMinutes':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.spentMinutes = valueDes;
+          break;
+        case r'lates':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.lates = valueDes;
+          break;
+        case r'presentDays':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.presentDays = valueDes;
+          break;
+        case r'irregularities':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int;
+          result.irregularities = valueDes;
+          break;
+        case r'agent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.agent = valueDes;
+          break;
+        case r'firstName':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.firstName = valueDes;
+          break;
+        case r'lastName':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.lastName = valueDes;
+          break;
+        case r'registrationNumber':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.registrationNumber = valueDes;
+          break;
+        case r'days':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(BuiltList, [FullType(AgentClockingDay)]),
+          ) as BuiltList<AgentClockingDay>;
+          result.days.replace(valueDes);
+          break;
+        case r'clockedAt':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(DateTime)]),
+          ) as BuiltList<DateTime>?;
+          if (valueDes == null) continue;
+          result.clockedAt.replace(valueDes);
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  AgentClockingRow deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AgentClockingRowBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+

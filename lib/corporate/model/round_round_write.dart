@@ -15,6 +15,7 @@ part 'round_round_write.g.dart';
 /// * [id] 
 /// * [agent] 
 /// * [agentName] 
+/// * [linkedAgent] - Agent of the round: the agent identified by the mobile app (its badge), else resolved from the agent reference and name.
 /// * [createdAt] 
 /// * [updatedAt] 
 /// * [steps] 
@@ -31,6 +32,10 @@ abstract class RoundRoundWrite implements Built<RoundRoundWrite, RoundRoundWrite
 
   @BuiltValueField(wireName: r'agentName')
   String get agentName;
+
+  /// Agent of the round: the agent identified by the mobile app (its badge), else resolved from the agent reference and name.
+  @BuiltValueField(wireName: r'linkedAgent')
+  String? get linkedAgent;
 
   @BuiltValueField(wireName: r'createdAt')
   DateTime? get createdAt;
@@ -90,6 +95,13 @@ class _$RoundRoundWriteSerializer implements PrimitiveSerializer<RoundRoundWrite
       object.agentName,
       specifiedType: const FullType(String),
     );
+    if (object.linkedAgent != null) {
+      yield r'linkedAgent';
+      yield serializers.serialize(
+        object.linkedAgent,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.createdAt != null) {
       yield r'createdAt';
       yield serializers.serialize(
@@ -158,9 +170,8 @@ class _$RoundRoundWriteSerializer implements PrimitiveSerializer<RoundRoundWrite
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.id = valueDes;
           break;
         case r'agent':
@@ -177,52 +188,53 @@ class _$RoundRoundWriteSerializer implements PrimitiveSerializer<RoundRoundWrite
           ) as String;
           result.agentName = valueDes;
           break;
+        case r'linkedAgent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.linkedAgent = valueDes;
+          break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.updatedAt = valueDes;
           break;
         case r'steps':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>;
           result.steps.replace(valueDes);
           break;
         case r'checkInStep':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.checkInStep = valueDes;
           break;
         case r'checkOutStep':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.checkOutStep = valueDes;
           break;
         case r'durationSeconds':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.durationSeconds = valueDes;
           break;
         default:

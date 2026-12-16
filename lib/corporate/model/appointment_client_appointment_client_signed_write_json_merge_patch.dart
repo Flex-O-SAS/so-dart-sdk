@@ -86,17 +86,15 @@ class _$AppointmentClientAppointmentClientSignedWriteJsonMergePatchSerializer im
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(AppointmentClientAppointmentClientSignedWriteJsonMergePatchStatusEnum),
-          ) as AppointmentClientAppointmentClientSignedWriteJsonMergePatchStatusEnum?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(AppointmentClientAppointmentClientSignedWriteJsonMergePatchStatusEnum),
+          ) as AppointmentClientAppointmentClientSignedWriteJsonMergePatchStatusEnum;
           result.status = valueDes;
           break;
         case r'comment':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.comment = valueDes;
           break;
         default:

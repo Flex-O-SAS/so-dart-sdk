@@ -125,9 +125,8 @@ class _$$HydraItemBaseSchemaSerializer implements PrimitiveSerializer<$HydraItem
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext;
           result.atContext.replace(valueDes);
           break;
         case r'@id':

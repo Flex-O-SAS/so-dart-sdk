@@ -223,9 +223,8 @@ class _$PackagePackageReadSerializer implements PrimitiveSerializer<PackagePacka
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.id = valueDes;
           break;
         case r'recipient':
@@ -238,17 +237,15 @@ class _$PackagePackageReadSerializer implements PrimitiveSerializer<PackagePacka
         case r'enterprise':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterprise = valueDes;
           break;
         case r'enterpriseName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.enterpriseName = valueDes;
           break;
         case r'staff':
@@ -296,25 +293,22 @@ class _$PackagePackageReadSerializer implements PrimitiveSerializer<PackagePacka
         case r'handoverDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.handoverDate = valueDes;
           break;
         case r'handoverClient':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.handoverClient = valueDes;
           break;
         case r'handoverBy':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(String),
+          ) as String;
           result.handoverBy = valueDes;
           break;
         case r'securityCode':
@@ -334,9 +328,8 @@ class _$PackagePackageReadSerializer implements PrimitiveSerializer<PackagePacka
         case r'lastSentCode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(DateTime),
+          ) as DateTime;
           result.lastSentCode = valueDes;
           break;
         default:

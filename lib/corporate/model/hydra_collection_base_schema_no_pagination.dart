@@ -118,17 +118,15 @@ class _$$HydraCollectionBaseSchemaNoPaginationSerializer implements PrimitiveSer
         case r'totalItems':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(int),
+          ) as int;
           result.totalItems = valueDes;
           break;
         case r'search':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(HydraCollectionBaseSchemaNoPaginationSearch),
-          ) as HydraCollectionBaseSchemaNoPaginationSearch?;
-          if (valueDes == null) continue;
+            specifiedType: const FullType(HydraCollectionBaseSchemaNoPaginationSearch),
+          ) as HydraCollectionBaseSchemaNoPaginationSearch;
           result.search.replace(valueDes);
           break;
         default:

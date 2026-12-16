@@ -10,10 +10,64 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add($HydraCollectionBaseSchema.serializer)
       ..add($HydraCollectionBaseSchemaNoPagination.serializer)
       ..add($HydraItemBaseSchema.serializer)
+      ..add(AgentAgentRead.serializer)
+      ..add(AgentAgentWrite.serializer)
+      ..add(AgentAgentWriteJsonMergePatch.serializer)
+      ..add(AgentClockingAgentClockingBoundariesPatchJsonMergePatch.serializer)
+      ..add(AgentClockingAgentClockingCards.serializer)
+      ..add(AgentClockingAgentClockingCardsJsonld.serializer)
+      ..add(AgentClockingAgentClockingCardsTsv.serializer)
+      ..add(AgentClockingAgentClockingDayDetail.serializer)
+      ..add(AgentClockingAgentClockingDayDetailGapStatusEnum.serializer)
+      ..add(AgentClockingAgentClockingDayDetailJsonld.serializer)
+      ..add(AgentClockingAgentClockingDayDetailJsonldGapStatusEnum.serializer)
+      ..add(AgentClockingAgentClockingDayDetailTsv.serializer)
+      ..add(AgentClockingAgentClockingDayDetailTsvGapStatusEnum.serializer)
+      ..add(AgentClockingAgentClockingGrid.serializer)
+      ..add(AgentClockingAgentClockingGridJsonld.serializer)
+      ..add(AgentClockingAgentClockingGridXlsx.serializer)
+      ..add(AgentClockingAgentClockingStep.serializer)
+      ..add(AgentClockingAgentClockingStepJsonld.serializer)
+      ..add(AgentClockingAgentClockingStepJsonldTypeEnum.serializer)
+      ..add(AgentClockingAgentClockingStepTsv.serializer)
+      ..add(AgentClockingAgentClockingStepTsvTypeEnum.serializer)
+      ..add(AgentClockingAgentClockingStepTypeEnum.serializer)
+      ..add(AgentClockingBoundary.serializer)
+      ..add(AgentClockingBoundaryJsonld.serializer)
+      ..add(AgentClockingBoundaryJsonldStatusEnum.serializer)
+      ..add(AgentClockingBoundaryStatusEnum.serializer)
+      ..add(AgentClockingBoundaryTsv.serializer)
+      ..add(AgentClockingBoundaryTsvStatusEnum.serializer)
+      ..add(AgentClockingComment.serializer)
+      ..add(AgentClockingCommentJsonld.serializer)
+      ..add(AgentClockingCommentTsv.serializer)
+      ..add(AgentClockingDay.serializer)
+      ..add(AgentClockingDayJsonld.serializer)
+      ..add(AgentClockingDayXlsx.serializer)
+      ..add(AgentClockingRow.serializer)
+      ..add(AgentClockingRowJsonld.serializer)
+      ..add(AgentClockingRowXlsx.serializer)
+      ..add(AgentClockingScan.serializer)
+      ..add(AgentClockingScanJsonld.serializer)
+      ..add(AgentClockingScanTsv.serializer)
+      ..add(AgentDayCommentAgentDayCommentCreateAgentDayCommentWrite.serializer)
+      ..add(AgentDayCommentAgentDayCommentRead.serializer)
+      ..add(AgentDayCommentAgentDayCommentWriteJsonMergePatch.serializer)
+      ..add(AgentDayCommentJsonldAgentDayCommentRead.serializer)
+      ..add(AgentDayCommentTsvAgentDayCommentRead.serializer)
+      ..add(AgentJsonldAgentRead.serializer)
+      ..add(AgentSiteAgentRead.serializer)
+      ..add(AgentSiteAgentWrite.serializer)
+      ..add(AgentSiteJsonldAgentRead.serializer)
+      ..add(AgentSiteTsvAgentRead.serializer)
+      ..add(AgentTsvAgentRead.serializer)
+      ..add(ApiAgentClockingStepGetCollection200Response.serializer)
+      ..add(ApiAgentGetCollection200Response.serializer)
       ..add(ApiAppointmentClientGetCollection200Response.serializer)
       ..add(ApiAppointmentsGetCollection200Response.serializer)
       ..add(ApiClientRelationGetCollection200Response.serializer)
       ..add(ApiPackagesGetCollection200Response.serializer)
+      ..add(ApiPoiClockingStepGetCollection200Response.serializer)
       ..add(ApiRoundGetCollection200Response.serializer)
       ..add(ApiStepGetCollection200Response.serializer)
       ..add(AppointmentAppointmentClientSignedRead.serializer)
@@ -80,6 +134,19 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(ClientRelationTsv.serializer)
       ..add(ClientRelationTsvTypeEnum.serializer)
       ..add(ClientRelationTypeEnum.serializer)
+      ..add(ClockingCorrection.serializer)
+      ..add(ClockingLatenessCardJsonldNoid.serializer)
+      ..add(ClockingLatenessCardJsonldNoidStatusEnum.serializer)
+      ..add(ClockingLatenessCardNoid.serializer)
+      ..add(ClockingLatenessCardNoidStatusEnum.serializer)
+      ..add(ClockingLatenessCardTsvNoid.serializer)
+      ..add(ClockingLatenessCardTsvNoidStatusEnum.serializer)
+      ..add(ClockingTime.serializer)
+      ..add(ClockingTimeJsonld.serializer)
+      ..add(ClockingTimeJsonldStatusEnum.serializer)
+      ..add(ClockingTimeStatusEnum.serializer)
+      ..add(ClockingTimeXlsx.serializer)
+      ..add(ClockingTimeXlsxStatusEnum.serializer)
       ..add(ConstraintViolation.serializer)
       ..add(ConstraintViolationJsonld.serializer)
       ..add(ConstraintViolationViolationsInner.serializer)
@@ -106,10 +173,32 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(PackageTsvPackageRead.serializer)
       ..add(PackageTsvPackageReadStatusEnum.serializer)
       ..add(PackageTsvPackageReadTypeEnum.serializer)
+      ..add(PoiClockingPoiClockingCards.serializer)
+      ..add(PoiClockingPoiClockingCardsJsonld.serializer)
+      ..add(PoiClockingPoiClockingCardsTsv.serializer)
+      ..add(PoiClockingPoiClockingCurrentSlot.serializer)
+      ..add(PoiClockingPoiClockingCurrentSlotJsonld.serializer)
+      ..add(PoiClockingPoiClockingCurrentSlotTsv.serializer)
+      ..add(PoiClockingPoiClockingGrid.serializer)
+      ..add(PoiClockingPoiClockingGridJsonld.serializer)
+      ..add(PoiClockingPoiClockingGridXlsx.serializer)
+      ..add(PoiClockingRow.serializer)
+      ..add(PoiClockingRowJsonld.serializer)
+      ..add(PoiClockingRowTsv.serializer)
+      ..add(PoiClockingRowXlsx.serializer)
+      ..add(PoiClockingSlotCount.serializer)
+      ..add(PoiClockingSlotCountJsonld.serializer)
+      ..add(PoiClockingSlotCountTsv.serializer)
+      ..add(PoiClockingStep.serializer)
+      ..add(PoiClockingStepJsonld.serializer)
+      ..add(PoiClockingStepPoiClockingStepInput.serializer)
+      ..add(PoiClockingStepPoiClockingStepInputTypeEnum.serializer)
+      ..add(PoiClockingStepPoiClockingStepPatchJsonMergePatch.serializer)
+      ..add(PoiClockingStepTsv.serializer)
       ..add(RoundJsonldRoundRead.serializer)
       ..add(RoundRoundRead.serializer)
+      ..add(RoundRoundUpdateJsonMergePatch.serializer)
       ..add(RoundRoundWrite.serializer)
-      ..add(RoundRoundWriteJsonMergePatch.serializer)
       ..add(RoundTsvRoundRead.serializer)
       ..add(StepJsonldStepRead.serializer)
       ..add(StepJsonldStepReadTypeEnum.serializer)
@@ -121,6 +210,45 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(StepStepWriteTypeEnum.serializer)
       ..add(StepTsvStepRead.serializer)
       ..add(StepTsvStepReadTypeEnum.serializer)
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(AgentClockingAgentClockingStepJsonld)]),
+          () => new ListBuilder<AgentClockingAgentClockingStepJsonld>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(AgentClockingDay)]),
+          () => new ListBuilder<AgentClockingDay>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingDayJsonld)]),
+          () => new ListBuilder<AgentClockingDayJsonld>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingDayXlsx)]),
+          () => new ListBuilder<AgentClockingDayXlsx>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(AgentClockingScan)]),
+          () => new ListBuilder<AgentClockingScan>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingScanJsonld)]),
+          () => new ListBuilder<AgentClockingScanJsonld>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingScanTsv)]),
+          () => new ListBuilder<AgentClockingScanTsv>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentJsonldAgentRead)]),
+          () => new ListBuilder<AgentJsonldAgentRead>())
       ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType(AppointmentClientAppointmentRead)]),
@@ -151,6 +279,26 @@ Serializers _$serializers = (new Serializers().toBuilder()
               const [const FullType(AppointmentJsonldAppointmentRead)]),
           () => new ListBuilder<AppointmentJsonldAppointmentRead>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltList, const [const FullType(String)])
+          ]),
+          () => new ListBuilder<BuiltList<String>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltList, const [const FullType(String)])
+          ]),
+          () => new ListBuilder<BuiltList<String>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltList, const [const FullType(String)])
+          ]),
+          () => new ListBuilder<BuiltList<String>>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType(BuiltList, const [const FullType(String)])
+          ]),
+          () => new ListBuilder<BuiltList<String>>())
+      ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(ClientRelationJsonld)]),
           () => new ListBuilder<ClientRelationJsonld>())
@@ -163,6 +311,54 @@ Serializers _$serializers = (new Serializers().toBuilder()
               const [const FullType(ConstraintViolationViolationsInner)]),
           () => new ListBuilder<ConstraintViolationViolationsInner>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(AgentClockingRow)]),
+          () => new ListBuilder<AgentClockingRow>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingRowJsonld)]),
+          () => new ListBuilder<AgentClockingRowJsonld>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingRowXlsx)]),
+          () => new ListBuilder<AgentClockingRowXlsx>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(PoiClockingRow)]),
+          () => new ListBuilder<PoiClockingRow>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(PoiClockingRowJsonld)]),
+          () => new ListBuilder<PoiClockingRowJsonld>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(PoiClockingRowXlsx)]),
+          () => new ListBuilder<PoiClockingRowXlsx>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(
                 HydraCollectionBaseSchemaNoPaginationSearchMappingInner)
@@ -173,6 +369,22 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(PackageJsonldPackageRead)]),
           () => new ListBuilder<PackageJsonldPackageRead>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(PoiClockingSlotCount)]),
+          () => new ListBuilder<PoiClockingSlotCount>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(PoiClockingSlotCountJsonld)]),
+          () => new ListBuilder<PoiClockingSlotCountJsonld>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(PoiClockingSlotCountTsv)]),
+          () => new ListBuilder<PoiClockingSlotCountTsv>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(PoiClockingStepJsonld)]),
+          () => new ListBuilder<PoiClockingStepJsonld>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(RoundJsonldRoundRead)]),
@@ -196,11 +408,52 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(String)]),
           () => new ListBuilder<String>())
       ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => new ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => new ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => new ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => new ListBuilder<int>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(DateTime)]),
+          () => new ListBuilder<DateTime>())
+      ..addBuilderFactory(
           const FullType(BuiltMap, const [
             const FullType(String),
             const FullType.nullable(JsonObject)
           ]),
-          () => new MapBuilder<String, JsonObject?>()))
+          () => new MapBuilder<String, JsonObject?>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(AgentSiteAgentRead)]),
+          () => new SetBuilder<AgentSiteAgentRead>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(AgentSiteAgentWrite)]),
+          () => new SetBuilder<AgentSiteAgentWrite>())
+      ..addBuilderFactory(
+          const FullType(BuiltSet, const [const FullType(AgentSiteAgentWrite)]),
+          () => new SetBuilder<AgentSiteAgentWrite>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltSet, const [const FullType(AgentSiteJsonldAgentRead)]),
+          () => new SetBuilder<AgentSiteJsonldAgentRead>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltSet, const [const FullType(AgentSiteTsvAgentRead)]),
+          () => new SetBuilder<AgentSiteTsvAgentRead>()))
     .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

@@ -14,10 +14,55 @@ import 'package:built_value/iso_8601_date_time_serializer.dart';
 import 'package:so_dart_sdk/corporate/date_serializer.dart';
 import 'package:so_dart_sdk/corporate/model/date.dart';
 
+import 'package:so_dart_sdk/corporate/model/agent_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_agent_write.dart';
+import 'package:so_dart_sdk/corporate/model/agent_agent_write_json_merge_patch.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_boundaries_patch_json_merge_patch.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_cards.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_cards_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_cards_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_day_detail.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_day_detail_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_day_detail_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_grid.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_grid_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_grid_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_step.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_step_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_agent_clocking_step_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_boundary.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_boundary_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_boundary_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_comment.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_comment_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_comment_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_day.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_day_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_day_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_row.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_row_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_row_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_scan.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_scan_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_scan_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_create_agent_day_comment_write.dart';
+import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_write_json_merge_patch.dart';
+import 'package:so_dart_sdk/corporate/model/agent_day_comment_jsonld_agent_day_comment_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_day_comment_tsv_agent_day_comment_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_jsonld_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_site_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_site_agent_write.dart';
+import 'package:so_dart_sdk/corporate/model/agent_site_jsonld_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_site_tsv_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/agent_tsv_agent_read.dart';
+import 'package:so_dart_sdk/corporate/model/api_agent_clocking_step_get_collection200_response.dart';
+import 'package:so_dart_sdk/corporate/model/api_agent_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_appointment_client_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_appointments_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_client_relation_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_packages_get_collection200_response.dart';
+import 'package:so_dart_sdk/corporate/model/api_poi_clocking_step_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_round_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/api_step_get_collection200_response.dart';
 import 'package:so_dart_sdk/corporate/model/appointment_appointment_client_signed_read.dart';
@@ -45,6 +90,13 @@ import 'package:so_dart_sdk/corporate/model/client_relation.dart';
 import 'package:so_dart_sdk/corporate/model/client_relation_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/client_relation_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/client_relation_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_correction.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_lateness_card_jsonld_noid.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_lateness_card_noid.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_lateness_card_tsv_noid.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_time.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_time_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/clocking_time_xlsx.dart';
 import 'package:so_dart_sdk/corporate/model/constraint_violation.dart';
 import 'package:so_dart_sdk/corporate/model/constraint_violation_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/constraint_violation_violations_inner.dart';
@@ -63,10 +115,31 @@ import 'package:so_dart_sdk/corporate/model/package_package_read.dart';
 import 'package:so_dart_sdk/corporate/model/package_package_write.dart';
 import 'package:so_dart_sdk/corporate/model/package_package_write_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/package_tsv_package_read.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_cards.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_cards_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_cards_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_current_slot.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_current_slot_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_current_slot_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_grid.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_grid_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_poi_clocking_grid_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_row.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_row_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_row_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_row_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_slot_count.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_slot_count_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_slot_count_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_step.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_step_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_step_poi_clocking_step_input.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_step_poi_clocking_step_patch_json_merge_patch.dart';
+import 'package:so_dart_sdk/corporate/model/poi_clocking_step_tsv.dart';
 import 'package:so_dart_sdk/corporate/model/round_jsonld_round_read.dart';
 import 'package:so_dart_sdk/corporate/model/round_round_read.dart';
+import 'package:so_dart_sdk/corporate/model/round_round_update_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/round_round_write.dart';
-import 'package:so_dart_sdk/corporate/model/round_round_write_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/round_tsv_round_read.dart';
 import 'package:so_dart_sdk/corporate/model/step_jsonld_step_read.dart';
 import 'package:so_dart_sdk/corporate/model/step_step_read.dart';
@@ -77,10 +150,55 @@ import 'package:so_dart_sdk/corporate/model/step_tsv_step_read.dart';
 part 'serializers.g.dart';
 
 @SerializersFor([
+  AgentAgentRead,
+  AgentAgentWrite,
+  AgentAgentWriteJsonMergePatch,
+  AgentClockingAgentClockingBoundariesPatchJsonMergePatch,
+  AgentClockingAgentClockingCards,
+  AgentClockingAgentClockingCardsJsonld,
+  AgentClockingAgentClockingCardsTsv,
+  AgentClockingAgentClockingDayDetail,
+  AgentClockingAgentClockingDayDetailJsonld,
+  AgentClockingAgentClockingDayDetailTsv,
+  AgentClockingAgentClockingGrid,
+  AgentClockingAgentClockingGridJsonld,
+  AgentClockingAgentClockingGridXlsx,
+  AgentClockingAgentClockingStep,
+  AgentClockingAgentClockingStepJsonld,
+  AgentClockingAgentClockingStepTsv,
+  AgentClockingBoundary,
+  AgentClockingBoundaryJsonld,
+  AgentClockingBoundaryTsv,
+  AgentClockingComment,
+  AgentClockingCommentJsonld,
+  AgentClockingCommentTsv,
+  AgentClockingDay,
+  AgentClockingDayJsonld,
+  AgentClockingDayXlsx,
+  AgentClockingRow,
+  AgentClockingRowJsonld,
+  AgentClockingRowXlsx,
+  AgentClockingScan,
+  AgentClockingScanJsonld,
+  AgentClockingScanTsv,
+  AgentDayCommentAgentDayCommentCreateAgentDayCommentWrite,
+  AgentDayCommentAgentDayCommentRead,
+  AgentDayCommentAgentDayCommentWriteJsonMergePatch,
+  AgentDayCommentJsonldAgentDayCommentRead,
+  AgentDayCommentTsvAgentDayCommentRead,
+  AgentJsonldAgentRead,
+  AgentSiteAgentRead,
+  AgentSiteAgentWrite,
+  AgentSiteJsonldAgentRead,
+  AgentSiteTsvAgentRead,
+  AgentTsvAgentRead,
+  ApiAgentClockingStepGetCollection200Response,
+  ApiAgentGetCollection200Response,
   ApiAppointmentClientGetCollection200Response,
   ApiAppointmentsGetCollection200Response,
   ApiClientRelationGetCollection200Response,
   ApiPackagesGetCollection200Response,
+  ApiPoiClockingStepGetCollection200Response,
   ApiRoundGetCollection200Response,
   ApiStepGetCollection200Response,
   AppointmentAppointmentClientSignedRead,
@@ -108,6 +226,13 @@ part 'serializers.g.dart';
   ClientRelationJsonMergePatch,
   ClientRelationJsonld,
   ClientRelationTsv,
+  ClockingCorrection,
+  ClockingLatenessCardJsonldNoid,
+  ClockingLatenessCardNoid,
+  ClockingLatenessCardTsvNoid,
+  ClockingTime,
+  ClockingTimeJsonld,
+  ClockingTimeXlsx,
   ConstraintViolation,
   ConstraintViolationJsonld,
   ConstraintViolationViolationsInner,
@@ -126,10 +251,31 @@ part 'serializers.g.dart';
   PackagePackageWrite,
   PackagePackageWriteJsonMergePatch,
   PackageTsvPackageRead,
+  PoiClockingPoiClockingCards,
+  PoiClockingPoiClockingCardsJsonld,
+  PoiClockingPoiClockingCardsTsv,
+  PoiClockingPoiClockingCurrentSlot,
+  PoiClockingPoiClockingCurrentSlotJsonld,
+  PoiClockingPoiClockingCurrentSlotTsv,
+  PoiClockingPoiClockingGrid,
+  PoiClockingPoiClockingGridJsonld,
+  PoiClockingPoiClockingGridXlsx,
+  PoiClockingRow,
+  PoiClockingRowJsonld,
+  PoiClockingRowTsv,
+  PoiClockingRowXlsx,
+  PoiClockingSlotCount,
+  PoiClockingSlotCountJsonld,
+  PoiClockingSlotCountTsv,
+  PoiClockingStep,
+  PoiClockingStepJsonld,
+  PoiClockingStepPoiClockingStepInput,
+  PoiClockingStepPoiClockingStepPatchJsonMergePatch,
+  PoiClockingStepTsv,
   RoundJsonldRoundRead,
   RoundRoundRead,
+  RoundRoundUpdateJsonMergePatch,
   RoundRoundWrite,
-  RoundRoundWriteJsonMergePatch,
   RoundTsvRoundRead,
   StepJsonldStepRead,
   StepStepRead,
@@ -139,60 +285,8 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentClientAppointmentRead)]),
-        () => ListBuilder<AppointmentClientAppointmentRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(StepJsonldStepRead)]),
-        () => ListBuilder<StepJsonldStepRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentJsonldAppointmentRead)]),
-        () => ListBuilder<AppointmentJsonldAppointmentRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentClientJsonldAppointmentClientRead)]),
-        () => ListBuilder<AppointmentClientJsonldAppointmentClientRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(PackageJsonldPackageRead)]),
-        () => ListBuilder<PackageJsonldPackageRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
-        () => ListBuilder<AppointmentClientAppointmentWrite>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentClientJsonldAppointmentRead)]),
-        () => ListBuilder<AppointmentClientJsonldAppointmentRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
-        () => ListBuilder<ConstraintViolationViolationsInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AppointmentClientTsvAppointmentRead)]),
-        () => ListBuilder<AppointmentClientTsvAppointmentRead>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RoundJsonldRoundRead)]),
-        () => ListBuilder<RoundJsonldRoundRead>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(int)]),
         () => ListBuilder<int>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
-        () => MapBuilder<String, JsonObject?>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(HydraCollectionBaseSchemaNoPaginationSearchMappingInner)]),
-        () => ListBuilder<HydraCollectionBaseSchemaNoPaginationSearchMappingInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ClientRelationJsonld)]),
-        () => ListBuilder<ClientRelationJsonld>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),

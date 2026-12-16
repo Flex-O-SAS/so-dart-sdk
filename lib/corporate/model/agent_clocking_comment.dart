@@ -1,0 +1,127 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'agent_clocking_comment.g.dart';
+
+/// AgentClockingComment
+///
+/// Properties:
+/// * [id] - IRI of the comment
+/// * [text] 
+@BuiltValue()
+abstract class AgentClockingComment implements Built<AgentClockingComment, AgentClockingCommentBuilder> {
+  /// IRI of the comment
+  @BuiltValueField(wireName: r'id')
+  String? get id;
+
+  @BuiltValueField(wireName: r'text')
+  String? get text;
+
+  AgentClockingComment._();
+
+  factory AgentClockingComment([void updates(AgentClockingCommentBuilder b)]) = _$AgentClockingComment;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(AgentClockingCommentBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<AgentClockingComment> get serializer => _$AgentClockingCommentSerializer();
+}
+
+class _$AgentClockingCommentSerializer implements PrimitiveSerializer<AgentClockingComment> {
+  @override
+  final Iterable<Type> types = const [AgentClockingComment, _$AgentClockingComment];
+
+  @override
+  final String wireName = r'AgentClockingComment';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    AgentClockingComment object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    if (object.id != null) {
+      yield r'id';
+      yield serializers.serialize(
+        object.id,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.text != null) {
+      yield r'text';
+      yield serializers.serialize(
+        object.text,
+        specifiedType: const FullType(String),
+      );
+    }
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    AgentClockingComment object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required AgentClockingCommentBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.id = valueDes;
+          break;
+        case r'text':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.text = valueDes;
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  AgentClockingComment deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AgentClockingCommentBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+

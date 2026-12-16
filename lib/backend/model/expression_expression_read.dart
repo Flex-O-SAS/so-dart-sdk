@@ -121,36 +121,41 @@ class _$ExpressionExpressionReadSerializer implements PrimitiveSerializer<Expres
         case r'comparator':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionExpressionReadComparatorEnum),
-          ) as ExpressionExpressionReadComparatorEnum;
+            specifiedType: const FullType.nullable(ExpressionExpressionReadComparatorEnum),
+          ) as ExpressionExpressionReadComparatorEnum?;
+          if (valueDes == null) continue;
           result.comparator = valueDes;
           break;
         case r'leftSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionExpressionReadLeftSideEnum),
-          ) as ExpressionExpressionReadLeftSideEnum;
+            specifiedType: const FullType.nullable(ExpressionExpressionReadLeftSideEnum),
+          ) as ExpressionExpressionReadLeftSideEnum?;
+          if (valueDes == null) continue;
           result.leftSide = valueDes;
           break;
         case r'rightSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.rightSide = valueDes;
           break;
         case r'rule':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleExpressionRead),
-          ) as RuleExpressionRead;
+            specifiedType: const FullType.nullable(RuleExpressionRead),
+          ) as RuleExpressionRead?;
+          if (valueDes == null) continue;
           result.rule.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -181,6 +186,7 @@ class _$ExpressionExpressionReadSerializer implements PrimitiveSerializer<Expres
     return result.build();
   }
 }
+
 
 class ExpressionExpressionReadComparatorEnum extends EnumClass {
 

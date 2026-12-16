@@ -157,3 +157,4 @@ class _$ApiPackagesGetCollection200ResponseSerializer implements PrimitiveSerial
   }
 }
 
+

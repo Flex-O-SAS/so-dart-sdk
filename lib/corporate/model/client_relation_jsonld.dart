@@ -296,6 +296,7 @@ class _$ClientRelationJsonldSerializer implements PrimitiveSerializer<ClientRela
   }
 }
 
+
 class ClientRelationJsonldTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'delegation_package_reception')

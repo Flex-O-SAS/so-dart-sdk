@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:so_dart_sdk/backend/model/language_jsonld_center_search.dart';
 import 'package:so_dart_sdk/backend/model/hydra_item_base_schema.dart';
 import 'package:so_dart_sdk/backend/model/hydra_item_base_schema_context.dart';
 import 'package:built_value/built_value.dart';
@@ -19,6 +20,7 @@ part 'center_jsonld_center_search.g.dart';
 /// * [reference] 
 /// * [name] 
 /// * [timezone] 
+/// * [language] 
 /// * [id] 
 @BuiltValue()
 abstract class CenterJsonldCenterSearch implements HydraItemBaseSchema, Built<CenterJsonldCenterSearch, CenterJsonldCenterSearchBuilder> {
@@ -30,6 +32,9 @@ abstract class CenterJsonldCenterSearch implements HydraItemBaseSchema, Built<Ce
 
   @BuiltValueField(wireName: r'name')
   String? get name;
+
+  @BuiltValueField(wireName: r'language')
+  LanguageJsonldCenterSearch? get language;
 
   @BuiltValueField(wireName: r'id')
   int? get id;
@@ -83,6 +88,13 @@ class _$CenterJsonldCenterSearchSerializer implements PrimitiveSerializer<Center
         specifiedType: const FullType(String),
       );
     }
+    if (object.language != null) {
+      yield r'language';
+      yield serializers.serialize(
+        object.language,
+        specifiedType: const FullType(LanguageJsonldCenterSearch),
+      );
+    }
     if (object.atContext != null) {
       yield r'@context';
       yield serializers.serialize(
@@ -128,8 +140,9 @@ class _$CenterJsonldCenterSearchSerializer implements PrimitiveSerializer<Center
         case r'reference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.reference = valueDes;
           break;
         case r'@id':
@@ -142,29 +155,41 @@ class _$CenterJsonldCenterSearchSerializer implements PrimitiveSerializer<Center
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.timezone = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
+          break;
+        case r'language':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(LanguageJsonldCenterSearch),
+          ) as LanguageJsonldCenterSearch?;
+          if (valueDes == null) continue;
+          result.language.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'@type':
@@ -202,4 +227,5 @@ class _$CenterJsonldCenterSearchSerializer implements PrimitiveSerializer<Center
     return result.build();
   }
 }
+
 

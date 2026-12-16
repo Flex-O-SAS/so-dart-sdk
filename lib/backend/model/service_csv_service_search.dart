@@ -98,22 +98,25 @@ class _$ServiceCsvServiceSearchSerializer implements PrimitiveSerializer<Service
         case r'savedLabels':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(SavedLabelCsvServiceSearch)]),
-          ) as BuiltList<SavedLabelCsvServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SavedLabelCsvServiceSearch)]),
+          ) as BuiltList<SavedLabelCsvServiceSearch>?;
+          if (valueDes == null) continue;
           result.savedLabels.replace(valueDes);
           break;
         case r'serviceCenters':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ServiceCenterCsvServiceSearch)]),
-          ) as BuiltList<ServiceCenterCsvServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ServiceCenterCsvServiceSearch)]),
+          ) as BuiltList<ServiceCenterCsvServiceSearch>?;
+          if (valueDes == null) continue;
           result.serviceCenters.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -144,4 +147,5 @@ class _$ServiceCsvServiceSearchSerializer implements PrimitiveSerializer<Service
     return result.build();
   }
 }
+
 

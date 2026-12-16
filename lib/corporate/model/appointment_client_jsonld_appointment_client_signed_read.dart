@@ -319,6 +319,7 @@ class _$AppointmentClientJsonldAppointmentClientSignedReadSerializer implements 
   }
 }
 
+
 class AppointmentClientJsonldAppointmentClientSignedReadStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

@@ -35,7 +35,9 @@ abstract class CustomerReservationSumJsonldCustomerReservationSumRead implements
   factory CustomerReservationSumJsonldCustomerReservationSumRead([void updates(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b)]) = _$CustomerReservationSumJsonldCustomerReservationSumRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b) => b;
+  static void _defaults(CustomerReservationSumJsonldCustomerReservationSumReadBuilder b) => b
+      ..count = 0
+      ..services = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationSumJsonldCustomerReservationSumRead> get serializer => _$CustomerReservationSumJsonldCustomerReservationSumReadSerializer();
@@ -117,8 +119,9 @@ class _$CustomerReservationSumJsonldCustomerReservationSumReadSerializer impleme
         case r'count':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.count = valueDes;
           break;
         case r'amount':
@@ -132,15 +135,17 @@ class _$CustomerReservationSumJsonldCustomerReservationSumReadSerializer impleme
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'services':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.services = valueDes;
           break;
         case r'@id':
@@ -185,4 +190,5 @@ class _$CustomerReservationSumJsonldCustomerReservationSumReadSerializer impleme
     return result.build();
   }
 }
+
 

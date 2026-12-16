@@ -45,8 +45,7 @@ abstract class CustomerReservationJsonldPublicCustomerReservationRead implements
   factory CustomerReservationJsonldPublicCustomerReservationRead([void updates(CustomerReservationJsonldPublicCustomerReservationReadBuilder b)]) = _$CustomerReservationJsonldPublicCustomerReservationRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationJsonldPublicCustomerReservationReadBuilder b) => b
-      ..status = CustomerReservationJsonldPublicCustomerReservationReadStatusEnum.number1;
+  static void _defaults(CustomerReservationJsonldPublicCustomerReservationReadBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationJsonldPublicCustomerReservationRead> get serializer => _$CustomerReservationJsonldPublicCustomerReservationReadSerializer();
@@ -149,36 +148,41 @@ class _$CustomerReservationJsonldPublicCustomerReservationReadSerializer impleme
         case r'service':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.service = valueDes;
           break;
         case r'center':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.center = valueDes;
           break;
         case r'end':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.end = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'@type':
@@ -191,8 +195,9 @@ class _$CustomerReservationJsonldPublicCustomerReservationReadSerializer impleme
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationJsonldPublicCustomerReservationReadStatusEnum),
-          ) as CustomerReservationJsonldPublicCustomerReservationReadStatusEnum;
+            specifiedType: const FullType.nullable(CustomerReservationJsonldPublicCustomerReservationReadStatusEnum),
+          ) as CustomerReservationJsonldPublicCustomerReservationReadStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         default:
@@ -223,6 +228,7 @@ class _$CustomerReservationJsonldPublicCustomerReservationReadSerializer impleme
     return result.build();
   }
 }
+
 
 class CustomerReservationJsonldPublicCustomerReservationReadStatusEnum extends EnumClass {
 

@@ -73,6 +73,7 @@ class _$HydraCollectionBaseSchemaNoPaginationSerializer implements PrimitiveSeri
   }
 }
 
+
 /// a concrete implementation of [HydraCollectionBaseSchemaNoPagination], since [HydraCollectionBaseSchemaNoPagination] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $HydraCollectionBaseSchemaNoPagination implements HydraCollectionBaseSchemaNoPagination, Built<$HydraCollectionBaseSchemaNoPagination, $HydraCollectionBaseSchemaNoPaginationBuilder> {
@@ -118,15 +119,17 @@ class _$$HydraCollectionBaseSchemaNoPaginationSerializer implements PrimitiveSer
         case r'totalItems':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.totalItems = valueDes;
           break;
         case r'search':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraCollectionBaseSchemaNoPaginationSearch),
-          ) as HydraCollectionBaseSchemaNoPaginationSearch;
+            specifiedType: const FullType.nullable(HydraCollectionBaseSchemaNoPaginationSearch),
+          ) as HydraCollectionBaseSchemaNoPaginationSearch?;
+          if (valueDes == null) continue;
           result.search.replace(valueDes);
           break;
         default:

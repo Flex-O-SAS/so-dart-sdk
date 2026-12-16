@@ -95,22 +95,25 @@ class _$CompanyCsvCompanySearchSerializer implements PrimitiveSerializer<Company
         case r'reference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.reference = valueDes;
           break;
         case r'companyName':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.companyName = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -141,4 +144,5 @@ class _$CompanyCsvCompanySearchSerializer implements PrimitiveSerializer<Company
     return result.build();
   }
 }
+
 

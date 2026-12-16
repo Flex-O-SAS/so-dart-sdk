@@ -94,8 +94,9 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesSearchSerializer imp
         case r'serviceType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ServiceTypeGuaranteesCalculationRulesSearch),
-          ) as ServiceTypeGuaranteesCalculationRulesSearch;
+            specifiedType: const FullType.nullable(ServiceTypeGuaranteesCalculationRulesSearch),
+          ) as ServiceTypeGuaranteesCalculationRulesSearch?;
+          if (valueDes == null) continue;
           result.serviceType.replace(valueDes);
           break;
         case r'multiplierCoefficient':
@@ -108,8 +109,9 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesSearchSerializer imp
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -140,4 +142,5 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesSearchSerializer imp
     return result.build();
   }
 }
+
 

@@ -84,15 +84,17 @@ class _$LanguagePublicLanguageReadOpportunityCreateLeadSerializer implements Pri
         case r'code':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.code = valueDes;
           break;
         case r'label':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.label = valueDes;
           break;
         default:
@@ -123,4 +125,5 @@ class _$LanguagePublicLanguageReadOpportunityCreateLeadSerializer implements Pri
     return result.build();
   }
 }
+
 

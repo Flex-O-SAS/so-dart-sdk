@@ -17,8 +17,8 @@ import 'package:so_dart_sdk/corporate/model/date.dart';
 import 'package:so_dart_sdk/corporate/model/error.dart';
 import 'package:so_dart_sdk/corporate/model/error_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/round_jsonld_round_read.dart';
+import 'package:so_dart_sdk/corporate/model/round_round_update_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/round_round_write.dart';
-import 'package:so_dart_sdk/corporate/model/round_round_write_json_merge_patch.dart';
 import 'package:so_dart_sdk/corporate/model/round_tsv_round_read.dart';
 
 class RoundApi {
@@ -52,7 +52,7 @@ class RoundApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
@@ -98,10 +98,15 @@ class RoundApi {
   /// * [createdAtLeftSquareBracketStrictlyBeforeRightSquareBracket] - Round createdAt
   /// * [isOpen] - Round isOpen
   /// * [orderLeftSquareBracketAgentRightSquareBracket] - Round order[agent]
+  /// * [orderLeftSquareBracketAgentRightSquareBracketLeftSquareBracketRightSquareBracket] - Round order[agent]
   /// * [orderLeftSquareBracketAgentNameRightSquareBracket] - Round order[agentName]
+  /// * [orderLeftSquareBracketAgentNameRightSquareBracketLeftSquareBracketRightSquareBracket] - Round order[agentName]
   /// * [orderLeftSquareBracketCreatedAtRightSquareBracket] - Round order[createdAt]
+  /// * [orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket] - Round order[createdAt]
   /// * [orderLeftSquareBracketIdRightSquareBracket] - Round order[id]
+  /// * [orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket] - Round order[id]
   /// * [orderLeftSquareBracketUpdatedAtRightSquareBracket] - Round order[updatedAt]
+  /// * [orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket] - Round order[updatedAt]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -123,10 +128,15 @@ class RoundApi {
     Date? createdAtLeftSquareBracketStrictlyBeforeRightSquareBracket,
     String? isOpen,
     String? orderLeftSquareBracketAgentRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketAgentRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketAgentNameRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketAgentNameRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketCreatedAtRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketIdRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketUpdatedAtRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -166,10 +176,15 @@ class RoundApi {
       if (createdAtLeftSquareBracketStrictlyBeforeRightSquareBracket != null) r'createdAt[strictly_before]': encodeQueryParameter(_serializers, createdAtLeftSquareBracketStrictlyBeforeRightSquareBracket, const FullType(Date)),
       if (isOpen != null) r'isOpen': encodeQueryParameter(_serializers, isOpen, const FullType(String)),
       if (orderLeftSquareBracketAgentRightSquareBracket != null) r'order[agent]': encodeQueryParameter(_serializers, orderLeftSquareBracketAgentRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketAgentRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[agent][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketAgentRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketAgentNameRightSquareBracket != null) r'order[agentName]': encodeQueryParameter(_serializers, orderLeftSquareBracketAgentNameRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketAgentNameRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[agentName][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketAgentNameRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketCreatedAtRightSquareBracket != null) r'order[createdAt]': encodeQueryParameter(_serializers, orderLeftSquareBracketCreatedAtRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[createdAt][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketCreatedAtRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketIdRightSquareBracket != null) r'order[id]': encodeQueryParameter(_serializers, orderLeftSquareBracketIdRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[id][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketIdRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketUpdatedAtRightSquareBracket != null) r'order[updatedAt]': encodeQueryParameter(_serializers, orderLeftSquareBracketUpdatedAtRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[updatedAt][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketUpdatedAtRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
     };
 
     final _response = await _dio.request<Object>(
@@ -235,7 +250,7 @@ class RoundApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -401,7 +416,7 @@ class RoundApi {
   ///
   /// Parameters:
   /// * [id] - Round identifier
-  /// * [roundRoundWriteJsonMergePatch] - The updated Round resource
+  /// * [roundRoundUpdateJsonMergePatch] - The updated Round resource
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -413,7 +428,7 @@ class RoundApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<RoundJsonldRoundRead>> apiRoundPutItem({ 
     required String id,
-    required RoundRoundWriteJsonMergePatch roundRoundWriteJsonMergePatch,
+    required RoundRoundUpdateJsonMergePatch roundRoundUpdateJsonMergePatch,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -421,7 +436,7 @@ class RoundApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/rounds/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'PATCH',
       headers: <String, dynamic>{
@@ -445,8 +460,8 @@ class RoundApi {
     dynamic _bodyData;
 
     try {
-      const _type = FullType(RoundRoundWriteJsonMergePatch);
-      _bodyData = _serializers.serialize(roundRoundWriteJsonMergePatch, specifiedType: _type);
+      const _type = FullType(RoundRoundUpdateJsonMergePatch);
+      _bodyData = _serializers.serialize(roundRoundUpdateJsonMergePatch, specifiedType: _type);
 
     } catch(error, stackTrace) {
       throw DioException(

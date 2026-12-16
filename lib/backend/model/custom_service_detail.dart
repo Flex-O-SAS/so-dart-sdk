@@ -54,7 +54,8 @@ abstract class CustomServiceDetail implements Built<CustomServiceDetail, CustomS
   factory CustomServiceDetail([void updates(CustomServiceDetailBuilder b)]) = _$CustomServiceDetail;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomServiceDetailBuilder b) => b;
+  static void _defaults(CustomServiceDetailBuilder b) => b
+      ..isRecurrent = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomServiceDetail> get serializer => _$CustomServiceDetailSerializer();
@@ -161,36 +162,41 @@ class _$CustomServiceDetailSerializer implements PrimitiveSerializer<CustomServi
         case r'contractServices':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.contractServices = valueDes;
           break;
         case r'isRecurrent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isRecurrent = valueDes;
           break;
         case r'price':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.price = valueDes;
           break;
         case r'comment':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.comment = valueDes;
           break;
         case r'label':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.label = valueDes;
           break;
         case r'commissioningFees':
@@ -204,22 +210,25 @@ class _$CustomServiceDetailSerializer implements PrimitiveSerializer<CustomServi
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -250,4 +259,5 @@ class _$CustomServiceDetailSerializer implements PrimitiveSerializer<CustomServi
     return result.build();
   }
 }
+
 

@@ -36,7 +36,8 @@ abstract class DomainAutomapperDomainAutomapperWrite implements Built<DomainAuto
   factory DomainAutomapperDomainAutomapperWrite([void updates(DomainAutomapperDomainAutomapperWriteBuilder b)]) = _$DomainAutomapperDomainAutomapperWrite;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperDomainAutomapperWriteBuilder b) => b;
+  static void _defaults(DomainAutomapperDomainAutomapperWriteBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperDomainAutomapperWrite> get serializer => _$DomainAutomapperDomainAutomapperWriteSerializer();
@@ -111,8 +112,9 @@ class _$DomainAutomapperDomainAutomapperWriteSerializer implements PrimitiveSeri
         case r'target':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.target = valueDes;
           break;
         case r'type':
@@ -125,8 +127,9 @@ class _$DomainAutomapperDomainAutomapperWriteSerializer implements PrimitiveSeri
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -157,6 +160,7 @@ class _$DomainAutomapperDomainAutomapperWriteSerializer implements PrimitiveSeri
     return result.build();
   }
 }
+
 
 class DomainAutomapperDomainAutomapperWriteTypeEnum extends EnumClass {
 

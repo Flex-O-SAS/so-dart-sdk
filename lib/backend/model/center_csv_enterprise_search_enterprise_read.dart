@@ -84,15 +84,17 @@ class _$CenterCsvEnterpriseSearchEnterpriseReadSerializer implements PrimitiveSe
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         default:
@@ -123,4 +125,5 @@ class _$CenterCsvEnterpriseSearchEnterpriseReadSerializer implements PrimitiveSe
     return result.build();
   }
 }
+
 

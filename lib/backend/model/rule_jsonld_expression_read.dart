@@ -95,15 +95,17 @@ class _$RuleJsonldExpressionReadSerializer implements PrimitiveSerializer<RuleJs
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'@id':
@@ -148,4 +150,5 @@ class _$RuleJsonldExpressionReadSerializer implements PrimitiveSerializer<RuleJs
     return result.build();
   }
 }
+
 

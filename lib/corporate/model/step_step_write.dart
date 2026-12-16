@@ -195,6 +195,7 @@ class _$StepStepWriteSerializer implements PrimitiveSerializer<StepStepWrite> {
   }
 }
 
+
 class StepStepWriteTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'check_in')

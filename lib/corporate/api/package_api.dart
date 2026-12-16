@@ -51,7 +51,7 @@ class PackageApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
@@ -107,11 +107,6 @@ class PackageApi {
   /// * [typeLeftSquareBracketRightSquareBracket] - 
   /// * [status] - 
   /// * [statusLeftSquareBracketRightSquareBracket] - 
-  /// * [orderLeftSquareBracketTypeRightSquareBracket] - 
-  /// * [orderLeftSquareBracketStatusRightSquareBracket] - 
-  /// * [orderLeftSquareBracketTrackingNumberRightSquareBracket] - 
-  /// * [orderLeftSquareBracketReceptionDateRightSquareBracket] - 
-  /// * [orderLeftSquareBracketHandoverDateRightSquareBracket] - 
   /// * [receptionDateLeftSquareBracketBeforeRightSquareBracket] - 
   /// * [receptionDateLeftSquareBracketStrictlyBeforeRightSquareBracket] - 
   /// * [receptionDateLeftSquareBracketAfterRightSquareBracket] - 
@@ -121,7 +116,18 @@ class PackageApi {
   /// * [handoverDateLeftSquareBracketAfterRightSquareBracket] - 
   /// * [handoverDateLeftSquareBracketStrictlyAfterRightSquareBracket] - 
   /// * [enterprise] - Package enterprise
+  /// * [orderLeftSquareBracketTypeRightSquareBracket] - Package order[type]
+  /// * [orderLeftSquareBracketTypeRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[type]
+  /// * [orderLeftSquareBracketStatusRightSquareBracket] - Package order[status]
+  /// * [orderLeftSquareBracketStatusRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[status]
+  /// * [orderLeftSquareBracketTrackingNumberRightSquareBracket] - Package order[trackingNumber]
+  /// * [orderLeftSquareBracketTrackingNumberRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[trackingNumber]
+  /// * [orderLeftSquareBracketReceptionDateRightSquareBracket] - Package order[receptionDate]
+  /// * [orderLeftSquareBracketReceptionDateRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[receptionDate]
+  /// * [orderLeftSquareBracketHandoverDateRightSquareBracket] - Package order[handoverDate]
+  /// * [orderLeftSquareBracketHandoverDateRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[handoverDate]
   /// * [orderLeftSquareBracketLastSentCodeRightSquareBracket] - Package order[lastSentCode]
+  /// * [orderLeftSquareBracketLastSentCodeRightSquareBracketLeftSquareBracketRightSquareBracket] - Package order[lastSentCode]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -153,11 +159,6 @@ class PackageApi {
     BuiltList<String>? typeLeftSquareBracketRightSquareBracket,
     String? status,
     BuiltList<String>? statusLeftSquareBracketRightSquareBracket,
-    String? orderLeftSquareBracketTypeRightSquareBracket = 'asc',
-    String? orderLeftSquareBracketStatusRightSquareBracket = 'asc',
-    String? orderLeftSquareBracketTrackingNumberRightSquareBracket = 'asc',
-    String? orderLeftSquareBracketReceptionDateRightSquareBracket = 'asc',
-    String? orderLeftSquareBracketHandoverDateRightSquareBracket = 'asc',
     String? receptionDateLeftSquareBracketBeforeRightSquareBracket,
     String? receptionDateLeftSquareBracketStrictlyBeforeRightSquareBracket,
     String? receptionDateLeftSquareBracketAfterRightSquareBracket,
@@ -167,7 +168,18 @@ class PackageApi {
     String? handoverDateLeftSquareBracketAfterRightSquareBracket,
     String? handoverDateLeftSquareBracketStrictlyAfterRightSquareBracket,
     String? enterprise,
+    String? orderLeftSquareBracketTypeRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketTypeRightSquareBracketLeftSquareBracketRightSquareBracket,
+    String? orderLeftSquareBracketStatusRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketStatusRightSquareBracketLeftSquareBracketRightSquareBracket,
+    String? orderLeftSquareBracketTrackingNumberRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketTrackingNumberRightSquareBracketLeftSquareBracketRightSquareBracket,
+    String? orderLeftSquareBracketReceptionDateRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketReceptionDateRightSquareBracketLeftSquareBracketRightSquareBracket,
+    String? orderLeftSquareBracketHandoverDateRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketHandoverDateRightSquareBracketLeftSquareBracketRightSquareBracket,
     String? orderLeftSquareBracketLastSentCodeRightSquareBracket,
+    BuiltList<String>? orderLeftSquareBracketLastSentCodeRightSquareBracketLeftSquareBracketRightSquareBracket,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -217,11 +229,6 @@ class PackageApi {
       if (typeLeftSquareBracketRightSquareBracket != null) r'type[]': encodeCollectionQueryParameter<String>(_serializers, typeLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.multi,),
       if (status != null) r'status': encodeQueryParameter(_serializers, status, const FullType(String)),
       if (statusLeftSquareBracketRightSquareBracket != null) r'status[]': encodeCollectionQueryParameter<String>(_serializers, statusLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.multi,),
-      if (orderLeftSquareBracketTypeRightSquareBracket != null) r'order[type]': encodeQueryParameter(_serializers, orderLeftSquareBracketTypeRightSquareBracket, const FullType(String)),
-      if (orderLeftSquareBracketStatusRightSquareBracket != null) r'order[status]': encodeQueryParameter(_serializers, orderLeftSquareBracketStatusRightSquareBracket, const FullType(String)),
-      if (orderLeftSquareBracketTrackingNumberRightSquareBracket != null) r'order[trackingNumber]': encodeQueryParameter(_serializers, orderLeftSquareBracketTrackingNumberRightSquareBracket, const FullType(String)),
-      if (orderLeftSquareBracketReceptionDateRightSquareBracket != null) r'order[receptionDate]': encodeQueryParameter(_serializers, orderLeftSquareBracketReceptionDateRightSquareBracket, const FullType(String)),
-      if (orderLeftSquareBracketHandoverDateRightSquareBracket != null) r'order[handoverDate]': encodeQueryParameter(_serializers, orderLeftSquareBracketHandoverDateRightSquareBracket, const FullType(String)),
       if (receptionDateLeftSquareBracketBeforeRightSquareBracket != null) r'receptionDate[before]': encodeQueryParameter(_serializers, receptionDateLeftSquareBracketBeforeRightSquareBracket, const FullType(String)),
       if (receptionDateLeftSquareBracketStrictlyBeforeRightSquareBracket != null) r'receptionDate[strictly_before]': encodeQueryParameter(_serializers, receptionDateLeftSquareBracketStrictlyBeforeRightSquareBracket, const FullType(String)),
       if (receptionDateLeftSquareBracketAfterRightSquareBracket != null) r'receptionDate[after]': encodeQueryParameter(_serializers, receptionDateLeftSquareBracketAfterRightSquareBracket, const FullType(String)),
@@ -231,7 +238,18 @@ class PackageApi {
       if (handoverDateLeftSquareBracketAfterRightSquareBracket != null) r'handoverDate[after]': encodeQueryParameter(_serializers, handoverDateLeftSquareBracketAfterRightSquareBracket, const FullType(String)),
       if (handoverDateLeftSquareBracketStrictlyAfterRightSquareBracket != null) r'handoverDate[strictly_after]': encodeQueryParameter(_serializers, handoverDateLeftSquareBracketStrictlyAfterRightSquareBracket, const FullType(String)),
       if (enterprise != null) r'enterprise': encodeQueryParameter(_serializers, enterprise, const FullType(String)),
+      if (orderLeftSquareBracketTypeRightSquareBracket != null) r'order[type]': encodeQueryParameter(_serializers, orderLeftSquareBracketTypeRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketTypeRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[type][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketTypeRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (orderLeftSquareBracketStatusRightSquareBracket != null) r'order[status]': encodeQueryParameter(_serializers, orderLeftSquareBracketStatusRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketStatusRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[status][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketStatusRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (orderLeftSquareBracketTrackingNumberRightSquareBracket != null) r'order[trackingNumber]': encodeQueryParameter(_serializers, orderLeftSquareBracketTrackingNumberRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketTrackingNumberRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[trackingNumber][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketTrackingNumberRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (orderLeftSquareBracketReceptionDateRightSquareBracket != null) r'order[receptionDate]': encodeQueryParameter(_serializers, orderLeftSquareBracketReceptionDateRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketReceptionDateRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[receptionDate][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketReceptionDateRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (orderLeftSquareBracketHandoverDateRightSquareBracket != null) r'order[handoverDate]': encodeQueryParameter(_serializers, orderLeftSquareBracketHandoverDateRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketHandoverDateRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[handoverDate][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketHandoverDateRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (orderLeftSquareBracketLastSentCodeRightSquareBracket != null) r'order[lastSentCode]': encodeQueryParameter(_serializers, orderLeftSquareBracketLastSentCodeRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketLastSentCodeRightSquareBracketLeftSquareBracketRightSquareBracket != null) r'order[lastSentCode][]': encodeCollectionQueryParameter<String>(_serializers, orderLeftSquareBracketLastSentCodeRightSquareBracketLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
     };
 
     final _response = await _dio.request<Object>(
@@ -297,7 +315,7 @@ class PackageApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -483,7 +501,7 @@ class PackageApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/packages/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'PATCH',
       headers: <String, dynamic>{
@@ -585,7 +603,7 @@ class PackageApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/packages/{id}/resend_security_code'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api/packages/{id}/resend_security_code'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{

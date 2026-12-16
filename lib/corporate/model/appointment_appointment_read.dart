@@ -397,6 +397,7 @@ class _$AppointmentAppointmentReadSerializer implements PrimitiveSerializer<Appo
   }
 }
 
+
 class AppointmentAppointmentReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

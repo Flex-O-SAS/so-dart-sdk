@@ -239,6 +239,7 @@ class _$StepJsonldStepReadSerializer implements PrimitiveSerializer<StepJsonldSt
   }
 }
 
+
 class StepJsonldStepReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'check_in')

@@ -275,6 +275,7 @@ class _$AppointmentClientAppointmentClientSignedReadSerializer implements Primit
   }
 }
 
+
 class AppointmentClientAppointmentClientSignedReadStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

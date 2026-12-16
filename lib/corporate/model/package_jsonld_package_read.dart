@@ -412,6 +412,7 @@ class _$PackageJsonldPackageReadSerializer implements PrimitiveSerializer<Packag
   }
 }
 
+
 class PackageJsonldPackageReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'standard_letter')

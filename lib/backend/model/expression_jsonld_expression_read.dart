@@ -143,15 +143,17 @@ class _$ExpressionJsonldExpressionReadSerializer implements PrimitiveSerializer<
         case r'comparator':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionJsonldExpressionReadComparatorEnum),
-          ) as ExpressionJsonldExpressionReadComparatorEnum;
+            specifiedType: const FullType.nullable(ExpressionJsonldExpressionReadComparatorEnum),
+          ) as ExpressionJsonldExpressionReadComparatorEnum?;
+          if (valueDes == null) continue;
           result.comparator = valueDes;
           break;
         case r'leftSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionJsonldExpressionReadLeftSideEnum),
-          ) as ExpressionJsonldExpressionReadLeftSideEnum;
+            specifiedType: const FullType.nullable(ExpressionJsonldExpressionReadLeftSideEnum),
+          ) as ExpressionJsonldExpressionReadLeftSideEnum?;
+          if (valueDes == null) continue;
           result.leftSide = valueDes;
           break;
         case r'@id':
@@ -164,29 +166,33 @@ class _$ExpressionJsonldExpressionReadSerializer implements PrimitiveSerializer<
         case r'rule':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleJsonldExpressionRead),
-          ) as RuleJsonldExpressionRead;
+            specifiedType: const FullType.nullable(RuleJsonldExpressionRead),
+          ) as RuleJsonldExpressionRead?;
+          if (valueDes == null) continue;
           result.rule.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'rightSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.rightSide = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'@type':
@@ -224,6 +230,7 @@ class _$ExpressionJsonldExpressionReadSerializer implements PrimitiveSerializer<
     return result.build();
   }
 }
+
 
 class ExpressionJsonldExpressionReadComparatorEnum extends EnumClass {
 

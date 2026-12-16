@@ -261,6 +261,7 @@ class _$AppointmentClientAppointmentClientWriteJsonMergePatchSerializer implemen
   }
 }
 
+
 class AppointmentClientAppointmentClientWriteJsonMergePatchStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

@@ -166,3 +166,4 @@ class _$HydraCollectionBaseSchemaNoPaginationSearchSerializer implements Primiti
   }
 }
 
+

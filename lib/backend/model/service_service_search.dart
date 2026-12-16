@@ -98,22 +98,25 @@ class _$ServiceServiceSearchSerializer implements PrimitiveSerializer<ServiceSer
         case r'savedLabels':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(SavedLabelServiceSearch)]),
-          ) as BuiltList<SavedLabelServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SavedLabelServiceSearch)]),
+          ) as BuiltList<SavedLabelServiceSearch>?;
+          if (valueDes == null) continue;
           result.savedLabels.replace(valueDes);
           break;
         case r'serviceCenters':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ServiceCenterServiceSearch)]),
-          ) as BuiltList<ServiceCenterServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ServiceCenterServiceSearch)]),
+          ) as BuiltList<ServiceCenterServiceSearch>?;
+          if (valueDes == null) continue;
           result.serviceCenters.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -144,4 +147,5 @@ class _$ServiceServiceSearchSerializer implements PrimitiveSerializer<ServiceSer
     return result.build();
   }
 }
+
 

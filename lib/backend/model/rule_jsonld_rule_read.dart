@@ -68,9 +68,12 @@ abstract class RuleJsonldRuleRead implements HydraItemBaseSchema, Built<RuleJson
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleJsonldRuleReadBuilder b) => b
+      ..description = ''
       ..priority = 1
       ..ruleAction = RuleJsonldRuleReadRuleActionEnum.valueOf('DenyBooking')
-      ..ruleType = RuleJsonldRuleReadRuleTypeEnum.valueOf('Booking');
+      ..managed = false
+      ..ruleType = RuleJsonldRuleReadRuleTypeEnum.valueOf('Booking')
+      ..name = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<RuleJsonldRuleRead> get serializer => _$RuleJsonldRuleReadSerializer();
@@ -208,22 +211,25 @@ class _$RuleJsonldRuleReadSerializer implements PrimitiveSerializer<RuleJsonldRu
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.description = valueDes;
           break;
         case r'priority':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.priority = valueDes;
           break;
         case r'expressions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ExpressionJsonldRuleRead)]),
-          ) as BuiltList<ExpressionJsonldRuleRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ExpressionJsonldRuleRead)]),
+          ) as BuiltList<ExpressionJsonldRuleRead>?;
+          if (valueDes == null) continue;
           result.expressions.replace(valueDes);
           break;
         case r'parentRule':
@@ -237,8 +243,9 @@ class _$RuleJsonldRuleReadSerializer implements PrimitiveSerializer<RuleJsonldRu
         case r'ruleAction':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleJsonldRuleReadRuleActionEnum),
-          ) as RuleJsonldRuleReadRuleActionEnum;
+            specifiedType: const FullType.nullable(RuleJsonldRuleReadRuleActionEnum),
+          ) as RuleJsonldRuleReadRuleActionEnum?;
+          if (valueDes == null) continue;
           result.ruleAction = valueDes;
           break;
         case r'ruleActionArgs':
@@ -252,36 +259,41 @@ class _$RuleJsonldRuleReadSerializer implements PrimitiveSerializer<RuleJsonldRu
         case r'managed':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.managed = valueDes;
           break;
         case r'ruleType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleJsonldRuleReadRuleTypeEnum),
-          ) as RuleJsonldRuleReadRuleTypeEnum;
+            specifiedType: const FullType.nullable(RuleJsonldRuleReadRuleTypeEnum),
+          ) as RuleJsonldRuleReadRuleTypeEnum?;
+          if (valueDes == null) continue;
           result.ruleType = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'@type':
@@ -319,6 +331,7 @@ class _$RuleJsonldRuleReadSerializer implements PrimitiveSerializer<RuleJsonldRu
     return result.build();
   }
 }
+
 
 class RuleJsonldRuleReadRuleTypeEnum extends EnumClass {
 

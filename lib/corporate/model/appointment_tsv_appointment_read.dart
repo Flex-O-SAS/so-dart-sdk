@@ -397,6 +397,7 @@ class _$AppointmentTsvAppointmentReadSerializer implements PrimitiveSerializer<A
   }
 }
 
+
 class AppointmentTsvAppointmentReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

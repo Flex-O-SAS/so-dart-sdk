@@ -204,6 +204,7 @@ class _$StepStepWriteJsonMergePatchSerializer implements PrimitiveSerializer<Ste
   }
 }
 
+
 class StepStepWriteJsonMergePatchTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'check_in')

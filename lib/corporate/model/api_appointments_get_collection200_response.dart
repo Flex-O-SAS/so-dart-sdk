@@ -157,3 +157,4 @@ class _$ApiAppointmentsGetCollection200ResponseSerializer implements PrimitiveSe
   }
 }
 
+

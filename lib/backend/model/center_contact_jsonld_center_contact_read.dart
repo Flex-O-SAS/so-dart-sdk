@@ -67,7 +67,9 @@ abstract class CenterContactJsonldCenterContactRead implements HydraItemBaseSche
   factory CenterContactJsonldCenterContactRead([void updates(CenterContactJsonldCenterContactReadBuilder b)]) = _$CenterContactJsonldCenterContactRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactJsonldCenterContactReadBuilder b) => b;
+  static void _defaults(CenterContactJsonldCenterContactReadBuilder b) => b
+      ..isSafety = false
+      ..order = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactJsonldCenterContactRead> get serializer => _$CenterContactJsonldCenterContactReadSerializer();
@@ -215,29 +217,33 @@ class _$CenterContactJsonldCenterContactReadSerializer implements PrimitiveSeria
         case r'availability':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.availability = valueDes;
           break;
         case r'isSafety':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isSafety = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'name':
@@ -250,22 +256,25 @@ class _$CenterContactJsonldCenterContactReadSerializer implements PrimitiveSeria
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'chatLink':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.chatLink = valueDes;
           break;
         case r'@type':
@@ -278,22 +287,25 @@ class _$CenterContactJsonldCenterContactReadSerializer implements PrimitiveSeria
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'order':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.order = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -324,4 +336,5 @@ class _$CenterContactJsonldCenterContactReadSerializer implements PrimitiveSeria
     return result.build();
   }
 }
+
 

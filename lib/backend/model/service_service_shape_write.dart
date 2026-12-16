@@ -73,8 +73,9 @@ class _$ServiceServiceShapeWriteSerializer implements PrimitiveSerializer<Servic
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -105,4 +106,5 @@ class _$ServiceServiceShapeWriteSerializer implements PrimitiveSerializer<Servic
     return result.build();
   }
 }
+
 

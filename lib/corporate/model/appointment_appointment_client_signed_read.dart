@@ -377,6 +377,7 @@ class _$AppointmentAppointmentClientSignedReadSerializer implements PrimitiveSer
   }
 }
 
+
 class AppointmentAppointmentClientSignedReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

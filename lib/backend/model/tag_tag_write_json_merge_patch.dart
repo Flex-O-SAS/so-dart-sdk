@@ -73,8 +73,9 @@ class _$TagTagWriteJsonMergePatchSerializer implements PrimitiveSerializer<TagTa
         case r'label':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.label = valueDes;
           break;
         default:
@@ -105,4 +106,5 @@ class _$TagTagWriteJsonMergePatchSerializer implements PrimitiveSerializer<TagTa
     return result.build();
   }
 }
+
 

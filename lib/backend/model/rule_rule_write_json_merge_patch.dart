@@ -65,6 +65,8 @@ abstract class RuleRuleWriteJsonMergePatch implements Built<RuleRuleWriteJsonMer
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleWriteJsonMergePatchBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleWriteJsonMergePatchRuleTypeEnum.valueOf('Booking')
       ..ruleAction = RuleRuleWriteJsonMergePatchRuleActionEnum.valueOf('DenyBooking');
 
@@ -180,43 +182,49 @@ class _$RuleRuleWriteJsonMergePatchSerializer implements PrimitiveSerializer<Rul
         case r'priority':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.priority = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.description = valueDes;
           break;
         case r'expressions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ExpressionRuleWrite)]),
-          ) as BuiltList<ExpressionRuleWrite>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ExpressionRuleWrite)]),
+          ) as BuiltList<ExpressionRuleWrite>?;
+          if (valueDes == null) continue;
           result.expressions.replace(valueDes);
           break;
         case r'ruleType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleWriteJsonMergePatchRuleTypeEnum),
-          ) as RuleRuleWriteJsonMergePatchRuleTypeEnum;
+            specifiedType: const FullType.nullable(RuleRuleWriteJsonMergePatchRuleTypeEnum),
+          ) as RuleRuleWriteJsonMergePatchRuleTypeEnum?;
+          if (valueDes == null) continue;
           result.ruleType = valueDes;
           break;
         case r'ruleAction':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleWriteJsonMergePatchRuleActionEnum),
-          ) as RuleRuleWriteJsonMergePatchRuleActionEnum;
+            specifiedType: const FullType.nullable(RuleRuleWriteJsonMergePatchRuleActionEnum),
+          ) as RuleRuleWriteJsonMergePatchRuleActionEnum?;
+          if (valueDes == null) continue;
           result.ruleAction = valueDes;
           break;
         case r'ruleActionArgs':
@@ -238,15 +246,17 @@ class _$RuleRuleWriteJsonMergePatchSerializer implements PrimitiveSerializer<Rul
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -277,6 +287,7 @@ class _$RuleRuleWriteJsonMergePatchSerializer implements PrimitiveSerializer<Rul
     return result.build();
   }
 }
+
 
 class RuleRuleWriteJsonMergePatchRuleTypeEnum extends EnumClass {
 

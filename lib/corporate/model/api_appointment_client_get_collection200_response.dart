@@ -157,3 +157,4 @@ class _$ApiAppointmentClientGetCollection200ResponseSerializer implements Primit
   }
 }
 
+

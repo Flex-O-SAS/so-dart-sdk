@@ -36,7 +36,8 @@ abstract class DomainAutomapperDomainAutomapperSearch implements Built<DomainAut
   factory DomainAutomapperDomainAutomapperSearch([void updates(DomainAutomapperDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperDomainAutomapperSearch> get serializer => _$DomainAutomapperDomainAutomapperSearchSerializer();
@@ -111,8 +112,9 @@ class _$DomainAutomapperDomainAutomapperSearchSerializer implements PrimitiveSer
         case r'target':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.target = valueDes;
           break;
         case r'type':
@@ -125,8 +127,9 @@ class _$DomainAutomapperDomainAutomapperSearchSerializer implements PrimitiveSer
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -157,6 +160,7 @@ class _$DomainAutomapperDomainAutomapperSearchSerializer implements PrimitiveSer
     return result.build();
   }
 }
+
 
 class DomainAutomapperDomainAutomapperSearchTypeEnum extends EnumClass {
 

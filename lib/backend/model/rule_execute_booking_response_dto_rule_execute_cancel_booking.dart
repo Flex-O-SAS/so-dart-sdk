@@ -73,8 +73,9 @@ class _$RuleExecuteBookingResponseDtoRuleExecuteCancelBookingSerializer implemen
         case r'allowCancelBooking':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.allowCancelBooking = valueDes;
           break;
         default:
@@ -105,4 +106,5 @@ class _$RuleExecuteBookingResponseDtoRuleExecuteCancelBookingSerializer implemen
     return result.build();
   }
 }
+
 

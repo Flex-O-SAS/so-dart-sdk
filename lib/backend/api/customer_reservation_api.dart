@@ -155,7 +155,7 @@ class CustomerReservationApi {
   /// * [idLeftSquareBracketRightSquareBracket] - 
   /// * [statusLeftSquareBracketRightSquareBracket] - CustomerReservation status
   /// * [typeLeftSquareBracketRightSquareBracket] - CustomerReservation type
-  /// * [ownerLeftSquareBracketRightSquareBracket] - CustomerReservation owner
+  /// * [owner] - CustomerReservation owner
   /// * [centerLeftSquareBracketRightSquareBracket] - CustomerReservation center
   /// * [beginLeftSquareBracketAfterRightSquareBracket] - CustomerReservation begin
   /// * [beginLeftSquareBracketBeforeRightSquareBracket] - CustomerReservation begin
@@ -183,7 +183,7 @@ class CustomerReservationApi {
     BuiltList<int>? idLeftSquareBracketRightSquareBracket,
     BuiltList<String>? statusLeftSquareBracketRightSquareBracket,
     BuiltList<String>? typeLeftSquareBracketRightSquareBracket,
-    BuiltList<String>? ownerLeftSquareBracketRightSquareBracket,
+    String? owner,
     BuiltList<String>? centerLeftSquareBracketRightSquareBracket,
     Date? beginLeftSquareBracketAfterRightSquareBracket,
     Date? beginLeftSquareBracketBeforeRightSquareBracket,
@@ -222,7 +222,7 @@ class CustomerReservationApi {
       if (idLeftSquareBracketRightSquareBracket != null) r'id[]': encodeCollectionQueryParameter<int>(_serializers, idLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(int)]), format: ListFormat.multi,),
       if (statusLeftSquareBracketRightSquareBracket != null) r'status[]': encodeCollectionQueryParameter<String>(_serializers, statusLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (typeLeftSquareBracketRightSquareBracket != null) r'type[]': encodeCollectionQueryParameter<String>(_serializers, typeLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
-      if (ownerLeftSquareBracketRightSquareBracket != null) r'owner[]': encodeCollectionQueryParameter<String>(_serializers, ownerLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
+      if (owner != null) r'owner': encodeQueryParameter(_serializers, owner, const FullType(String)),
       if (centerLeftSquareBracketRightSquareBracket != null) r'center[]': encodeCollectionQueryParameter<String>(_serializers, centerLeftSquareBracketRightSquareBracket, const FullType(BuiltList, [FullType(String)]), format: ListFormat.csv,),
       if (beginLeftSquareBracketAfterRightSquareBracket != null) r'begin[after]': encodeQueryParameter(_serializers, beginLeftSquareBracketAfterRightSquareBracket, const FullType(Date)),
       if (beginLeftSquareBracketBeforeRightSquareBracket != null) r'begin[before]': encodeQueryParameter(_serializers, beginLeftSquareBracketBeforeRightSquareBracket, const FullType(Date)),
@@ -300,7 +300,7 @@ class CustomerReservationApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/customer_reservations/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/customer_reservations/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{

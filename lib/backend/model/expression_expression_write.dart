@@ -132,43 +132,49 @@ class _$ExpressionExpressionWriteSerializer implements PrimitiveSerializer<Expre
         case r'comparator':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionExpressionWriteComparatorEnum),
-          ) as ExpressionExpressionWriteComparatorEnum;
+            specifiedType: const FullType.nullable(ExpressionExpressionWriteComparatorEnum),
+          ) as ExpressionExpressionWriteComparatorEnum?;
+          if (valueDes == null) continue;
           result.comparator = valueDes;
           break;
         case r'leftSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionExpressionWriteLeftSideEnum),
-          ) as ExpressionExpressionWriteLeftSideEnum;
+            specifiedType: const FullType.nullable(ExpressionExpressionWriteLeftSideEnum),
+          ) as ExpressionExpressionWriteLeftSideEnum?;
+          if (valueDes == null) continue;
           result.leftSide = valueDes;
           break;
         case r'rightSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.rightSide = valueDes;
           break;
         case r'rule':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleExpressionWrite),
-          ) as RuleExpressionWrite;
+            specifiedType: const FullType.nullable(RuleExpressionWrite),
+          ) as RuleExpressionWrite?;
+          if (valueDes == null) continue;
           result.rule.replace(valueDes);
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -199,6 +205,7 @@ class _$ExpressionExpressionWriteSerializer implements PrimitiveSerializer<Expre
     return result.build();
   }
 }
+
 
 class ExpressionExpressionWriteComparatorEnum extends EnumClass {
 

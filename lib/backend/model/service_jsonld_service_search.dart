@@ -120,22 +120,25 @@ class _$ServiceJsonldServiceSearchSerializer implements PrimitiveSerializer<Serv
         case r'savedLabels':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(SavedLabelJsonldServiceSearch)]),
-          ) as BuiltList<SavedLabelJsonldServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SavedLabelJsonldServiceSearch)]),
+          ) as BuiltList<SavedLabelJsonldServiceSearch>?;
+          if (valueDes == null) continue;
           result.savedLabels.replace(valueDes);
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'@id':
@@ -148,8 +151,9 @@ class _$ServiceJsonldServiceSearchSerializer implements PrimitiveSerializer<Serv
         case r'serviceCenters':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ServiceCenterJsonldServiceSearch)]),
-          ) as BuiltList<ServiceCenterJsonldServiceSearch>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ServiceCenterJsonldServiceSearch)]),
+          ) as BuiltList<ServiceCenterJsonldServiceSearch>?;
+          if (valueDes == null) continue;
           result.serviceCenters.replace(valueDes);
           break;
         case r'@type':
@@ -187,4 +191,5 @@ class _$ServiceJsonldServiceSearchSerializer implements PrimitiveSerializer<Serv
     return result.build();
   }
 }
+
 

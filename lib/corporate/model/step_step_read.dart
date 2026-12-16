@@ -195,6 +195,7 @@ class _$StepStepReadSerializer implements PrimitiveSerializer<StepStepRead> {
   }
 }
 
+
 class StepStepReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'check_in')

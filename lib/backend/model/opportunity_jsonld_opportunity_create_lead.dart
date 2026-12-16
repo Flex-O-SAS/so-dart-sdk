@@ -183,15 +183,17 @@ class _$OpportunityJsonldOpportunityCreateLeadSerializer implements PrimitiveSer
         case r'center':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.center = valueDes;
           break;
         case r'commitment':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.commitment = valueDes;
           break;
         case r'client':
@@ -204,8 +206,9 @@ class _$OpportunityJsonldOpportunityCreateLeadSerializer implements PrimitiveSer
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'type':
@@ -218,8 +221,9 @@ class _$OpportunityJsonldOpportunityCreateLeadSerializer implements PrimitiveSer
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'@type':
@@ -258,15 +262,14 @@ class _$OpportunityJsonldOpportunityCreateLeadSerializer implements PrimitiveSer
   }
 }
 
+
+/// Origine de l'opportunité
 class OpportunityJsonldOpportunityCreateLeadOriginEnum extends EnumClass {
 
-  /// Origine de l'opportunité
   @BuiltValueEnumConst(wireNumber: 1)
   static const OpportunityJsonldOpportunityCreateLeadOriginEnum number1 = _$opportunityJsonldOpportunityCreateLeadOriginEnum_number1;
-  /// Origine de l'opportunité
   @BuiltValueEnumConst(wireNumber: 2)
   static const OpportunityJsonldOpportunityCreateLeadOriginEnum number2 = _$opportunityJsonldOpportunityCreateLeadOriginEnum_number2;
-  /// Origine de l'opportunité
   @BuiltValueEnumConst(wireNumber: 3)
   static const OpportunityJsonldOpportunityCreateLeadOriginEnum number3 = _$opportunityJsonldOpportunityCreateLeadOriginEnum_number3;
 
@@ -278,24 +281,19 @@ class OpportunityJsonldOpportunityCreateLeadOriginEnum extends EnumClass {
   static OpportunityJsonldOpportunityCreateLeadOriginEnum valueOf(String name) => _$opportunityJsonldOpportunityCreateLeadOriginEnumValueOf(name);
 }
 
+/// Type de l'opportunité
 class OpportunityJsonldOpportunityCreateLeadTypeEnum extends EnumClass {
 
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'FULL_DESKTOP')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum FULL_DESKTOP = _$opportunityJsonldOpportunityCreateLeadTypeEnum_FULL_DESKTOP;
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'FULL_COWORKING')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum FULL_COWORKING = _$opportunityJsonldOpportunityCreateLeadTypeEnum_FULL_COWORKING;
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'MEETING')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum MEETING = _$opportunityJsonldOpportunityCreateLeadTypeEnum_MEETING;
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'COWORKING')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum COWORKING = _$opportunityJsonldOpportunityCreateLeadTypeEnum_COWORKING;
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'OPEN_DESKTOP')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum OPEN_DESKTOP = _$opportunityJsonldOpportunityCreateLeadTypeEnum_OPEN_DESKTOP;
-  /// Type de l'opportunité
   @BuiltValueEnumConst(wireName: r'DOMICILIATION')
   static const OpportunityJsonldOpportunityCreateLeadTypeEnum DOMICILIATION = _$opportunityJsonldOpportunityCreateLeadTypeEnum_DOMICILIATION;
 

@@ -252,6 +252,7 @@ class _$ClientRelationTsvSerializer implements PrimitiveSerializer<ClientRelatio
   }
 }
 
+
 class ClientRelationTsvTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'delegation_package_reception')

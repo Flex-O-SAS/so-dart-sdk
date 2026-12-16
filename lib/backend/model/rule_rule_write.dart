@@ -64,6 +64,8 @@ abstract class RuleRuleWrite implements Built<RuleRuleWrite, RuleRuleWriteBuilde
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleWriteBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleWriteRuleTypeEnum.valueOf('Booking')
       ..ruleAction = RuleRuleWriteRuleActionEnum.valueOf('DenyBooking');
 
@@ -179,43 +181,49 @@ class _$RuleRuleWriteSerializer implements PrimitiveSerializer<RuleRuleWrite> {
         case r'priority':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.priority = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.description = valueDes;
           break;
         case r'expressions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ExpressionRuleWrite)]),
-          ) as BuiltList<ExpressionRuleWrite>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ExpressionRuleWrite)]),
+          ) as BuiltList<ExpressionRuleWrite>?;
+          if (valueDes == null) continue;
           result.expressions.replace(valueDes);
           break;
         case r'ruleType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleWriteRuleTypeEnum),
-          ) as RuleRuleWriteRuleTypeEnum;
+            specifiedType: const FullType.nullable(RuleRuleWriteRuleTypeEnum),
+          ) as RuleRuleWriteRuleTypeEnum?;
+          if (valueDes == null) continue;
           result.ruleType = valueDes;
           break;
         case r'ruleAction':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleWriteRuleActionEnum),
-          ) as RuleRuleWriteRuleActionEnum;
+            specifiedType: const FullType.nullable(RuleRuleWriteRuleActionEnum),
+          ) as RuleRuleWriteRuleActionEnum?;
+          if (valueDes == null) continue;
           result.ruleAction = valueDes;
           break;
         case r'ruleActionArgs':
@@ -237,15 +245,17 @@ class _$RuleRuleWriteSerializer implements PrimitiveSerializer<RuleRuleWrite> {
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -276,6 +286,7 @@ class _$RuleRuleWriteSerializer implements PrimitiveSerializer<RuleRuleWrite> {
     return result.build();
   }
 }
+
 
 class RuleRuleWriteRuleTypeEnum extends EnumClass {
 

@@ -182,6 +182,7 @@ class _$AppointmentClientAppointmentWriteSerializer implements PrimitiveSerializ
   }
 }
 
+
 class AppointmentClientAppointmentWriteStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

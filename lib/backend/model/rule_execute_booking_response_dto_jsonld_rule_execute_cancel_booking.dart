@@ -95,15 +95,17 @@ class _$RuleExecuteBookingResponseDtoJsonldRuleExecuteCancelBookingSerializer im
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'allowCancelBooking':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.allowCancelBooking = valueDes;
           break;
         case r'@id':
@@ -148,4 +150,5 @@ class _$RuleExecuteBookingResponseDtoJsonldRuleExecuteCancelBookingSerializer im
     return result.build();
   }
 }
+
 

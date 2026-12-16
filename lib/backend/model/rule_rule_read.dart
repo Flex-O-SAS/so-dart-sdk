@@ -64,8 +64,11 @@ abstract class RuleRuleRead implements Built<RuleRuleRead, RuleRuleReadBuilder> 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(RuleRuleReadBuilder b) => b
       ..priority = 1
+      ..name = ''
+      ..description = ''
       ..ruleType = RuleRuleReadRuleTypeEnum.valueOf('Booking')
-      ..ruleAction = RuleRuleReadRuleActionEnum.valueOf('DenyBooking');
+      ..ruleAction = RuleRuleReadRuleActionEnum.valueOf('DenyBooking')
+      ..managed = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<RuleRuleRead> get serializer => _$RuleRuleReadSerializer();
@@ -179,43 +182,49 @@ class _$RuleRuleReadSerializer implements PrimitiveSerializer<RuleRuleRead> {
         case r'priority':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.priority = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'description':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.description = valueDes;
           break;
         case r'expressions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ExpressionRuleRead)]),
-          ) as BuiltList<ExpressionRuleRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ExpressionRuleRead)]),
+          ) as BuiltList<ExpressionRuleRead>?;
+          if (valueDes == null) continue;
           result.expressions.replace(valueDes);
           break;
         case r'ruleType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleReadRuleTypeEnum),
-          ) as RuleRuleReadRuleTypeEnum;
+            specifiedType: const FullType.nullable(RuleRuleReadRuleTypeEnum),
+          ) as RuleRuleReadRuleTypeEnum?;
+          if (valueDes == null) continue;
           result.ruleType = valueDes;
           break;
         case r'ruleAction':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleRuleReadRuleActionEnum),
-          ) as RuleRuleReadRuleActionEnum;
+            specifiedType: const FullType.nullable(RuleRuleReadRuleActionEnum),
+          ) as RuleRuleReadRuleActionEnum?;
+          if (valueDes == null) continue;
           result.ruleAction = valueDes;
           break;
         case r'ruleActionArgs':
@@ -229,8 +238,9 @@ class _$RuleRuleReadSerializer implements PrimitiveSerializer<RuleRuleRead> {
         case r'managed':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.managed = valueDes;
           break;
         case r'parentRule':
@@ -244,8 +254,9 @@ class _$RuleRuleReadSerializer implements PrimitiveSerializer<RuleRuleRead> {
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -276,6 +287,7 @@ class _$RuleRuleReadSerializer implements PrimitiveSerializer<RuleRuleRead> {
     return result.build();
   }
 }
+
 
 class RuleRuleReadRuleTypeEnum extends EnumClass {
 

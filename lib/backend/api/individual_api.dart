@@ -357,6 +357,7 @@ class IndividualApi {
   /// * [orderLeftSquareBracketWelcomrUuidRightSquareBracket] - Individual order[welcomrUuid]
   /// * [orderLeftSquareBracketMeetingAttendeesRightSquareBracket] - Individual order[meetingAttendees]
   /// * [orderLeftSquareBracketTosAcceptedAtRightSquareBracket] - Individual order[tosAcceptedAt]
+  /// * [orderLeftSquareBracketIndividualSitesRightSquareBracket] - Individual order[individualSites]
   /// * [orderLeftSquareBracketEnterprisesRightSquareBracket] - Individual order[enterprises]
   /// * [orderLeftSquareBracketLabelledNameRightSquareBracket] - Individual order[labelledName]
   /// * [orderLeftSquareBracketReadLinkRightSquareBracket] - Individual order[readLink]
@@ -451,6 +452,7 @@ class IndividualApi {
     String? orderLeftSquareBracketWelcomrUuidRightSquareBracket,
     String? orderLeftSquareBracketMeetingAttendeesRightSquareBracket,
     String? orderLeftSquareBracketTosAcceptedAtRightSquareBracket,
+    String? orderLeftSquareBracketIndividualSitesRightSquareBracket,
     String? orderLeftSquareBracketEnterprisesRightSquareBracket,
     String? orderLeftSquareBracketLabelledNameRightSquareBracket,
     String? orderLeftSquareBracketReadLinkRightSquareBracket,
@@ -556,6 +558,7 @@ class IndividualApi {
       if (orderLeftSquareBracketWelcomrUuidRightSquareBracket != null) r'order[welcomrUuid]': encodeQueryParameter(_serializers, orderLeftSquareBracketWelcomrUuidRightSquareBracket, const FullType(String)),
       if (orderLeftSquareBracketMeetingAttendeesRightSquareBracket != null) r'order[meetingAttendees]': encodeQueryParameter(_serializers, orderLeftSquareBracketMeetingAttendeesRightSquareBracket, const FullType(String)),
       if (orderLeftSquareBracketTosAcceptedAtRightSquareBracket != null) r'order[tosAcceptedAt]': encodeQueryParameter(_serializers, orderLeftSquareBracketTosAcceptedAtRightSquareBracket, const FullType(String)),
+      if (orderLeftSquareBracketIndividualSitesRightSquareBracket != null) r'order[individualSites]': encodeQueryParameter(_serializers, orderLeftSquareBracketIndividualSitesRightSquareBracket, const FullType(String)),
       if (orderLeftSquareBracketEnterprisesRightSquareBracket != null) r'order[enterprises]': encodeQueryParameter(_serializers, orderLeftSquareBracketEnterprisesRightSquareBracket, const FullType(String)),
       if (orderLeftSquareBracketLabelledNameRightSquareBracket != null) r'order[labelledName]': encodeQueryParameter(_serializers, orderLeftSquareBracketLabelledNameRightSquareBracket, const FullType(String)),
       if (orderLeftSquareBracketReadLinkRightSquareBracket != null) r'order[readLink]': encodeQueryParameter(_serializers, orderLeftSquareBracketReadLinkRightSquareBracket, const FullType(String)),
@@ -657,7 +660,7 @@ class IndividualApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/individuals/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/individuals/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -734,7 +737,7 @@ class IndividualApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/individuals/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/individuals/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'PATCH',
       headers: <String, dynamic>{

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:so_dart_sdk/backend/model/hydra_item_base_schema.dart';
+import 'package:so_dart_sdk/backend/model/language_jsonld_public_center_read_opportunity_create_lead.dart';
 import 'package:so_dart_sdk/backend/model/hydra_item_base_schema_context.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:so_dart_sdk/backend/model/center_jsonld_public_center_read_opportunity_create_lead_all_of_assets.dart';
@@ -23,6 +24,7 @@ part 'center_jsonld_public_center_read_opportunity_create_lead.g.dart';
 /// * [email] 
 /// * [phone] 
 /// * [timezone] 
+/// * [language] 
 /// * [openingHour] 
 /// * [closureHour] 
 /// * [openingDate] 
@@ -48,6 +50,9 @@ abstract class CenterJsonldPublicCenterReadOpportunityCreateLead implements Hydr
 
   @BuiltValueField(wireName: r'timezone')
   String? get timezone;
+
+  @BuiltValueField(wireName: r'language')
+  LanguageJsonldPublicCenterReadOpportunityCreateLead? get language;
 
   @BuiltValueField(wireName: r'closureHour')
   DateTime? get closureHour;
@@ -137,6 +142,13 @@ class _$CenterJsonldPublicCenterReadOpportunityCreateLeadSerializer implements P
       yield serializers.serialize(
         object.timezone,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.language != null) {
+      yield r'language';
+      yield serializers.serialize(
+        object.language,
+        specifiedType: const FullType(LanguageJsonldPublicCenterReadOpportunityCreateLead),
       );
     }
     if (object.closureHour != null) {
@@ -240,22 +252,25 @@ class _$CenterJsonldPublicCenterReadOpportunityCreateLeadSerializer implements P
         case r'openingHour':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.openingHour = valueDes;
           break;
         case r'country':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.country = valueDes;
           break;
         case r'address':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.address = valueDes;
           break;
         case r'@id':
@@ -268,78 +283,97 @@ class _$CenterJsonldPublicCenterReadOpportunityCreateLeadSerializer implements P
         case r'city':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.city = valueDes;
           break;
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.timezone = valueDes;
+          break;
+        case r'language':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(LanguageJsonldPublicCenterReadOpportunityCreateLead),
+          ) as LanguageJsonldPublicCenterReadOpportunityCreateLead?;
+          if (valueDes == null) continue;
+          result.language.replace(valueDes);
           break;
         case r'closureHour':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.closureHour = valueDes;
           break;
         case r'reference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.reference = valueDes;
           break;
         case r'zipcode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.zipcode = valueDes;
           break;
         case r'assets':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(CenterJsonldPublicCenterReadOpportunityCreateLeadAllOfAssets)]),
-          ) as BuiltList<CenterJsonldPublicCenterReadOpportunityCreateLeadAllOfAssets>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(CenterJsonldPublicCenterReadOpportunityCreateLeadAllOfAssets)]),
+          ) as BuiltList<CenterJsonldPublicCenterReadOpportunityCreateLeadAllOfAssets>?;
+          if (valueDes == null) continue;
           result.assets.replace(valueDes);
           break;
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'openingDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.openingDate = valueDes;
           break;
         case r'@type':
@@ -352,8 +386,9 @@ class _$CenterJsonldPublicCenterReadOpportunityCreateLeadSerializer implements P
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         default:
@@ -384,4 +419,5 @@ class _$CenterJsonldPublicCenterReadOpportunityCreateLeadSerializer implements P
     return result.build();
   }
 }
+
 

@@ -9,10 +9,15 @@ import 'package:so_dart_sdk/corporate/auth/api_key_auth.dart';
 import 'package:so_dart_sdk/corporate/auth/basic_auth.dart';
 import 'package:so_dart_sdk/corporate/auth/bearer_auth.dart';
 import 'package:so_dart_sdk/corporate/auth/oauth.dart';
+import 'package:so_dart_sdk/corporate/api/agent_api.dart';
+import 'package:so_dart_sdk/corporate/api/agent_clocking_api.dart';
+import 'package:so_dart_sdk/corporate/api/agent_day_comment_api.dart';
 import 'package:so_dart_sdk/corporate/api/appointment_api.dart';
 import 'package:so_dart_sdk/corporate/api/appointment_client_api.dart';
 import 'package:so_dart_sdk/corporate/api/client_relation_api.dart';
 import 'package:so_dart_sdk/corporate/api/package_api.dart';
+import 'package:so_dart_sdk/corporate/api/poi_clocking_api.dart';
+import 'package:so_dart_sdk/corporate/api/poi_clocking_step_api.dart';
 import 'package:so_dart_sdk/corporate/api/round_api.dart';
 import 'package:so_dart_sdk/corporate/api/step_api.dart';
 
@@ -110,6 +115,24 @@ class SoDartSdk {
     }
   }
 
+  /// Get AgentApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AgentApi getAgentApi() {
+    return AgentApi(dio, serializers);
+  }
+
+  /// Get AgentClockingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AgentClockingApi getAgentClockingApi() {
+    return AgentClockingApi(dio, serializers);
+  }
+
+  /// Get AgentDayCommentApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AgentDayCommentApi getAgentDayCommentApi() {
+    return AgentDayCommentApi(dio, serializers);
+  }
+
   /// Get AppointmentApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AppointmentApi getAppointmentApi() {
@@ -132,6 +155,18 @@ class SoDartSdk {
   /// by doing that all interceptors will not be executed
   PackageApi getPackageApi() {
     return PackageApi(dio, serializers);
+  }
+
+  /// Get PoiClockingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PoiClockingApi getPoiClockingApi() {
+    return PoiClockingApi(dio, serializers);
+  }
+
+  /// Get PoiClockingStepApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PoiClockingStepApi getPoiClockingStepApi() {
+    return PoiClockingStepApi(dio, serializers);
   }
 
   /// Get RoundApi instance, base route and serializer can be overridden by a given but be careful,

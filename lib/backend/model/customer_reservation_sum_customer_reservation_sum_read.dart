@@ -30,7 +30,9 @@ abstract class CustomerReservationSumCustomerReservationSumRead implements Built
   factory CustomerReservationSumCustomerReservationSumRead([void updates(CustomerReservationSumCustomerReservationSumReadBuilder b)]) = _$CustomerReservationSumCustomerReservationSumRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationSumCustomerReservationSumReadBuilder b) => b;
+  static void _defaults(CustomerReservationSumCustomerReservationSumReadBuilder b) => b
+      ..count = 0
+      ..services = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationSumCustomerReservationSumRead> get serializer => _$CustomerReservationSumCustomerReservationSumReadSerializer();
@@ -95,15 +97,17 @@ class _$CustomerReservationSumCustomerReservationSumReadSerializer implements Pr
         case r'count':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.count = valueDes;
           break;
         case r'services':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.services = valueDes;
           break;
         case r'amount':
@@ -142,4 +146,5 @@ class _$CustomerReservationSumCustomerReservationSumReadSerializer implements Pr
     return result.build();
   }
 }
+
 

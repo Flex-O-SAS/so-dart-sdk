@@ -95,8 +95,9 @@ class _$IndividualJsonldIndividualCheckEmailSerializer implements PrimitiveSeria
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'@id':
@@ -116,8 +117,9 @@ class _$IndividualJsonldIndividualCheckEmailSerializer implements PrimitiveSeria
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         default:
@@ -148,4 +150,5 @@ class _$IndividualJsonldIndividualCheckEmailSerializer implements PrimitiveSeria
     return result.build();
   }
 }
+
 

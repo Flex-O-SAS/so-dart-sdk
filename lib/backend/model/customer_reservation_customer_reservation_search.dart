@@ -76,9 +76,7 @@ abstract class CustomerReservationCustomerReservationSearch implements Built<Cus
   factory CustomerReservationCustomerReservationSearch([void updates(CustomerReservationCustomerReservationSearchBuilder b)]) = _$CustomerReservationCustomerReservationSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationCustomerReservationSearchBuilder b) => b
-      ..status = CustomerReservationCustomerReservationSearchStatusEnum.number1
-      ..type = CustomerReservationCustomerReservationSearchTypeEnum.number1;
+  static void _defaults(CustomerReservationCustomerReservationSearchBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationCustomerReservationSearch> get serializer => _$CustomerReservationCustomerReservationSearchSerializer();
@@ -213,22 +211,25 @@ class _$CustomerReservationCustomerReservationSearchSerializer implements Primit
         case r'owner':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(IndividualCustomerReservationSearch),
-          ) as IndividualCustomerReservationSearch;
+            specifiedType: const FullType.nullable(IndividualCustomerReservationSearch),
+          ) as IndividualCustomerReservationSearch?;
+          if (valueDes == null) continue;
           result.owner.replace(valueDes);
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationCustomerReservationSearchStatusEnum),
-          ) as CustomerReservationCustomerReservationSearchStatusEnum;
+            specifiedType: const FullType.nullable(CustomerReservationCustomerReservationSearchStatusEnum),
+          ) as CustomerReservationCustomerReservationSearchStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationCustomerReservationSearchTypeEnum),
-          ) as CustomerReservationCustomerReservationSearchTypeEnum;
+            specifiedType: const FullType.nullable(CustomerReservationCustomerReservationSearchTypeEnum),
+          ) as CustomerReservationCustomerReservationSearchTypeEnum?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'center':
@@ -242,22 +243,25 @@ class _$CustomerReservationCustomerReservationSearchSerializer implements Primit
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'end':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.end = valueDes;
           break;
         case r'services':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.services = valueDes;
           break;
         case r'amount':
@@ -279,29 +283,33 @@ class _$CustomerReservationCustomerReservationSearchSerializer implements Primit
         case r'statusLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.statusLabel = valueDes;
           break;
         case r'typeLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.typeLabel = valueDes;
           break;
         case r'serviceLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.serviceLabel = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -332,6 +340,7 @@ class _$CustomerReservationCustomerReservationSearchSerializer implements Primit
     return result.build();
   }
 }
+
 
 class CustomerReservationCustomerReservationSearchStatusEnum extends EnumClass {
 

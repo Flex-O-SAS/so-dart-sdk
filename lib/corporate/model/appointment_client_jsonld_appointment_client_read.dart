@@ -318,6 +318,7 @@ class _$AppointmentClientJsonldAppointmentClientReadSerializer implements Primit
   }
 }
 
+
 class AppointmentClientJsonldAppointmentClientReadStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

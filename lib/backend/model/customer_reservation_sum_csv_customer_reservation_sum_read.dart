@@ -30,7 +30,9 @@ abstract class CustomerReservationSumCsvCustomerReservationSumRead implements Bu
   factory CustomerReservationSumCsvCustomerReservationSumRead([void updates(CustomerReservationSumCsvCustomerReservationSumReadBuilder b)]) = _$CustomerReservationSumCsvCustomerReservationSumRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationSumCsvCustomerReservationSumReadBuilder b) => b;
+  static void _defaults(CustomerReservationSumCsvCustomerReservationSumReadBuilder b) => b
+      ..count = 0
+      ..services = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationSumCsvCustomerReservationSumRead> get serializer => _$CustomerReservationSumCsvCustomerReservationSumReadSerializer();
@@ -95,15 +97,17 @@ class _$CustomerReservationSumCsvCustomerReservationSumReadSerializer implements
         case r'count':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.count = valueDes;
           break;
         case r'services':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.services = valueDes;
           break;
         case r'amount':
@@ -142,4 +146,5 @@ class _$CustomerReservationSumCsvCustomerReservationSumReadSerializer implements
     return result.build();
   }
 }
+
 

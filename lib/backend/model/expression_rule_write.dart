@@ -120,36 +120,41 @@ class _$ExpressionRuleWriteSerializer implements PrimitiveSerializer<ExpressionR
         case r'comparator':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionRuleWriteComparatorEnum),
-          ) as ExpressionRuleWriteComparatorEnum;
+            specifiedType: const FullType.nullable(ExpressionRuleWriteComparatorEnum),
+          ) as ExpressionRuleWriteComparatorEnum?;
+          if (valueDes == null) continue;
           result.comparator = valueDes;
           break;
         case r'leftSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionRuleWriteLeftSideEnum),
-          ) as ExpressionRuleWriteLeftSideEnum;
+            specifiedType: const FullType.nullable(ExpressionRuleWriteLeftSideEnum),
+          ) as ExpressionRuleWriteLeftSideEnum?;
+          if (valueDes == null) continue;
           result.leftSide = valueDes;
           break;
         case r'rightSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.rightSide = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -180,6 +185,7 @@ class _$ExpressionRuleWriteSerializer implements PrimitiveSerializer<ExpressionR
     return result.build();
   }
 }
+
 
 class ExpressionRuleWriteComparatorEnum extends EnumClass {
 

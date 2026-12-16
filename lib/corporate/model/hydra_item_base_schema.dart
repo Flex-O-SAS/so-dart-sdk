@@ -80,6 +80,7 @@ class _$HydraItemBaseSchemaSerializer implements PrimitiveSerializer<HydraItemBa
   }
 }
 
+
 /// a concrete implementation of [HydraItemBaseSchema], since [HydraItemBaseSchema] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $HydraItemBaseSchema implements HydraItemBaseSchema, Built<$HydraItemBaseSchema, $HydraItemBaseSchemaBuilder> {

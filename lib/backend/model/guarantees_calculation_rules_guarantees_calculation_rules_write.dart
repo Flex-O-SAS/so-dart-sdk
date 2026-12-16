@@ -105,8 +105,9 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesWriteSerializer impl
         case r'serviceType':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ServiceTypeGuaranteesCalculationRulesWrite),
-          ) as ServiceTypeGuaranteesCalculationRulesWrite;
+            specifiedType: const FullType.nullable(ServiceTypeGuaranteesCalculationRulesWrite),
+          ) as ServiceTypeGuaranteesCalculationRulesWrite?;
+          if (valueDes == null) continue;
           result.serviceType.replace(valueDes);
           break;
         case r'multiplierCoefficient':
@@ -119,15 +120,17 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesWriteSerializer impl
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -158,4 +161,5 @@ class _$GuaranteesCalculationRulesGuaranteesCalculationRulesWriteSerializer impl
     return result.build();
   }
 }
+
 

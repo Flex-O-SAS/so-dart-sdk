@@ -195,6 +195,7 @@ class _$StepTsvStepReadSerializer implements PrimitiveSerializer<StepTsvStepRead
   }
 }
 
+
 class StepTsvStepReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'check_in')

@@ -121,36 +121,41 @@ class _$ExpressionCsvExpressionReadSerializer implements PrimitiveSerializer<Exp
         case r'comparator':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionCsvExpressionReadComparatorEnum),
-          ) as ExpressionCsvExpressionReadComparatorEnum;
+            specifiedType: const FullType.nullable(ExpressionCsvExpressionReadComparatorEnum),
+          ) as ExpressionCsvExpressionReadComparatorEnum?;
+          if (valueDes == null) continue;
           result.comparator = valueDes;
           break;
         case r'leftSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(ExpressionCsvExpressionReadLeftSideEnum),
-          ) as ExpressionCsvExpressionReadLeftSideEnum;
+            specifiedType: const FullType.nullable(ExpressionCsvExpressionReadLeftSideEnum),
+          ) as ExpressionCsvExpressionReadLeftSideEnum?;
+          if (valueDes == null) continue;
           result.leftSide = valueDes;
           break;
         case r'rightSide':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.rightSide = valueDes;
           break;
         case r'rule':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(RuleCsvExpressionRead),
-          ) as RuleCsvExpressionRead;
+            specifiedType: const FullType.nullable(RuleCsvExpressionRead),
+          ) as RuleCsvExpressionRead?;
+          if (valueDes == null) continue;
           result.rule.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -181,6 +186,7 @@ class _$ExpressionCsvExpressionReadSerializer implements PrimitiveSerializer<Exp
     return result.build();
   }
 }
+
 
 class ExpressionCsvExpressionReadComparatorEnum extends EnumClass {
 

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:so_dart_sdk/backend/model/language_public_center_read_opportunity_create_lead.dart';
 import 'package:so_dart_sdk/backend/model/center_public_center_read_opportunity_create_lead_assets_inner.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -18,6 +19,7 @@ part 'center_public_center_read_opportunity_create_lead.g.dart';
 /// * [email] 
 /// * [phone] 
 /// * [timezone] 
+/// * [language] 
 /// * [openingHour] 
 /// * [closureHour] 
 /// * [openingDate] 
@@ -43,6 +45,9 @@ abstract class CenterPublicCenterReadOpportunityCreateLead implements Built<Cent
 
   @BuiltValueField(wireName: r'timezone')
   String? get timezone;
+
+  @BuiltValueField(wireName: r'language')
+  LanguagePublicCenterReadOpportunityCreateLead? get language;
 
   @BuiltValueField(wireName: r'openingHour')
   DateTime? get openingHour;
@@ -127,6 +132,13 @@ class _$CenterPublicCenterReadOpportunityCreateLeadSerializer implements Primiti
       yield serializers.serialize(
         object.timezone,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.language != null) {
+      yield r'language';
+      yield serializers.serialize(
+        object.language,
+        specifiedType: const FullType(LanguagePublicCenterReadOpportunityCreateLead),
       );
     }
     if (object.openingHour != null) {
@@ -218,99 +230,121 @@ class _$CenterPublicCenterReadOpportunityCreateLeadSerializer implements Primiti
         case r'reference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.reference = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.timezone = valueDes;
+          break;
+        case r'language':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(LanguagePublicCenterReadOpportunityCreateLead),
+          ) as LanguagePublicCenterReadOpportunityCreateLead?;
+          if (valueDes == null) continue;
+          result.language.replace(valueDes);
           break;
         case r'openingHour':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.openingHour = valueDes;
           break;
         case r'closureHour':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.closureHour = valueDes;
           break;
         case r'openingDate':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.openingDate = valueDes;
           break;
         case r'assets':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(CenterPublicCenterReadOpportunityCreateLeadAssetsInner)]),
-          ) as BuiltList<CenterPublicCenterReadOpportunityCreateLeadAssetsInner>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(CenterPublicCenterReadOpportunityCreateLeadAssetsInner)]),
+          ) as BuiltList<CenterPublicCenterReadOpportunityCreateLeadAssetsInner>?;
+          if (valueDes == null) continue;
           result.assets.replace(valueDes);
           break;
         case r'address':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.address = valueDes;
           break;
         case r'zipcode':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.zipcode = valueDes;
           break;
         case r'city':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.city = valueDes;
           break;
         case r'country':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.country = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -341,4 +375,5 @@ class _$CenterPublicCenterReadOpportunityCreateLeadSerializer implements Primiti
     return result.build();
   }
 }
+
 

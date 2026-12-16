@@ -357,6 +357,7 @@ class _$PackagePackageWriteJsonMergePatchSerializer implements PrimitiveSerializ
   }
 }
 
+
 class PackagePackageWriteJsonMergePatchTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'standard_letter')

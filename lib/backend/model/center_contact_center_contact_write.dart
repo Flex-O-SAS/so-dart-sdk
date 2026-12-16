@@ -46,7 +46,8 @@ abstract class CenterContactCenterContactWrite implements Built<CenterContactCen
   factory CenterContactCenterContactWrite([void updates(CenterContactCenterContactWriteBuilder b)]) = _$CenterContactCenterContactWrite;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactWriteBuilder b) => b;
+  static void _defaults(CenterContactCenterContactWriteBuilder b) => b
+      ..isSafety = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactWrite> get serializer => _$CenterContactCenterContactWriteSerializer();
@@ -142,36 +143,41 @@ class _$CenterContactCenterContactWriteSerializer implements PrimitiveSerializer
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'availability':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.availability = valueDes;
           break;
         case r'isSafety':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isSafety = valueDes;
           break;
         case r'chatLink':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.chatLink = valueDes;
           break;
         case r'center':
@@ -209,4 +215,5 @@ class _$CenterContactCenterContactWriteSerializer implements PrimitiveSerializer
     return result.build();
   }
 }
+
 

@@ -421,6 +421,7 @@ class _$AppointmentJsonldAppointmentClientSignedReadSerializer implements Primit
   }
 }
 
+
 class AppointmentJsonldAppointmentClientSignedReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

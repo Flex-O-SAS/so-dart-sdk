@@ -131,43 +131,49 @@ class _$ConstraintViolationSerializer implements PrimitiveSerializer<ConstraintV
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'violations':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
-          ) as BuiltList<ConstraintViolationViolationsInner>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ConstraintViolationViolationsInner)]),
+          ) as BuiltList<ConstraintViolationViolationsInner>?;
+          if (valueDes == null) continue;
           result.violations.replace(valueDes);
           break;
         case r'detail':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.detail = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'title':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.title = valueDes;
           break;
         case r'instance':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.instance = valueDes;
           break;
         default:
@@ -198,4 +204,5 @@ class _$ConstraintViolationSerializer implements PrimitiveSerializer<ConstraintV
     return result.build();
   }
 }
+
 

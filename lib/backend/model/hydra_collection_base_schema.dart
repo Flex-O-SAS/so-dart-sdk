@@ -80,6 +80,7 @@ class _$HydraCollectionBaseSchemaSerializer implements PrimitiveSerializer<Hydra
   }
 }
 
+
 /// a concrete implementation of [HydraCollectionBaseSchema], since [HydraCollectionBaseSchema] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $HydraCollectionBaseSchema implements HydraCollectionBaseSchema, Built<$HydraCollectionBaseSchema, $HydraCollectionBaseSchemaBuilder> {
@@ -125,22 +126,25 @@ class _$$HydraCollectionBaseSchemaSerializer implements PrimitiveSerializer<$Hyd
         case r'view':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraCollectionBaseSchemaAllOfView),
-          ) as HydraCollectionBaseSchemaAllOfView;
+            specifiedType: const FullType.nullable(HydraCollectionBaseSchemaAllOfView),
+          ) as HydraCollectionBaseSchemaAllOfView?;
+          if (valueDes == null) continue;
           result.view.replace(valueDes);
           break;
         case r'totalItems':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.totalItems = valueDes;
           break;
         case r'search':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraCollectionBaseSchemaNoPaginationSearch),
-          ) as HydraCollectionBaseSchemaNoPaginationSearch;
+            specifiedType: const FullType.nullable(HydraCollectionBaseSchemaNoPaginationSearch),
+          ) as HydraCollectionBaseSchemaNoPaginationSearch?;
+          if (valueDes == null) continue;
           result.search.replace(valueDes);
           break;
         default:

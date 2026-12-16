@@ -46,7 +46,8 @@ abstract class CenterContactCenterContactWriteJsonMergePatch implements Built<Ce
   factory CenterContactCenterContactWriteJsonMergePatch([void updates(CenterContactCenterContactWriteJsonMergePatchBuilder b)]) = _$CenterContactCenterContactWriteJsonMergePatch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactWriteJsonMergePatchBuilder b) => b;
+  static void _defaults(CenterContactCenterContactWriteJsonMergePatchBuilder b) => b
+      ..isSafety = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactWriteJsonMergePatch> get serializer => _$CenterContactCenterContactWriteJsonMergePatchSerializer();
@@ -139,50 +140,57 @@ class _$CenterContactCenterContactWriteJsonMergePatchSerializer implements Primi
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'availability':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.availability = valueDes;
           break;
         case r'isSafety':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isSafety = valueDes;
           break;
         case r'chatLink':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.chatLink = valueDes;
           break;
         case r'center':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.center = valueDes;
           break;
         default:
@@ -213,4 +221,5 @@ class _$CenterContactCenterContactWriteJsonMergePatchSerializer implements Primi
     return result.build();
   }
 }
+
 

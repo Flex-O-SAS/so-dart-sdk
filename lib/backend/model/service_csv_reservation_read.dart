@@ -98,22 +98,25 @@ class _$ServiceCsvReservationReadSerializer implements PrimitiveSerializer<Servi
         case r'savedLabels':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(SavedLabelCsvReservationRead)]),
-          ) as BuiltList<SavedLabelCsvReservationRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SavedLabelCsvReservationRead)]),
+          ) as BuiltList<SavedLabelCsvReservationRead>?;
+          if (valueDes == null) continue;
           result.savedLabels.replace(valueDes);
           break;
         case r'serviceCenters':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ServiceCenterCsvReservationRead)]),
-          ) as BuiltList<ServiceCenterCsvReservationRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ServiceCenterCsvReservationRead)]),
+          ) as BuiltList<ServiceCenterCsvReservationRead>?;
+          if (valueDes == null) continue;
           result.serviceCenters.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -144,4 +147,5 @@ class _$ServiceCsvReservationReadSerializer implements PrimitiveSerializer<Servi
     return result.build();
   }
 }
+
 

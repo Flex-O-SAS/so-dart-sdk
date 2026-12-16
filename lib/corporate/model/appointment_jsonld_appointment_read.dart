@@ -441,6 +441,7 @@ class _$AppointmentJsonldAppointmentReadSerializer implements PrimitiveSerialize
   }
 }
 
+
 class AppointmentJsonldAppointmentReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

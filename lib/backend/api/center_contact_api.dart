@@ -51,7 +51,7 @@ class CenterContactApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
@@ -211,7 +211,7 @@ class CenterContactApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{
@@ -288,7 +288,7 @@ class CenterContactApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _path = r'/api-p/center_contacts/{id}'.replaceAll('{' r'id' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, id, const FullType(String)).toString()),);
     final _options = Options(
       method: r'PATCH',
       headers: <String, dynamic>{
@@ -478,7 +478,7 @@ class CenterContactApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api-p/centers/{centerId}/center_contacts/reorder'.replaceAll('{' r'centerId' '}', encodeQueryParameter(_serializers, centerId, const FullType(int)).toString());
+    final _path = r'/api-p/centers/{centerId}/center_contacts/reorder'.replaceAll('{' r'centerId' '}', Uri.encodeComponent(encodeQueryParameter(_serializers, centerId, const FullType(int)).toString()),);
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{

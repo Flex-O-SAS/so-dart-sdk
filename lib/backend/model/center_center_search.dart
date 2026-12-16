@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:so_dart_sdk/backend/model/language_center_search.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,6 +15,7 @@ part 'center_center_search.g.dart';
 /// * [reference] 
 /// * [name] 
 /// * [timezone] 
+/// * [language] 
 /// * [id] 
 @BuiltValue()
 abstract class CenterCenterSearch implements Built<CenterCenterSearch, CenterCenterSearchBuilder> {
@@ -25,6 +27,9 @@ abstract class CenterCenterSearch implements Built<CenterCenterSearch, CenterCen
 
   @BuiltValueField(wireName: r'timezone')
   String? get timezone;
+
+  @BuiltValueField(wireName: r'language')
+  LanguageCenterSearch? get language;
 
   @BuiltValueField(wireName: r'id')
   int? get id;
@@ -73,6 +78,13 @@ class _$CenterCenterSearchSerializer implements PrimitiveSerializer<CenterCenter
         specifiedType: const FullType(String),
       );
     }
+    if (object.language != null) {
+      yield r'language';
+      yield serializers.serialize(
+        object.language,
+        specifiedType: const FullType(LanguageCenterSearch),
+      );
+    }
     if (object.id != null) {
       yield r'id';
       yield serializers.serialize(
@@ -106,29 +118,41 @@ class _$CenterCenterSearchSerializer implements PrimitiveSerializer<CenterCenter
         case r'reference':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.reference = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.name = valueDes;
           break;
         case r'timezone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.timezone = valueDes;
+          break;
+        case r'language':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(LanguageCenterSearch),
+          ) as LanguageCenterSearch?;
+          if (valueDes == null) continue;
+          result.language.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -159,4 +183,5 @@ class _$CenterCenterSearchSerializer implements PrimitiveSerializer<CenterCenter
     return result.build();
   }
 }
+
 

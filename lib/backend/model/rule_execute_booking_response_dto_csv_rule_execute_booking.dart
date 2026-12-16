@@ -95,22 +95,25 @@ class _$RuleExecuteBookingResponseDtoCsvRuleExecuteBookingSerializer implements 
         case r'allowBooking':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.allowBooking = valueDes;
           break;
         case r'pendingBooking':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.pendingBooking = valueDes;
           break;
         case r'freeBooking':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.freeBooking = valueDes;
           break;
         default:
@@ -141,4 +144,5 @@ class _$RuleExecuteBookingResponseDtoCsvRuleExecuteBookingSerializer implements 
     return result.build();
   }
 }
+
 

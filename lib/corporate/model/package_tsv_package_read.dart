@@ -368,6 +368,7 @@ class _$PackageTsvPackageReadSerializer implements PrimitiveSerializer<PackageTs
   }
 }
 
+
 class PackageTsvPackageReadTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'standard_letter')

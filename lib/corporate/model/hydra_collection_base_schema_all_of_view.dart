@@ -202,3 +202,4 @@ class _$HydraCollectionBaseSchemaAllOfViewSerializer implements PrimitiveSeriali
   }
 }
 
+

@@ -76,9 +76,7 @@ abstract class CustomerReservationCsvCustomerReservationSearch implements Built<
   factory CustomerReservationCsvCustomerReservationSearch([void updates(CustomerReservationCsvCustomerReservationSearchBuilder b)]) = _$CustomerReservationCsvCustomerReservationSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationCsvCustomerReservationSearchBuilder b) => b
-      ..status = CustomerReservationCsvCustomerReservationSearchStatusEnum.number1
-      ..type = CustomerReservationCsvCustomerReservationSearchTypeEnum.number1;
+  static void _defaults(CustomerReservationCsvCustomerReservationSearchBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationCsvCustomerReservationSearch> get serializer => _$CustomerReservationCsvCustomerReservationSearchSerializer();
@@ -213,22 +211,25 @@ class _$CustomerReservationCsvCustomerReservationSearchSerializer implements Pri
         case r'owner':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(IndividualCsvCustomerReservationSearch),
-          ) as IndividualCsvCustomerReservationSearch;
+            specifiedType: const FullType.nullable(IndividualCsvCustomerReservationSearch),
+          ) as IndividualCsvCustomerReservationSearch?;
+          if (valueDes == null) continue;
           result.owner.replace(valueDes);
           break;
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationCsvCustomerReservationSearchStatusEnum),
-          ) as CustomerReservationCsvCustomerReservationSearchStatusEnum;
+            specifiedType: const FullType.nullable(CustomerReservationCsvCustomerReservationSearchStatusEnum),
+          ) as CustomerReservationCsvCustomerReservationSearchStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationCsvCustomerReservationSearchTypeEnum),
-          ) as CustomerReservationCsvCustomerReservationSearchTypeEnum;
+            specifiedType: const FullType.nullable(CustomerReservationCsvCustomerReservationSearchTypeEnum),
+          ) as CustomerReservationCsvCustomerReservationSearchTypeEnum?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'center':
@@ -242,22 +243,25 @@ class _$CustomerReservationCsvCustomerReservationSearchSerializer implements Pri
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'end':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.end = valueDes;
           break;
         case r'services':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.services = valueDes;
           break;
         case r'amount':
@@ -279,29 +283,33 @@ class _$CustomerReservationCsvCustomerReservationSearchSerializer implements Pri
         case r'statusLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.statusLabel = valueDes;
           break;
         case r'typeLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.typeLabel = valueDes;
           break;
         case r'serviceLabel':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.serviceLabel = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -332,6 +340,7 @@ class _$CustomerReservationCsvCustomerReservationSearchSerializer implements Pri
     return result.build();
   }
 }
+
 
 class CustomerReservationCsvCustomerReservationSearchStatusEnum extends EnumClass {
 

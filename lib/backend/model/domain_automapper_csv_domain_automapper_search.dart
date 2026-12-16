@@ -36,7 +36,8 @@ abstract class DomainAutomapperCsvDomainAutomapperSearch implements Built<Domain
   factory DomainAutomapperCsvDomainAutomapperSearch([void updates(DomainAutomapperCsvDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperCsvDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperCsvDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperCsvDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperCsvDomainAutomapperSearch> get serializer => _$DomainAutomapperCsvDomainAutomapperSearchSerializer();
@@ -111,8 +112,9 @@ class _$DomainAutomapperCsvDomainAutomapperSearchSerializer implements Primitive
         case r'target':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.target = valueDes;
           break;
         case r'type':
@@ -125,8 +127,9 @@ class _$DomainAutomapperCsvDomainAutomapperSearchSerializer implements Primitive
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -157,6 +160,7 @@ class _$DomainAutomapperCsvDomainAutomapperSearchSerializer implements Primitive
     return result.build();
   }
 }
+
 
 class DomainAutomapperCsvDomainAutomapperSearchTypeEnum extends EnumClass {
 

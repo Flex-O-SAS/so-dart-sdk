@@ -98,22 +98,25 @@ class _$ServiceReservationReadSerializer implements PrimitiveSerializer<ServiceR
         case r'savedLabels':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(SavedLabelReservationRead)]),
-          ) as BuiltList<SavedLabelReservationRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SavedLabelReservationRead)]),
+          ) as BuiltList<SavedLabelReservationRead>?;
+          if (valueDes == null) continue;
           result.savedLabels.replace(valueDes);
           break;
         case r'serviceCenters':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ServiceCenterReservationRead)]),
-          ) as BuiltList<ServiceCenterReservationRead>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ServiceCenterReservationRead)]),
+          ) as BuiltList<ServiceCenterReservationRead>?;
+          if (valueDes == null) continue;
           result.serviceCenters.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         default:
@@ -144,4 +147,5 @@ class _$ServiceReservationReadSerializer implements PrimitiveSerializer<ServiceR
     return result.build();
   }
 }
+
 

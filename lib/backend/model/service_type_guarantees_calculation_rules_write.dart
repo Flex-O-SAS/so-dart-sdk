@@ -84,15 +84,17 @@ class _$ServiceTypeGuaranteesCalculationRulesWriteSerializer implements Primitiv
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -123,4 +125,5 @@ class _$ServiceTypeGuaranteesCalculationRulesWriteSerializer implements Primitiv
     return result.build();
   }
 }
+
 

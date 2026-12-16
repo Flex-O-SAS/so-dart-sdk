@@ -62,7 +62,9 @@ abstract class CenterContactCenterContactRead implements Built<CenterContactCent
   factory CenterContactCenterContactRead([void updates(CenterContactCenterContactReadBuilder b)]) = _$CenterContactCenterContactRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CenterContactCenterContactReadBuilder b) => b;
+  static void _defaults(CenterContactCenterContactReadBuilder b) => b
+      ..isSafety = false
+      ..order = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CenterContactCenterContactRead> get serializer => _$CenterContactCenterContactReadSerializer();
@@ -179,8 +181,9 @@ class _$CenterContactCenterContactReadSerializer implements PrimitiveSerializer<
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'name':
@@ -193,43 +196,49 @@ class _$CenterContactCenterContactReadSerializer implements PrimitiveSerializer<
         case r'phone':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.phone = valueDes;
           break;
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         case r'availability':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.availability = valueDes;
           break;
         case r'isSafety':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isSafety = valueDes;
           break;
         case r'order':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.order = valueDes;
           break;
         case r'chatLink':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.chatLink = valueDes;
           break;
         case r'center':
@@ -242,15 +251,17 @@ class _$CenterContactCenterContactReadSerializer implements PrimitiveSerializer<
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         default:
@@ -281,4 +292,5 @@ class _$CenterContactCenterContactReadSerializer implements PrimitiveSerializer<
     return result.build();
   }
 }
+
 

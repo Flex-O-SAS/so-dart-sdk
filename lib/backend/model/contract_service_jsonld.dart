@@ -152,8 +152,11 @@ abstract class ContractServiceJsonld implements HydraItemBaseSchema, Built<Contr
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(ContractServiceJsonldBuilder b) => b
+      ..fees = 0
       ..type = 1
-      ..quantity = 1;
+      ..quantity = 1
+      ..isRecurrent = false
+      ..reduction = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<ContractServiceJsonld> get serializer => _$ContractServiceJsonldSerializer();
@@ -431,15 +434,17 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'fees':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.fees = valueDes;
           break;
         case r'initialState':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.initialState = valueDes;
           break;
         case r'@id':
@@ -460,36 +465,41 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'contractServiceIndexingLogs':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(ContractServiceIndexingLogJsonld)]),
-          ) as BuiltList<ContractServiceIndexingLogJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ContractServiceIndexingLogJsonld)]),
+          ) as BuiltList<ContractServiceIndexingLogJsonld>?;
+          if (valueDes == null) continue;
           result.contractServiceIndexingLogs.replace(valueDes);
           break;
         case r'contractServiceUsers':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
           result.contractServiceUsers.replace(valueDes);
           break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.type = valueDes;
           break;
         case r'capacity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.capacity = valueDes;
           break;
         case r'createdAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.createdAt = valueDes;
           break;
         case r'price':
@@ -503,43 +513,49 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'bookingKey':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.bookingKey = valueDes;
           break;
         case r'end':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.end = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'customerReservation':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.customerReservation = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'deadline':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.deadline = valueDes;
           break;
         case r'@type':
@@ -552,15 +568,17 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'finalState':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.finalState = valueDes;
           break;
         case r'occupants':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.occupants = valueDes;
           break;
         case r'reductionPrice':
@@ -574,15 +592,17 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'updatedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.updatedAt = valueDes;
           break;
         case r'owner':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.owner = valueDes;
           break;
         case r'customServiceDetail':
@@ -596,8 +616,9 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'quantity':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.quantity = valueDes;
           break;
         case r'surface':
@@ -611,64 +632,73 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
         case r'isRecurrent':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(bool),
-          ) as bool;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
           result.isRecurrent = valueDes;
           break;
         case r'contract':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.contract = valueDes;
           break;
         case r'commitment':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.commitment = valueDes;
           break;
         case r'staff':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.staff = valueDes;
           break;
         case r'service':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.service = valueDes;
           break;
         case r'invoiceRows':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType(InvoiceRowJsonld)]),
-          ) as BuiltList<InvoiceRowJsonld>;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(InvoiceRowJsonld)]),
+          ) as BuiltList<InvoiceRowJsonld>?;
+          if (valueDes == null) continue;
           result.invoiceRows.replace(valueDes);
           break;
         case r'reduction':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.reduction = valueDes;
           break;
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'realPrice':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(num),
-          ) as num;
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
           result.realPrice = valueDes;
           break;
         default:
@@ -699,4 +729,5 @@ class _$ContractServiceJsonldSerializer implements PrimitiveSerializer<ContractS
     return result.build();
   }
 }
+
 

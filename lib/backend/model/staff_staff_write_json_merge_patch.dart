@@ -73,8 +73,9 @@ class _$StaffStaffWriteJsonMergePatchSerializer implements PrimitiveSerializer<S
         case r'tosAcceptedAt':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.tosAcceptedAt = valueDes;
           break;
         default:
@@ -105,4 +106,5 @@ class _$StaffStaffWriteJsonMergePatchSerializer implements PrimitiveSerializer<S
     return result.build();
   }
 }
+
 

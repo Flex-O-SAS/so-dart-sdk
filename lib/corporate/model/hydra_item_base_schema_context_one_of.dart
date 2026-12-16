@@ -123,6 +123,7 @@ class _$HydraItemBaseSchemaContextOneOfSerializer implements PrimitiveSerializer
   }
 }
 
+
 class HydraItemBaseSchemaContextOneOfHydraEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'http://www.w3.org/ns/hydra/core#')

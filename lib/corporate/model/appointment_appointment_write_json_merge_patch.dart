@@ -358,6 +358,7 @@ class _$AppointmentAppointmentWriteJsonMergePatchSerializer implements Primitive
   }
 }
 
+
 class AppointmentAppointmentWriteJsonMergePatchTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'visit')

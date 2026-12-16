@@ -73,6 +73,7 @@ class _$HydraCollectionBaseSchemaNoPaginationSerializer implements PrimitiveSeri
   }
 }
 
+
 /// a concrete implementation of [HydraCollectionBaseSchemaNoPagination], since [HydraCollectionBaseSchemaNoPagination] is not instantiable
 @BuiltValue(instantiable: true)
 abstract class $HydraCollectionBaseSchemaNoPagination implements HydraCollectionBaseSchemaNoPagination, Built<$HydraCollectionBaseSchemaNoPagination, $HydraCollectionBaseSchemaNoPaginationBuilder> {

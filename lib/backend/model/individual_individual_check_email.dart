@@ -73,8 +73,9 @@ class _$IndividualIndividualCheckEmailSerializer implements PrimitiveSerializer<
         case r'email':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.email = valueDes;
           break;
         default:
@@ -105,4 +106,5 @@ class _$IndividualIndividualCheckEmailSerializer implements PrimitiveSerializer<
     return result.build();
   }
 }
+
 

@@ -41,7 +41,8 @@ abstract class DomainAutomapperJsonldDomainAutomapperSearch implements HydraItem
   factory DomainAutomapperJsonldDomainAutomapperSearch([void updates(DomainAutomapperJsonldDomainAutomapperSearchBuilder b)]) = _$DomainAutomapperJsonldDomainAutomapperSearch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DomainAutomapperJsonldDomainAutomapperSearchBuilder b) => b;
+  static void _defaults(DomainAutomapperJsonldDomainAutomapperSearchBuilder b) => b
+      ..target = '';
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DomainAutomapperJsonldDomainAutomapperSearch> get serializer => _$DomainAutomapperJsonldDomainAutomapperSearchSerializer();
@@ -140,15 +141,17 @@ class _$DomainAutomapperJsonldDomainAutomapperSearchSerializer implements Primit
         case r'@context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(HydraItemBaseSchemaContext),
-          ) as HydraItemBaseSchemaContext;
+            specifiedType: const FullType.nullable(HydraItemBaseSchemaContext),
+          ) as HydraItemBaseSchemaContext?;
+          if (valueDes == null) continue;
           result.atContext.replace(valueDes);
           break;
         case r'id':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(int),
-          ) as int;
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
           result.id = valueDes;
           break;
         case r'type':
@@ -168,8 +171,9 @@ class _$DomainAutomapperJsonldDomainAutomapperSearchSerializer implements Primit
         case r'target':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.target = valueDes;
           break;
         default:
@@ -200,6 +204,7 @@ class _$DomainAutomapperJsonldDomainAutomapperSearchSerializer implements Primit
     return result.build();
   }
 }
+
 
 class DomainAutomapperJsonldDomainAutomapperSearchTypeEnum extends EnumClass {
 

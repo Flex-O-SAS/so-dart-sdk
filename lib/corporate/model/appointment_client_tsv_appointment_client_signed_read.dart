@@ -275,6 +275,7 @@ class _$AppointmentClientTsvAppointmentClientSignedReadSerializer implements Pri
   }
 }
 
+
 class AppointmentClientTsvAppointmentClientSignedReadStatusEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'pending')

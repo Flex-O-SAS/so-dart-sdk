@@ -40,8 +40,7 @@ abstract class CustomerReservationCsvPublicCustomerReservationRead implements Bu
   factory CustomerReservationCsvPublicCustomerReservationRead([void updates(CustomerReservationCsvPublicCustomerReservationReadBuilder b)]) = _$CustomerReservationCsvPublicCustomerReservationRead;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CustomerReservationCsvPublicCustomerReservationReadBuilder b) => b
-      ..status = CustomerReservationCsvPublicCustomerReservationReadStatusEnum.number1;
+  static void _defaults(CustomerReservationCsvPublicCustomerReservationReadBuilder b) => b;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CustomerReservationCsvPublicCustomerReservationRead> get serializer => _$CustomerReservationCsvPublicCustomerReservationReadSerializer();
@@ -120,36 +119,41 @@ class _$CustomerReservationCsvPublicCustomerReservationReadSerializer implements
         case r'status':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(CustomerReservationCsvPublicCustomerReservationReadStatusEnum),
-          ) as CustomerReservationCsvPublicCustomerReservationReadStatusEnum;
+            specifiedType: const FullType.nullable(CustomerReservationCsvPublicCustomerReservationReadStatusEnum),
+          ) as CustomerReservationCsvPublicCustomerReservationReadStatusEnum?;
+          if (valueDes == null) continue;
           result.status = valueDes;
           break;
         case r'center':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.center = valueDes;
           break;
         case r'service':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(String),
-          ) as String;
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
           result.service = valueDes;
           break;
         case r'begin':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.begin = valueDes;
           break;
         case r'end':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
           result.end = valueDes;
           break;
         default:
@@ -180,6 +184,7 @@ class _$CustomerReservationCsvPublicCustomerReservationReadSerializer implements
     return result.build();
   }
 }
+
 
 class CustomerReservationCsvPublicCustomerReservationReadStatusEnum extends EnumClass {
 

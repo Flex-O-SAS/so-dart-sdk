@@ -252,6 +252,7 @@ class _$ClientRelationSerializer implements PrimitiveSerializer<ClientRelation> 
   }
 }
 
+
 class ClientRelationTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'delegation_package_reception')

@@ -67,7 +67,7 @@ import 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_se
 import 'package:so_dart_sdk/core_service/model/site_branding_setting_branding_setting_write_site_branding_setting_create.dart';
 import 'package:so_dart_sdk/core_service/model/site_branding_setting_jsonld_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/site_home_configuration_jsonld.dart';
-import 'package:so_dart_sdk/core_service/model/sso_identity_provider_jsonld_discovery_read_branding_setting_read.dart';
+import 'package:so_dart_sdk/core_service/model/sso_identity_provider_dto_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/subscriber_jsonld_subscriber_read.dart';
 import 'package:so_dart_sdk/core_service/model/subscriber_subscriber_write.dart';
 import 'package:so_dart_sdk/core_service/model/tenant_home_configuration_jsonld.dart';
@@ -138,7 +138,7 @@ part 'serializers.g.dart';
   SiteBrandingSettingBrandingSettingWriteSiteBrandingSettingCreate,
   SiteBrandingSettingJsonldBrandingSettingRead,
   SiteHomeConfigurationJsonld,
-  SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead,
+  SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead,
   SubscriberJsonldSubscriberRead,
   SubscriberSubscriberWrite,
   TenantHomeConfigurationJsonld,
@@ -199,12 +199,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<TileRedirectMenuLink>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
-        () => ListBuilder<ResolvedBlockDtoJsonld>(),
+        const FullType(BuiltList, [FullType(SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead)]),
+        () => ListBuilder<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
-        () => ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>(),
+        const FullType(BuiltList, [FullType(ResolvedBlockDtoJsonld)]),
+        () => ListBuilder<ResolvedBlockDtoJsonld>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DataPartDtoNotificationWrite)]),

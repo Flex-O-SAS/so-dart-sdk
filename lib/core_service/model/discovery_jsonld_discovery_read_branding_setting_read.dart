@@ -5,8 +5,8 @@
 // ignore_for_file: unused_element
 import 'package:so_dart_sdk/core_service/model/hydra_item_base_schema.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:so_dart_sdk/core_service/model/sso_identity_provider_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/hydra_item_base_schema_context.dart';
+import 'package:so_dart_sdk/core_service/model/sso_identity_provider_dto_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:so_dart_sdk/core_service/model/branding_setting_jsonld_discovery_read_branding_setting_read.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -80,7 +80,7 @@ abstract class DiscoveryJsonldDiscoveryReadBrandingSettingRead implements HydraI
   String? get ticketingUrl;
 
   @BuiltValueField(wireName: r'ssoIdentityProviders')
-  BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>? get ssoIdentityProviders;
+  BuiltList<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>? get ssoIdentityProviders;
 
   @BuiltValueField(wireName: r'zitadelOrgId')
   String? get zitadelOrgId;
@@ -242,7 +242,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
       yield r'ssoIdentityProviders';
       yield serializers.serialize(
         object.ssoIdentityProviders,
-        specifiedType: const FullType(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
+        specifiedType: const FullType(BuiltList, [FullType(SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead)]),
       );
     }
     yield r'@type';
@@ -490,8 +490,8 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
         case r'ssoIdentityProviders':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)]),
-          ) as BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead)]),
+          ) as BuiltList<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>?;
           if (valueDes == null) continue;
           result.ssoIdentityProviders.replace(valueDes);
           break;

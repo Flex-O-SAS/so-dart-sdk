@@ -93,9 +93,9 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(
           SiteBrandingSettingJsonldBrandingSettingReadThemeModeEnum.serializer)
       ..add(SiteHomeConfigurationJsonld.serializer)
-      ..add(
-          SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead.serializer)
-      ..add(SsoIdentityProviderJsonldDiscoveryReadBrandingSettingReadTypeEnum
+      ..add(SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead
+          .serializer)
+      ..add(SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingReadTypeEnum
           .serializer)
       ..add(SubscriberJsonldSubscriberRead.serializer)
       ..add(SubscriberSubscriberWrite.serializer)
@@ -215,10 +215,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType(
-                SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead)
+                SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead)
           ]),
           () => new ListBuilder<
-              SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>())
+              SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => new ListBuilder<String>())

@@ -29,7 +29,7 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingRead
   @override
   final String? ticketingUrl;
   @override
-  final BuiltList<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+  final BuiltList<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>?
       ssoIdentityProviders;
   final String? webviewUrl;
   @override
@@ -305,15 +305,15 @@ class DiscoveryJsonldDiscoveryReadBrandingSettingReadBuilder
   set ticketingUrl(covariant String? ticketingUrl) =>
       _$this._ticketingUrl = ticketingUrl;
 
-  ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+  ListBuilder<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>?
       _ssoIdentityProviders;
-  ListBuilder<SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>
+  ListBuilder<SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>
       get ssoIdentityProviders =>
           _$this._ssoIdentityProviders ??= new ListBuilder<
-              SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>();
+              SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>();
   set ssoIdentityProviders(
           covariant ListBuilder<
-                  SsoIdentityProviderJsonldDiscoveryReadBrandingSettingRead>?
+                  SsoIdentityProviderDtoJsonldDiscoveryReadBrandingSettingRead>?
               ssoIdentityProviders) =>
       _$this._ssoIdentityProviders = ssoIdentityProviders;
   String? _webviewUrl;

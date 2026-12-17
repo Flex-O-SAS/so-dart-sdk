@@ -36,6 +36,7 @@ part 'discovery_jsonld_discovery_read_branding_setting_read.g.dart';
 /// * [coreUrl] 
 /// * [agentUrl] 
 /// * [agendaUrl] 
+/// * [webviewUrl] 
 /// * [growthbookCustomerApiKey] 
 /// * [growthbookManagerApiKey] 
 /// * [customer] 
@@ -76,6 +77,9 @@ abstract class DiscoveryJsonldDiscoveryReadBrandingSettingRead implements HydraI
 
   @BuiltValueField(wireName: r'ticketingUrl')
   String? get ticketingUrl;
+
+  @BuiltValueField(wireName: r'webviewUrl')
+  String? get webviewUrl;
 
   @BuiltValueField(wireName: r'zitadelOrgId')
   String? get zitadelOrgId;
@@ -238,6 +242,13 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
       object.atType,
       specifiedType: const FullType(String),
     );
+    if (object.webviewUrl != null) {
+      yield r'webviewUrl';
+      yield serializers.serialize(
+        object.webviewUrl,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.zitadelOrgId != null) {
       yield r'zitadelOrgId';
       yield serializers.serialize(
@@ -481,6 +492,14 @@ class _$DiscoveryJsonldDiscoveryReadBrandingSettingReadSerializer implements Pri
             specifiedType: const FullType(String),
           ) as String;
           result.atType = valueDes;
+          break;
+        case r'webviewUrl':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.webviewUrl = valueDes;
           break;
         case r'zitadelOrgId':
           final valueDes = serializers.deserialize(

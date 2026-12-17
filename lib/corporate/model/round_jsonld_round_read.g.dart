@@ -12,6 +12,8 @@ class _$RoundJsonldRoundRead extends RoundJsonldRoundRead {
   @override
   final String agent;
   @override
+  final String? linkedAgent;
+  @override
   final String? checkInStep;
   @override
   final String? checkOutStep;
@@ -39,6 +41,7 @@ class _$RoundJsonldRoundRead extends RoundJsonldRoundRead {
   _$RoundJsonldRoundRead._(
       {this.createdAt,
       required this.agent,
+      this.linkedAgent,
       this.checkInStep,
       this.checkOutStep,
       this.durationSeconds,
@@ -75,6 +78,7 @@ class _$RoundJsonldRoundRead extends RoundJsonldRoundRead {
     return other is RoundJsonldRoundRead &&
         createdAt == other.createdAt &&
         agent == other.agent &&
+        linkedAgent == other.linkedAgent &&
         checkInStep == other.checkInStep &&
         checkOutStep == other.checkOutStep &&
         durationSeconds == other.durationSeconds &&
@@ -92,6 +96,7 @@ class _$RoundJsonldRoundRead extends RoundJsonldRoundRead {
     var _$hash = 0;
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, agent.hashCode);
+    _$hash = $jc(_$hash, linkedAgent.hashCode);
     _$hash = $jc(_$hash, checkInStep.hashCode);
     _$hash = $jc(_$hash, checkOutStep.hashCode);
     _$hash = $jc(_$hash, durationSeconds.hashCode);
@@ -111,6 +116,7 @@ class _$RoundJsonldRoundRead extends RoundJsonldRoundRead {
     return (newBuiltValueToStringHelper(r'RoundJsonldRoundRead')
           ..add('createdAt', createdAt)
           ..add('agent', agent)
+          ..add('linkedAgent', linkedAgent)
           ..add('checkInStep', checkInStep)
           ..add('checkOutStep', checkOutStep)
           ..add('durationSeconds', durationSeconds)
@@ -138,6 +144,11 @@ class RoundJsonldRoundReadBuilder
   String? _agent;
   String? get agent => _$this._agent;
   set agent(covariant String? agent) => _$this._agent = agent;
+
+  String? _linkedAgent;
+  String? get linkedAgent => _$this._linkedAgent;
+  set linkedAgent(covariant String? linkedAgent) =>
+      _$this._linkedAgent = linkedAgent;
 
   String? _checkInStep;
   String? get checkInStep => _$this._checkInStep;
@@ -193,6 +204,7 @@ class RoundJsonldRoundReadBuilder
     if ($v != null) {
       _createdAt = $v.createdAt;
       _agent = $v.agent;
+      _linkedAgent = $v.linkedAgent;
       _checkInStep = $v.checkInStep;
       _checkOutStep = $v.checkOutStep;
       _durationSeconds = $v.durationSeconds;
@@ -230,6 +242,7 @@ class RoundJsonldRoundReadBuilder
             createdAt: createdAt,
             agent: BuiltValueNullFieldError.checkNotNull(
                 agent, r'RoundJsonldRoundRead', 'agent'),
+            linkedAgent: linkedAgent,
             checkInStep: checkInStep,
             checkOutStep: checkOutStep,
             durationSeconds: durationSeconds,

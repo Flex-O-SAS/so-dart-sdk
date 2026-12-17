@@ -39,12 +39,18 @@ import 'package:so_dart_sdk/corporate/model/agent_clocking_comment_tsv.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_day.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_day_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_day_xlsx.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_detail_session.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_detail_session_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_detail_session_tsv.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_row.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_row_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_row_xlsx.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_scan.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_scan_jsonld.dart';
 import 'package:so_dart_sdk/corporate/model/agent_clocking_scan_tsv.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_session.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_session_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_session_xlsx.dart';
 import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_create_agent_day_comment_write.dart';
 import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_read.dart';
 import 'package:so_dart_sdk/corporate/model/agent_day_comment_agent_day_comment_write_json_merge_patch.dart';
@@ -175,12 +181,18 @@ part 'serializers.g.dart';
   AgentClockingDay,
   AgentClockingDayJsonld,
   AgentClockingDayXlsx,
+  AgentClockingDetailSession,
+  AgentClockingDetailSessionJsonld,
+  AgentClockingDetailSessionTsv,
   AgentClockingRow,
   AgentClockingRowJsonld,
   AgentClockingRowXlsx,
   AgentClockingScan,
   AgentClockingScanJsonld,
   AgentClockingScanTsv,
+  AgentClockingSession,
+  AgentClockingSessionJsonld,
+  AgentClockingSessionXlsx,
   AgentDayCommentAgentDayCommentCreateAgentDayCommentWrite,
   AgentDayCommentAgentDayCommentRead,
   AgentDayCommentAgentDayCommentWriteJsonMergePatch,
@@ -313,6 +325,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<AgentClockingScanJsonld>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingDetailSession)]),
+        () => ListBuilder<AgentClockingDetailSession>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentClockingScanTsv)]),
         () => ListBuilder<AgentClockingScanTsv>(),
       )
@@ -333,6 +349,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PoiClockingRowXlsx>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingDetailSessionJsonld)]),
+        () => ListBuilder<AgentClockingDetailSessionJsonld>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentClockingRow)]),
         () => ListBuilder<AgentClockingRow>(),
       )
@@ -349,6 +369,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<BuiltList<String>>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingSession)]),
+        () => ListBuilder<AgentClockingSession>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AppointmentClientTsvAppointmentRead)]),
         () => ListBuilder<AppointmentClientTsvAppointmentRead>(),
       )
@@ -363,6 +387,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ClientRelationJsonld)]),
         () => ListBuilder<ClientRelationJsonld>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingSessionJsonld)]),
+        () => ListBuilder<AgentClockingSessionJsonld>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(AgentSiteAgentRead)]),
@@ -401,6 +429,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PoiClockingSlotCountJsonld>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingSessionXlsx)]),
+        () => ListBuilder<AgentClockingSessionXlsx>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AppointmentClientAppointmentWrite)]),
         () => ListBuilder<AppointmentClientAppointmentWrite>(),
       )
@@ -415,6 +447,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltSet, [FullType(AgentSiteAgentWrite)]),
         () => SetBuilder<AgentSiteAgentWrite>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentClockingDetailSessionTsv)]),
+        () => ListBuilder<AgentClockingDetailSessionTsv>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(int)]),

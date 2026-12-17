@@ -12,9 +12,7 @@ class _$AgentClockingDayXlsx extends AgentClockingDayXlsx {
   @override
   final bool? worked;
   @override
-  final ClockingTimeXlsx? checkIn;
-  @override
-  final ClockingTimeXlsx? checkOut;
+  final BuiltList<AgentClockingSessionXlsx>? sessions;
   @override
   final int? scans;
   @override
@@ -25,12 +23,7 @@ class _$AgentClockingDayXlsx extends AgentClockingDayXlsx {
       (new AgentClockingDayXlsxBuilder()..update(updates))._build();
 
   _$AgentClockingDayXlsx._(
-      {this.day,
-      this.worked,
-      this.checkIn,
-      this.checkOut,
-      this.scans,
-      this.commented})
+      {this.day, this.worked, this.sessions, this.scans, this.commented})
       : super._();
 
   @override
@@ -48,8 +41,7 @@ class _$AgentClockingDayXlsx extends AgentClockingDayXlsx {
     return other is AgentClockingDayXlsx &&
         day == other.day &&
         worked == other.worked &&
-        checkIn == other.checkIn &&
-        checkOut == other.checkOut &&
+        sessions == other.sessions &&
         scans == other.scans &&
         commented == other.commented;
   }
@@ -59,8 +51,7 @@ class _$AgentClockingDayXlsx extends AgentClockingDayXlsx {
     var _$hash = 0;
     _$hash = $jc(_$hash, day.hashCode);
     _$hash = $jc(_$hash, worked.hashCode);
-    _$hash = $jc(_$hash, checkIn.hashCode);
-    _$hash = $jc(_$hash, checkOut.hashCode);
+    _$hash = $jc(_$hash, sessions.hashCode);
     _$hash = $jc(_$hash, scans.hashCode);
     _$hash = $jc(_$hash, commented.hashCode);
     _$hash = $jf(_$hash);
@@ -72,8 +63,7 @@ class _$AgentClockingDayXlsx extends AgentClockingDayXlsx {
     return (newBuiltValueToStringHelper(r'AgentClockingDayXlsx')
           ..add('day', day)
           ..add('worked', worked)
-          ..add('checkIn', checkIn)
-          ..add('checkOut', checkOut)
+          ..add('sessions', sessions)
           ..add('scans', scans)
           ..add('commented', commented))
         .toString();
@@ -92,16 +82,11 @@ class AgentClockingDayXlsxBuilder
   bool? get worked => _$this._worked;
   set worked(bool? worked) => _$this._worked = worked;
 
-  ClockingTimeXlsxBuilder? _checkIn;
-  ClockingTimeXlsxBuilder get checkIn =>
-      _$this._checkIn ??= new ClockingTimeXlsxBuilder();
-  set checkIn(ClockingTimeXlsxBuilder? checkIn) => _$this._checkIn = checkIn;
-
-  ClockingTimeXlsxBuilder? _checkOut;
-  ClockingTimeXlsxBuilder get checkOut =>
-      _$this._checkOut ??= new ClockingTimeXlsxBuilder();
-  set checkOut(ClockingTimeXlsxBuilder? checkOut) =>
-      _$this._checkOut = checkOut;
+  ListBuilder<AgentClockingSessionXlsx>? _sessions;
+  ListBuilder<AgentClockingSessionXlsx> get sessions =>
+      _$this._sessions ??= new ListBuilder<AgentClockingSessionXlsx>();
+  set sessions(ListBuilder<AgentClockingSessionXlsx>? sessions) =>
+      _$this._sessions = sessions;
 
   int? _scans;
   int? get scans => _$this._scans;
@@ -120,8 +105,7 @@ class AgentClockingDayXlsxBuilder
     if ($v != null) {
       _day = $v.day;
       _worked = $v.worked;
-      _checkIn = $v.checkIn?.toBuilder();
-      _checkOut = $v.checkOut?.toBuilder();
+      _sessions = $v.sessions?.toBuilder();
       _scans = $v.scans;
       _commented = $v.commented;
       _$v = null;
@@ -150,18 +134,15 @@ class AgentClockingDayXlsxBuilder
           new _$AgentClockingDayXlsx._(
             day: day,
             worked: worked,
-            checkIn: _checkIn?.build(),
-            checkOut: _checkOut?.build(),
+            sessions: _sessions?.build(),
             scans: scans,
             commented: commented,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'checkIn';
-        _checkIn?.build();
-        _$failedField = 'checkOut';
-        _checkOut?.build();
+        _$failedField = 'sessions';
+        _sessions?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'AgentClockingDayXlsx', _$failedField, e.toString());

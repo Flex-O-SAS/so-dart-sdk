@@ -12,9 +12,7 @@ class _$AgentClockingDayJsonld extends AgentClockingDayJsonld {
   @override
   final bool? worked;
   @override
-  final ClockingTimeJsonld? checkIn;
-  @override
-  final ClockingTimeJsonld? checkOut;
+  final BuiltList<AgentClockingSessionJsonld>? sessions;
   @override
   final int? scans;
   @override
@@ -25,12 +23,7 @@ class _$AgentClockingDayJsonld extends AgentClockingDayJsonld {
       (new AgentClockingDayJsonldBuilder()..update(updates))._build();
 
   _$AgentClockingDayJsonld._(
-      {this.day,
-      this.worked,
-      this.checkIn,
-      this.checkOut,
-      this.scans,
-      this.commented})
+      {this.day, this.worked, this.sessions, this.scans, this.commented})
       : super._();
 
   @override
@@ -48,8 +41,7 @@ class _$AgentClockingDayJsonld extends AgentClockingDayJsonld {
     return other is AgentClockingDayJsonld &&
         day == other.day &&
         worked == other.worked &&
-        checkIn == other.checkIn &&
-        checkOut == other.checkOut &&
+        sessions == other.sessions &&
         scans == other.scans &&
         commented == other.commented;
   }
@@ -59,8 +51,7 @@ class _$AgentClockingDayJsonld extends AgentClockingDayJsonld {
     var _$hash = 0;
     _$hash = $jc(_$hash, day.hashCode);
     _$hash = $jc(_$hash, worked.hashCode);
-    _$hash = $jc(_$hash, checkIn.hashCode);
-    _$hash = $jc(_$hash, checkOut.hashCode);
+    _$hash = $jc(_$hash, sessions.hashCode);
     _$hash = $jc(_$hash, scans.hashCode);
     _$hash = $jc(_$hash, commented.hashCode);
     _$hash = $jf(_$hash);
@@ -72,8 +63,7 @@ class _$AgentClockingDayJsonld extends AgentClockingDayJsonld {
     return (newBuiltValueToStringHelper(r'AgentClockingDayJsonld')
           ..add('day', day)
           ..add('worked', worked)
-          ..add('checkIn', checkIn)
-          ..add('checkOut', checkOut)
+          ..add('sessions', sessions)
           ..add('scans', scans)
           ..add('commented', commented))
         .toString();
@@ -92,16 +82,11 @@ class AgentClockingDayJsonldBuilder
   bool? get worked => _$this._worked;
   set worked(bool? worked) => _$this._worked = worked;
 
-  ClockingTimeJsonldBuilder? _checkIn;
-  ClockingTimeJsonldBuilder get checkIn =>
-      _$this._checkIn ??= new ClockingTimeJsonldBuilder();
-  set checkIn(ClockingTimeJsonldBuilder? checkIn) => _$this._checkIn = checkIn;
-
-  ClockingTimeJsonldBuilder? _checkOut;
-  ClockingTimeJsonldBuilder get checkOut =>
-      _$this._checkOut ??= new ClockingTimeJsonldBuilder();
-  set checkOut(ClockingTimeJsonldBuilder? checkOut) =>
-      _$this._checkOut = checkOut;
+  ListBuilder<AgentClockingSessionJsonld>? _sessions;
+  ListBuilder<AgentClockingSessionJsonld> get sessions =>
+      _$this._sessions ??= new ListBuilder<AgentClockingSessionJsonld>();
+  set sessions(ListBuilder<AgentClockingSessionJsonld>? sessions) =>
+      _$this._sessions = sessions;
 
   int? _scans;
   int? get scans => _$this._scans;
@@ -120,8 +105,7 @@ class AgentClockingDayJsonldBuilder
     if ($v != null) {
       _day = $v.day;
       _worked = $v.worked;
-      _checkIn = $v.checkIn?.toBuilder();
-      _checkOut = $v.checkOut?.toBuilder();
+      _sessions = $v.sessions?.toBuilder();
       _scans = $v.scans;
       _commented = $v.commented;
       _$v = null;
@@ -150,18 +134,15 @@ class AgentClockingDayJsonldBuilder
           new _$AgentClockingDayJsonld._(
             day: day,
             worked: worked,
-            checkIn: _checkIn?.build(),
-            checkOut: _checkOut?.build(),
+            sessions: _sessions?.build(),
             scans: scans,
             commented: commented,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'checkIn';
-        _checkIn?.build();
-        _$failedField = 'checkOut';
-        _checkOut?.build();
+        _$failedField = 'sessions';
+        _sessions?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'AgentClockingDayJsonld', _$failedField, e.toString());

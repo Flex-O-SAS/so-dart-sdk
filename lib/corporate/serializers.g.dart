@@ -18,11 +18,8 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(AgentClockingAgentClockingCardsJsonld.serializer)
       ..add(AgentClockingAgentClockingCardsTsv.serializer)
       ..add(AgentClockingAgentClockingDayDetail.serializer)
-      ..add(AgentClockingAgentClockingDayDetailGapStatusEnum.serializer)
       ..add(AgentClockingAgentClockingDayDetailJsonld.serializer)
-      ..add(AgentClockingAgentClockingDayDetailJsonldGapStatusEnum.serializer)
       ..add(AgentClockingAgentClockingDayDetailTsv.serializer)
-      ..add(AgentClockingAgentClockingDayDetailTsvGapStatusEnum.serializer)
       ..add(AgentClockingAgentClockingGrid.serializer)
       ..add(AgentClockingAgentClockingGridJsonld.serializer)
       ..add(AgentClockingAgentClockingGridXlsx.serializer)
@@ -44,12 +41,21 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(AgentClockingDay.serializer)
       ..add(AgentClockingDayJsonld.serializer)
       ..add(AgentClockingDayXlsx.serializer)
+      ..add(AgentClockingDetailSession.serializer)
+      ..add(AgentClockingDetailSessionGapStatusEnum.serializer)
+      ..add(AgentClockingDetailSessionJsonld.serializer)
+      ..add(AgentClockingDetailSessionJsonldGapStatusEnum.serializer)
+      ..add(AgentClockingDetailSessionTsv.serializer)
+      ..add(AgentClockingDetailSessionTsvGapStatusEnum.serializer)
       ..add(AgentClockingRow.serializer)
       ..add(AgentClockingRowJsonld.serializer)
       ..add(AgentClockingRowXlsx.serializer)
       ..add(AgentClockingScan.serializer)
       ..add(AgentClockingScanJsonld.serializer)
       ..add(AgentClockingScanTsv.serializer)
+      ..add(AgentClockingSession.serializer)
+      ..add(AgentClockingSessionJsonld.serializer)
+      ..add(AgentClockingSessionXlsx.serializer)
       ..add(AgentDayCommentAgentDayCommentCreateAgentDayCommentWrite.serializer)
       ..add(AgentDayCommentAgentDayCommentRead.serializer)
       ..add(AgentDayCommentAgentDayCommentWriteJsonMergePatch.serializer)
@@ -235,6 +241,18 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(BuiltList, const [const FullType(DateTime)]),
           () => new ListBuilder<DateTime>())
       ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingDetailSession)]),
+          () => new ListBuilder<AgentClockingDetailSession>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType(AgentClockingDetailSessionJsonld)]),
+          () => new ListBuilder<AgentClockingDetailSessionJsonld>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingDetailSessionTsv)]),
+          () => new ListBuilder<AgentClockingDetailSessionTsv>())
+      ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(AgentClockingScan)]),
           () => new ListBuilder<AgentClockingScan>())
       ..addBuilderFactory(
@@ -245,6 +263,18 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(
               BuiltList, const [const FullType(AgentClockingScanTsv)]),
           () => new ListBuilder<AgentClockingScanTsv>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingSession)]),
+          () => new ListBuilder<AgentClockingSession>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingSessionJsonld)]),
+          () => new ListBuilder<AgentClockingSessionJsonld>())
+      ..addBuilderFactory(
+          const FullType(
+              BuiltList, const [const FullType(AgentClockingSessionXlsx)]),
+          () => new ListBuilder<AgentClockingSessionXlsx>())
       ..addBuilderFactory(
           const FullType(
               BuiltList, const [const FullType(AgentJsonldAgentRead)]),

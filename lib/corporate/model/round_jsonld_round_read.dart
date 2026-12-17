@@ -20,6 +20,7 @@ part 'round_jsonld_round_read.g.dart';
 /// * [id] 
 /// * [agent] 
 /// * [agentName] 
+/// * [linkedAgent] - Agent of the round: the agent identified by the mobile app (its badge), else resolved from the agent reference and name.
 /// * [createdAt] 
 /// * [updatedAt] 
 /// * [steps] 
@@ -33,6 +34,10 @@ abstract class RoundJsonldRoundRead implements HydraItemBaseSchema, Built<RoundJ
 
   @BuiltValueField(wireName: r'agent')
   String get agent;
+
+  /// Agent of the round: the agent identified by the mobile app (its badge), else resolved from the agent reference and name.
+  @BuiltValueField(wireName: r'linkedAgent')
+  String? get linkedAgent;
 
   @BuiltValueField(wireName: r'checkInStep')
   String? get checkInStep;
@@ -78,13 +83,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
     RoundJsonldRoundRead object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.createdAt != null) {
-      yield r'createdAt';
-      yield serializers.serialize(
-        object.createdAt,
-        specifiedType: const FullType(DateTime),
-      );
-    }
     yield r'agent';
     yield serializers.serialize(
       object.agent,
@@ -102,13 +100,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
         specifiedType: const FullType(String),
       );
     }
-    if (object.checkOutStep != null) {
-      yield r'checkOutStep';
-      yield serializers.serialize(
-        object.checkOutStep,
-        specifiedType: const FullType(String),
-      );
-    }
     if (object.durationSeconds != null) {
       yield r'durationSeconds';
       yield serializers.serialize(
@@ -121,6 +112,34 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
       object.agentName,
       specifiedType: const FullType(String),
     );
+    if (object.steps != null) {
+      yield r'steps';
+      yield serializers.serialize(
+        object.steps,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.createdAt != null) {
+      yield r'createdAt';
+      yield serializers.serialize(
+        object.createdAt,
+        specifiedType: const FullType(DateTime),
+      );
+    }
+    if (object.linkedAgent != null) {
+      yield r'linkedAgent';
+      yield serializers.serialize(
+        object.linkedAgent,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.checkOutStep != null) {
+      yield r'checkOutStep';
+      yield serializers.serialize(
+        object.checkOutStep,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.atContext != null) {
       yield r'@context';
       yield serializers.serialize(
@@ -133,13 +152,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
       yield serializers.serialize(
         object.id,
         specifiedType: const FullType(String),
-      );
-    }
-    if (object.steps != null) {
-      yield r'steps';
-      yield serializers.serialize(
-        object.steps,
-        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
     yield r'@type';
@@ -177,14 +189,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'createdAt':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(DateTime),
-          ) as DateTime?;
-          if (valueDes == null) continue;
-          result.createdAt = valueDes;
-          break;
         case r'agent':
           final valueDes = serializers.deserialize(
             value,
@@ -207,14 +211,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
           if (valueDes == null) continue;
           result.checkInStep = valueDes;
           break;
-        case r'checkOutStep':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(String),
-          ) as String?;
-          if (valueDes == null) continue;
-          result.checkOutStep = valueDes;
-          break;
         case r'durationSeconds':
           final valueDes = serializers.deserialize(
             value,
@@ -229,6 +225,38 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
             specifiedType: const FullType(String),
           ) as String;
           result.agentName = valueDes;
+          break;
+        case r'steps':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.steps.replace(valueDes);
+          break;
+        case r'createdAt':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
+          result.createdAt = valueDes;
+          break;
+        case r'linkedAgent':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.linkedAgent = valueDes;
+          break;
+        case r'checkOutStep':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.checkOutStep = valueDes;
           break;
         case r'@context':
           final valueDes = serializers.deserialize(
@@ -245,14 +273,6 @@ class _$RoundJsonldRoundReadSerializer implements PrimitiveSerializer<RoundJsonl
           ) as String?;
           if (valueDes == null) continue;
           result.id = valueDes;
-          break;
-        case r'steps':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
-          ) as BuiltList<String>?;
-          if (valueDes == null) continue;
-          result.steps.replace(valueDes);
           break;
         case r'@type':
           final valueDes = serializers.deserialize(

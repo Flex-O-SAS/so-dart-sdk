@@ -6,94 +6,10 @@ part of 'agent_clocking_agent_clocking_day_detail_tsv.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-const AgentClockingAgentClockingDayDetailTsvGapStatusEnum
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_onTime =
-    const AgentClockingAgentClockingDayDetailTsvGapStatusEnum._('onTime');
-const AgentClockingAgentClockingDayDetailTsvGapStatusEnum
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_late_ =
-    const AgentClockingAgentClockingDayDetailTsvGapStatusEnum._('late_');
-const AgentClockingAgentClockingDayDetailTsvGapStatusEnum
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_veryLate =
-    const AgentClockingAgentClockingDayDetailTsvGapStatusEnum._('veryLate');
-
-AgentClockingAgentClockingDayDetailTsvGapStatusEnum
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnumValueOf(String name) {
-  switch (name) {
-    case 'onTime':
-      return _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_onTime;
-    case 'late_':
-      return _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_late_;
-    case 'veryLate':
-      return _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_veryLate;
-    default:
-      throw new ArgumentError(name);
-  }
-}
-
-final BuiltSet<AgentClockingAgentClockingDayDetailTsvGapStatusEnum>
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnumValues = new BuiltSet<
-        AgentClockingAgentClockingDayDetailTsvGapStatusEnum>(const <AgentClockingAgentClockingDayDetailTsvGapStatusEnum>[
-  _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_onTime,
-  _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_late_,
-  _$agentClockingAgentClockingDayDetailTsvGapStatusEnum_veryLate,
-]);
-
-Serializer<AgentClockingAgentClockingDayDetailTsvGapStatusEnum>
-    _$agentClockingAgentClockingDayDetailTsvGapStatusEnumSerializer =
-    new _$AgentClockingAgentClockingDayDetailTsvGapStatusEnumSerializer();
-
-class _$AgentClockingAgentClockingDayDetailTsvGapStatusEnumSerializer
-    implements
-        PrimitiveSerializer<
-            AgentClockingAgentClockingDayDetailTsvGapStatusEnum> {
-  static const Map<String, Object> _toWire = const <String, Object>{
-    'onTime': 'on_time',
-    'late_': 'late',
-    'veryLate': 'very_late',
-  };
-  static const Map<Object, String> _fromWire = const <Object, String>{
-    'on_time': 'onTime',
-    'late': 'late_',
-    'very_late': 'veryLate',
-  };
-
-  @override
-  final Iterable<Type> types = const <Type>[
-    AgentClockingAgentClockingDayDetailTsvGapStatusEnum
-  ];
-  @override
-  final String wireName = 'AgentClockingAgentClockingDayDetailTsvGapStatusEnum';
-
-  @override
-  Object serialize(Serializers serializers,
-          AgentClockingAgentClockingDayDetailTsvGapStatusEnum object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      _toWire[object.name] ?? object.name;
-
-  @override
-  AgentClockingAgentClockingDayDetailTsvGapStatusEnum deserialize(
-          Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      AgentClockingAgentClockingDayDetailTsvGapStatusEnum.valueOf(
-          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
-}
-
 class _$AgentClockingAgentClockingDayDetailTsv
     extends AgentClockingAgentClockingDayDetailTsv {
   @override
-  final AgentClockingBoundaryTsv? checkIn;
-  @override
-  final AgentClockingBoundaryTsv? checkOut;
-  @override
-  final DateTime? scheduledCheckIn;
-  @override
-  final DateTime? scheduledCheckOut;
-  @override
-  final BuiltList<AgentClockingScanTsv>? scans;
-  @override
-  final int? gapMinutes;
-  @override
-  final AgentClockingAgentClockingDayDetailTsvGapStatusEnum? gapStatus;
+  final BuiltList<AgentClockingDetailSessionTsv>? sessions;
   @override
   final AgentClockingCommentTsv? comment;
 
@@ -103,15 +19,7 @@ class _$AgentClockingAgentClockingDayDetailTsv
       (new AgentClockingAgentClockingDayDetailTsvBuilder()..update(updates))
           ._build();
 
-  _$AgentClockingAgentClockingDayDetailTsv._(
-      {this.checkIn,
-      this.checkOut,
-      this.scheduledCheckIn,
-      this.scheduledCheckOut,
-      this.scans,
-      this.gapMinutes,
-      this.gapStatus,
-      this.comment})
+  _$AgentClockingAgentClockingDayDetailTsv._({this.sessions, this.comment})
       : super._();
 
   @override
@@ -128,26 +36,14 @@ class _$AgentClockingAgentClockingDayDetailTsv
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is AgentClockingAgentClockingDayDetailTsv &&
-        checkIn == other.checkIn &&
-        checkOut == other.checkOut &&
-        scheduledCheckIn == other.scheduledCheckIn &&
-        scheduledCheckOut == other.scheduledCheckOut &&
-        scans == other.scans &&
-        gapMinutes == other.gapMinutes &&
-        gapStatus == other.gapStatus &&
+        sessions == other.sessions &&
         comment == other.comment;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
-    _$hash = $jc(_$hash, checkIn.hashCode);
-    _$hash = $jc(_$hash, checkOut.hashCode);
-    _$hash = $jc(_$hash, scheduledCheckIn.hashCode);
-    _$hash = $jc(_$hash, scheduledCheckOut.hashCode);
-    _$hash = $jc(_$hash, scans.hashCode);
-    _$hash = $jc(_$hash, gapMinutes.hashCode);
-    _$hash = $jc(_$hash, gapStatus.hashCode);
+    _$hash = $jc(_$hash, sessions.hashCode);
     _$hash = $jc(_$hash, comment.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -157,13 +53,7 @@ class _$AgentClockingAgentClockingDayDetailTsv
   String toString() {
     return (newBuiltValueToStringHelper(
             r'AgentClockingAgentClockingDayDetailTsv')
-          ..add('checkIn', checkIn)
-          ..add('checkOut', checkOut)
-          ..add('scheduledCheckIn', scheduledCheckIn)
-          ..add('scheduledCheckOut', scheduledCheckOut)
-          ..add('scans', scans)
-          ..add('gapMinutes', gapMinutes)
-          ..add('gapStatus', gapStatus)
+          ..add('sessions', sessions)
           ..add('comment', comment))
         .toString();
   }
@@ -175,43 +65,11 @@ class AgentClockingAgentClockingDayDetailTsvBuilder
             AgentClockingAgentClockingDayDetailTsvBuilder> {
   _$AgentClockingAgentClockingDayDetailTsv? _$v;
 
-  AgentClockingBoundaryTsvBuilder? _checkIn;
-  AgentClockingBoundaryTsvBuilder get checkIn =>
-      _$this._checkIn ??= new AgentClockingBoundaryTsvBuilder();
-  set checkIn(AgentClockingBoundaryTsvBuilder? checkIn) =>
-      _$this._checkIn = checkIn;
-
-  AgentClockingBoundaryTsvBuilder? _checkOut;
-  AgentClockingBoundaryTsvBuilder get checkOut =>
-      _$this._checkOut ??= new AgentClockingBoundaryTsvBuilder();
-  set checkOut(AgentClockingBoundaryTsvBuilder? checkOut) =>
-      _$this._checkOut = checkOut;
-
-  DateTime? _scheduledCheckIn;
-  DateTime? get scheduledCheckIn => _$this._scheduledCheckIn;
-  set scheduledCheckIn(DateTime? scheduledCheckIn) =>
-      _$this._scheduledCheckIn = scheduledCheckIn;
-
-  DateTime? _scheduledCheckOut;
-  DateTime? get scheduledCheckOut => _$this._scheduledCheckOut;
-  set scheduledCheckOut(DateTime? scheduledCheckOut) =>
-      _$this._scheduledCheckOut = scheduledCheckOut;
-
-  ListBuilder<AgentClockingScanTsv>? _scans;
-  ListBuilder<AgentClockingScanTsv> get scans =>
-      _$this._scans ??= new ListBuilder<AgentClockingScanTsv>();
-  set scans(ListBuilder<AgentClockingScanTsv>? scans) => _$this._scans = scans;
-
-  int? _gapMinutes;
-  int? get gapMinutes => _$this._gapMinutes;
-  set gapMinutes(int? gapMinutes) => _$this._gapMinutes = gapMinutes;
-
-  AgentClockingAgentClockingDayDetailTsvGapStatusEnum? _gapStatus;
-  AgentClockingAgentClockingDayDetailTsvGapStatusEnum? get gapStatus =>
-      _$this._gapStatus;
-  set gapStatus(
-          AgentClockingAgentClockingDayDetailTsvGapStatusEnum? gapStatus) =>
-      _$this._gapStatus = gapStatus;
+  ListBuilder<AgentClockingDetailSessionTsv>? _sessions;
+  ListBuilder<AgentClockingDetailSessionTsv> get sessions =>
+      _$this._sessions ??= new ListBuilder<AgentClockingDetailSessionTsv>();
+  set sessions(ListBuilder<AgentClockingDetailSessionTsv>? sessions) =>
+      _$this._sessions = sessions;
 
   AgentClockingCommentTsvBuilder? _comment;
   AgentClockingCommentTsvBuilder get comment =>
@@ -226,13 +84,7 @@ class AgentClockingAgentClockingDayDetailTsvBuilder
   AgentClockingAgentClockingDayDetailTsvBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
-      _checkIn = $v.checkIn?.toBuilder();
-      _checkOut = $v.checkOut?.toBuilder();
-      _scheduledCheckIn = $v.scheduledCheckIn;
-      _scheduledCheckOut = $v.scheduledCheckOut;
-      _scans = $v.scans?.toBuilder();
-      _gapMinutes = $v.gapMinutes;
-      _gapStatus = $v.gapStatus;
+      _sessions = $v.sessions?.toBuilder();
       _comment = $v.comment?.toBuilder();
       _$v = null;
     }
@@ -259,26 +111,14 @@ class AgentClockingAgentClockingDayDetailTsvBuilder
     try {
       _$result = _$v ??
           new _$AgentClockingAgentClockingDayDetailTsv._(
-            checkIn: _checkIn?.build(),
-            checkOut: _checkOut?.build(),
-            scheduledCheckIn: scheduledCheckIn,
-            scheduledCheckOut: scheduledCheckOut,
-            scans: _scans?.build(),
-            gapMinutes: gapMinutes,
-            gapStatus: gapStatus,
+            sessions: _sessions?.build(),
             comment: _comment?.build(),
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'checkIn';
-        _checkIn?.build();
-        _$failedField = 'checkOut';
-        _checkOut?.build();
-
-        _$failedField = 'scans';
-        _scans?.build();
-
+        _$failedField = 'sessions';
+        _sessions?.build();
         _$failedField = 'comment';
         _comment?.build();
       } catch (e) {

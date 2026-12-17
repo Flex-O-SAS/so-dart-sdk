@@ -14,6 +14,8 @@ class _$RoundRoundRead extends RoundRoundRead {
   @override
   final String agentName;
   @override
+  final String? linkedAgent;
+  @override
   final DateTime? createdAt;
   @override
   final DateTime? updatedAt;
@@ -33,6 +35,7 @@ class _$RoundRoundRead extends RoundRoundRead {
       {this.id,
       required this.agent,
       required this.agentName,
+      this.linkedAgent,
       this.createdAt,
       this.updatedAt,
       this.steps,
@@ -60,6 +63,7 @@ class _$RoundRoundRead extends RoundRoundRead {
         id == other.id &&
         agent == other.agent &&
         agentName == other.agentName &&
+        linkedAgent == other.linkedAgent &&
         createdAt == other.createdAt &&
         updatedAt == other.updatedAt &&
         steps == other.steps &&
@@ -74,6 +78,7 @@ class _$RoundRoundRead extends RoundRoundRead {
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, agent.hashCode);
     _$hash = $jc(_$hash, agentName.hashCode);
+    _$hash = $jc(_$hash, linkedAgent.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
     _$hash = $jc(_$hash, steps.hashCode);
@@ -90,6 +95,7 @@ class _$RoundRoundRead extends RoundRoundRead {
           ..add('id', id)
           ..add('agent', agent)
           ..add('agentName', agentName)
+          ..add('linkedAgent', linkedAgent)
           ..add('createdAt', createdAt)
           ..add('updatedAt', updatedAt)
           ..add('steps', steps)
@@ -115,6 +121,10 @@ class RoundRoundReadBuilder
   String? _agentName;
   String? get agentName => _$this._agentName;
   set agentName(String? agentName) => _$this._agentName = agentName;
+
+  String? _linkedAgent;
+  String? get linkedAgent => _$this._linkedAgent;
+  set linkedAgent(String? linkedAgent) => _$this._linkedAgent = linkedAgent;
 
   DateTime? _createdAt;
   DateTime? get createdAt => _$this._createdAt;
@@ -151,6 +161,7 @@ class RoundRoundReadBuilder
       _id = $v.id;
       _agent = $v.agent;
       _agentName = $v.agentName;
+      _linkedAgent = $v.linkedAgent;
       _createdAt = $v.createdAt;
       _updatedAt = $v.updatedAt;
       _steps = $v.steps?.toBuilder();
@@ -186,6 +197,7 @@ class RoundRoundReadBuilder
                 agent, r'RoundRoundRead', 'agent'),
             agentName: BuiltValueNullFieldError.checkNotNull(
                 agentName, r'RoundRoundRead', 'agentName'),
+            linkedAgent: linkedAgent,
             createdAt: createdAt,
             updatedAt: updatedAt,
             steps: _steps?.build(),

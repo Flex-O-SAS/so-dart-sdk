@@ -3,7 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:so_dart_sdk/corporate/model/clocking_time_jsonld.dart';
+import 'package:so_dart_sdk/corporate/model/agent_clocking_session_jsonld.dart';
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -14,9 +15,8 @@ part 'agent_clocking_day_jsonld.g.dart';
 /// Properties:
 /// * [day] 
 /// * [worked] 
-/// * [checkIn] 
-/// * [checkOut] 
-/// * [scans] - check-points of the day, null when the agent has no check-point over the whole period
+/// * [sessions] - oldest first
+/// * [scans] - check-points, check-ins and check-outs of the day, null when the agent has no check-point over the whole period
 /// * [commented] 
 @BuiltValue()
 abstract class AgentClockingDayJsonld implements Built<AgentClockingDayJsonld, AgentClockingDayJsonldBuilder> {
@@ -26,13 +26,11 @@ abstract class AgentClockingDayJsonld implements Built<AgentClockingDayJsonld, A
   @BuiltValueField(wireName: r'worked')
   bool? get worked;
 
-  @BuiltValueField(wireName: r'checkIn')
-  ClockingTimeJsonld? get checkIn;
+  /// oldest first
+  @BuiltValueField(wireName: r'sessions')
+  BuiltList<AgentClockingSessionJsonld>? get sessions;
 
-  @BuiltValueField(wireName: r'checkOut')
-  ClockingTimeJsonld? get checkOut;
-
-  /// check-points of the day, null when the agent has no check-point over the whole period
+  /// check-points, check-ins and check-outs of the day, null when the agent has no check-point over the whole period
   @BuiltValueField(wireName: r'scans')
   int? get scans;
 
@@ -76,18 +74,11 @@ class _$AgentClockingDayJsonldSerializer implements PrimitiveSerializer<AgentClo
         specifiedType: const FullType(bool),
       );
     }
-    if (object.checkIn != null) {
-      yield r'checkIn';
+    if (object.sessions != null) {
+      yield r'sessions';
       yield serializers.serialize(
-        object.checkIn,
-        specifiedType: const FullType.nullable(ClockingTimeJsonld),
-      );
-    }
-    if (object.checkOut != null) {
-      yield r'checkOut';
-      yield serializers.serialize(
-        object.checkOut,
-        specifiedType: const FullType.nullable(ClockingTimeJsonld),
+        object.sessions,
+        specifiedType: const FullType(BuiltList, [FullType(AgentClockingSessionJsonld)]),
       );
     }
     if (object.scans != null) {
@@ -143,21 +134,13 @@ class _$AgentClockingDayJsonldSerializer implements PrimitiveSerializer<AgentClo
           if (valueDes == null) continue;
           result.worked = valueDes;
           break;
-        case r'checkIn':
+        case r'sessions':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(ClockingTimeJsonld),
-          ) as ClockingTimeJsonld?;
+            specifiedType: const FullType.nullable(BuiltList, [FullType(AgentClockingSessionJsonld)]),
+          ) as BuiltList<AgentClockingSessionJsonld>?;
           if (valueDes == null) continue;
-          result.checkIn.replace(valueDes);
-          break;
-        case r'checkOut':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(ClockingTimeJsonld),
-          ) as ClockingTimeJsonld?;
-          if (valueDes == null) continue;
-          result.checkOut.replace(valueDes);
+          result.sessions.replace(valueDes);
           break;
         case r'scans':
           final valueDes = serializers.deserialize(

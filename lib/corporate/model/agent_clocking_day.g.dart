@@ -12,9 +12,7 @@ class _$AgentClockingDay extends AgentClockingDay {
   @override
   final bool? worked;
   @override
-  final ClockingTime? checkIn;
-  @override
-  final ClockingTime? checkOut;
+  final BuiltList<AgentClockingSession>? sessions;
   @override
   final int? scans;
   @override
@@ -25,12 +23,7 @@ class _$AgentClockingDay extends AgentClockingDay {
       (new AgentClockingDayBuilder()..update(updates))._build();
 
   _$AgentClockingDay._(
-      {this.day,
-      this.worked,
-      this.checkIn,
-      this.checkOut,
-      this.scans,
-      this.commented})
+      {this.day, this.worked, this.sessions, this.scans, this.commented})
       : super._();
 
   @override
@@ -47,8 +40,7 @@ class _$AgentClockingDay extends AgentClockingDay {
     return other is AgentClockingDay &&
         day == other.day &&
         worked == other.worked &&
-        checkIn == other.checkIn &&
-        checkOut == other.checkOut &&
+        sessions == other.sessions &&
         scans == other.scans &&
         commented == other.commented;
   }
@@ -58,8 +50,7 @@ class _$AgentClockingDay extends AgentClockingDay {
     var _$hash = 0;
     _$hash = $jc(_$hash, day.hashCode);
     _$hash = $jc(_$hash, worked.hashCode);
-    _$hash = $jc(_$hash, checkIn.hashCode);
-    _$hash = $jc(_$hash, checkOut.hashCode);
+    _$hash = $jc(_$hash, sessions.hashCode);
     _$hash = $jc(_$hash, scans.hashCode);
     _$hash = $jc(_$hash, commented.hashCode);
     _$hash = $jf(_$hash);
@@ -71,8 +62,7 @@ class _$AgentClockingDay extends AgentClockingDay {
     return (newBuiltValueToStringHelper(r'AgentClockingDay')
           ..add('day', day)
           ..add('worked', worked)
-          ..add('checkIn', checkIn)
-          ..add('checkOut', checkOut)
+          ..add('sessions', sessions)
           ..add('scans', scans)
           ..add('commented', commented))
         .toString();
@@ -91,15 +81,11 @@ class AgentClockingDayBuilder
   bool? get worked => _$this._worked;
   set worked(bool? worked) => _$this._worked = worked;
 
-  ClockingTimeBuilder? _checkIn;
-  ClockingTimeBuilder get checkIn =>
-      _$this._checkIn ??= new ClockingTimeBuilder();
-  set checkIn(ClockingTimeBuilder? checkIn) => _$this._checkIn = checkIn;
-
-  ClockingTimeBuilder? _checkOut;
-  ClockingTimeBuilder get checkOut =>
-      _$this._checkOut ??= new ClockingTimeBuilder();
-  set checkOut(ClockingTimeBuilder? checkOut) => _$this._checkOut = checkOut;
+  ListBuilder<AgentClockingSession>? _sessions;
+  ListBuilder<AgentClockingSession> get sessions =>
+      _$this._sessions ??= new ListBuilder<AgentClockingSession>();
+  set sessions(ListBuilder<AgentClockingSession>? sessions) =>
+      _$this._sessions = sessions;
 
   int? _scans;
   int? get scans => _$this._scans;
@@ -118,8 +104,7 @@ class AgentClockingDayBuilder
     if ($v != null) {
       _day = $v.day;
       _worked = $v.worked;
-      _checkIn = $v.checkIn?.toBuilder();
-      _checkOut = $v.checkOut?.toBuilder();
+      _sessions = $v.sessions?.toBuilder();
       _scans = $v.scans;
       _commented = $v.commented;
       _$v = null;
@@ -148,18 +133,15 @@ class AgentClockingDayBuilder
           new _$AgentClockingDay._(
             day: day,
             worked: worked,
-            checkIn: _checkIn?.build(),
-            checkOut: _checkOut?.build(),
+            sessions: _sessions?.build(),
             scans: scans,
             commented: commented,
           );
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'checkIn';
-        _checkIn?.build();
-        _$failedField = 'checkOut';
-        _checkOut?.build();
+        _$failedField = 'sessions';
+        _sessions?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'AgentClockingDay', _$failedField, e.toString());

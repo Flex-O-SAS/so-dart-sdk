@@ -1,0 +1,21 @@
+generate_partial.sh
+  s_da63d2ad09139c::t_f4a3bddfeaf442 89
+generate_partial_local.sh
+  s_da63d2ad09139c::t_fb9be2301057d3 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d96188573f8c17c30fc4c653db3bc59cfaef8e9c",
+  "prompts": {},
+  "sessions": {
+    "s_da63d2ad09139c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1e9326d-c2e1-4659-8fa2-f7932bda4518",
+        "model": "unknown"
+      },
+      "human_author": "Edgar <edgar.pfennig@saas-office.com>"
+    }
+  }
+}

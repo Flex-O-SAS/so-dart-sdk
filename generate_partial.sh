@@ -86,7 +86,7 @@ for service in "${SERVICES[@]}"; do
     cd "${CWD}/services/${service}"
 
     if ! composer install --no-scripts --ignore-platform-req=php; then
-        echo "ERROR: composer install failed for ${service}. Check credentials (e.g. Repman auth)." >&2
+        echo "ERROR: composer install failed for ${service}. Check credentials (GitHub access to the private bundles, see the devspace-saasoffice README)." >&2
         exit 1
     fi
 

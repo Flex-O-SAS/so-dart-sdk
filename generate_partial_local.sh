@@ -79,7 +79,7 @@ cd "${SRC}"
 
 if [ ! -d "${SRC}/vendor" ]; then
     if ! composer install --no-scripts --ignore-platform-req=php; then
-        echo "ERROR: composer install failed for ${SERVICE}. Check credentials (e.g. Repman auth)." >&2
+        echo "ERROR: composer install failed for ${SERVICE}. Check credentials (GitHub access to the private bundles, see the devspace-saasoffice README)." >&2
         exit 1
     fi
 fi
